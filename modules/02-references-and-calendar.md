@@ -2,14 +2,16 @@
 
 **They get:** the Hook · Angle · Direction way of planning a video, a library of videos that already sell in their
 niche (studied, never copied), their first 3–5 angles, a two-week content calendar built from those angles, and
-today's three videos: one angle, made three ways.
+today's three videos: one angle, made three ways they choose, and a taste book that sets the quality bar.
 **Files touched:** `research/kalodata/<today>.json`, `research/references.json`, `research/angle-bank.json`,
-`brand/brand.json` (`audience.pains`, new words only), `calendar/calendar.json`, `videos/<id>/video.json` (three new),
+`brand/brand.json` (`audience.pains`, new words only; `loves`, `sfx`), `brand/tastebook.md`, `brand/sfx/`,
+`calendar/calendar.json`, `videos/<id>/video.json` (three new),
 `runs.json`, `progress.json`, `<HQ>/CLAUDE.md`.
 **Read now:** `<HQ>/knowledge/hook-angle-direction.md` (the template: the basis of every plan; this module points to
 it, never repeats it) and the recipe `<HQ>/automations/research-refresh.md`.
 **Helpers and Opus calls:** worker (Sonnet) does the research in Claude's browser, one job at a time · runner
-(Haiku) refreshes · **director (Opus) once**, for the angle bank, the calendar and today's three videos.
+(Haiku) refreshes and fetches the sound pack · worker (Sonnet) writes the taste book in the background ·
+**director (Opus) once**, for the angle bank, the calendar and today's three videos.
 **Gate at the end:** a short break, then `module3`.
 
 Follow START.md's rules all the way through: short messages, lettered menus, one question at a time, no tech words.
@@ -45,7 +47,7 @@ ANGLE      the surprising reason behind it
 PERSONA    who talks, and to whom
 PROOF      the one shot that shows it's true
 HOOK       the first 2 seconds (we write 3, each a different kind)
-DIRECTION  how it's made: talk to camera, green screen, a mimic animated mix or paper-cut
+DIRECTION  how it's made: real footage, green screen, UGC style, animated or paper-cut
 ```
 EXAMPLE, one idea planned on the page:
 ```
@@ -139,6 +141,11 @@ STRONGEST REFERENCES
 "Which ones would you like to make your own version of? Pick 3 to 5, e.g. **1 2 4**. Any you dislike? Say
 'skip 3'." (They can say "show me 1" → give the link; they watch it themselves in their normal browser.)
 - Picked → `status` "picked". Skipped → `status` "skip". Small edits: do them yourself, then refresh.
+- One more, optional: "Any videos you **love** (from your get-ready list)? Paste up to 3 links, or say no." Save them
+  to `brand.json` → `loves`.
+- Then, in the background, start the **taste book** (worker, Sonnet, `<HQ>/automations/tastebook.md`, with the
+  sound pack as its runner step). Say: "My helper is writing your **taste book**: how your videos should cut, move,
+  look and sound, learned from the videos you picked. Every video today follows it." Carry on; it takes about 3 minutes.
 
 ## Step 7 · Your reference library (its own page)
 
@@ -150,11 +157,11 @@ Say, short:
 - "**Hook bank**: every opening we found, grouped by kind. **Angle bank**: your ideas, which fill up in a few minutes."
 - "See one you'd love to copy the rhythm of? Press **Mimic this** and paste it here: we'll make our own version,
   with your product, in that style."
-  (A "Mimic this" line pasted during this module only marks that reference as the pick for the third video in
-  Step 8. Don't start a new video now.)
+  (A "Mimic this" line pasted during this module only marks that reference as the one to mimic if they pick
+  Animated in Step 8. Don't start a new video now.)
 - "It grows every week by itself once we set up your routine in Module 9." (The main dashboard shows the best six.)
 
-## Step 8 · Decide your angles and the third video's look (two or three menus)
+## Step 8 · Decide your angles and how your three videos are made (menus)
 
 Draft 4–5 buyer problems yourself, each one sentence in a buyer's words, no brand words, from:
 `brand.json` → `audience.pains`, `products.json` (`what_it_is`, `key_benefits`) and the `problem` of the picked
@@ -179,18 +186,30 @@ E) Something else — tell me in your own words
   D) Something else — tell me
   ```
   (One option per problem they picked.)
-- Then the third video's look. Say: "Your third video needs **no filming**: it's animated from your product photos.
-  Which look?"
+- Then **how each video is made**. Many owners can't film today, and that's fine: three of the five need no
+  filming. Work out a suggestion first from `brand.json` → `on_camera` (and what they said in Module 1):
+  face on camera → A B D · hands only → A C D · nobody / can't film today → C D E. Say:
   ```
-  A) Mimic animated mix: the rhythm of a video that already sells, with your product ★
-  B) Paper-cut: a handmade, cut-paper world that moves like stop-motion
-  C) Something else — tell me
+  HOW WE MAKE YOUR THREE VIDEOS · pick any three
+  A) Real footage: you, or just your hands, filmed on your phone at lunch, with animations on top
+  B) Green screen: you on our green screen, an animated world around you (5 minutes at lunch)
+  C) UGC style: looks like a creator made it on a phone, from your photos. No filming
+  D) Animated: fully animated, in a winning video's rhythm or in your own brand style. No filming
+  E) Paper-cut: a handmade, cut-paper world that moves like stop-motion. No filming
+  My suggestion for you: <three letters> ★ (<why, in a few words>)
   ```
-  A → "Which reference should it copy the rhythm of? Give me its number, or I pick the best one." (From Step 6's
-  list or the library's **Mimic this**.)
-- Last, only if `brand.json` → `on_camera` says nobody appears (or they say so now): "No problem: your videos can
-  work without your face. Video 1 shows only your hands and the product, and the green screen is optional." Then
-  ask which other no-footage look they want for video 2 (the one they didn't pick above, ★).
+  "Reply with three letters, e.g. **C D E**. D can be picked twice (one in a winning video's rhythm, one in your
+  brand style). You can still swap any of them later: just say 'swap video 2 to UGC style'."
+  Follow-ups, one at a time, only for what they picked:
+  - **D:** "Copy the rhythm of a video that already sells, or your own brand style?" `A) The rhythm of a winning
+    video ★` (★ only if a picked reference fits; then "Which one? Its number, or I pick the best.") · `B) My own brand
+    style`. Save `look` "mimic" (+ `mimic.reference_id`) or "house".
+  - **C:** pick the UGC format yourself from the angle type (myth-buster/mistake → "mistakes", how-to → "how I use
+    it", faq → "question reply", else "POV" or "wish I knew"); say it in one line, they can change it.
+  - **Proof** (only if neither A nor B is picked): "Every video ends on real proof that it works. What can we use?"
+    `A) I'll film 10 seconds with just my hands at lunch ★` · `B) I have a real photo or clip; I'll drop it in` ·
+    `C) No proof today: we end on the product` (the director then picks an angle that doesn't promise a test).
+  Save the picks in one line in `<HQ>/CLAUDE.md` → "The brand": "Today's directions: <list>".
 
 ## Step 9 · Director call: angles → calendar → today's three videos (Opus, the only one this module)
 
@@ -213,12 +232,14 @@ today's three videos. About three minutes."
 >    Start from the strongest angle and change ONE thing per post (persona, angle, direction or hooks); bring in
 >    the other angles the same way. Every post names `angle_id`, `angle`, `angle_type`, `persona`, `hook_family`,
 >    `hook_idea` (the exact first words), `video_type`, `reference_ids`, `multiply_from` and `changed`. Mix the
->    directions (real-footage, green-screen, animated-mix, paper-cut; at least one no-footage video a week); at
+>    directions (real-footage, green-screen, ugc, animated-mix, paper-cut; lean on the ones they chose today; at
+>    least one no-filming video a week); at
 >    most 1 post in 5 an offer.
-> 3. **Today's three videos = ONE angle (the strongest, or the owner's pick), three directions:** `real-footage`
->    (talk to camera + close-ups, or hands-demo if nobody appears), `green-screen` (explainer), and the no-footage
->    look they picked: `<animated-mix | paper-cut>` (for animated-mix, `mimic.reference_id` = `<their reference, or
->    the best fit>`). Nobody on camera → `real-footage` (hands-demo), `animated-mix` and `paper-cut`, no green-screen. They are the first three posts in the
+> 3. **Today's three videos = ONE angle (the strongest, or the owner's pick), the three directions the owner chose:**
+>    `<e.g. ugc (format pov), animated-mix (look house), paper-cut>`. `real-footage` = talk to camera + close-ups, or
+>    hands-demo if nobody appears; `green-screen` = explainer; `ugc` = `ugc_format` `<format>`; `animated-mix` =
+>    `look` `<mimic (mimic.reference_id <id>) | house>`; `paper-cut`. Each must look and feel different from the other
+>    two (`automations/animated-styles.md`). They are the first three posts in the
 >    calendar (set their `video_id`). For each, create `<HQ>/videos/<id>/video.json` from
 >    `<HQ>/tools/video.template.json`, id `<today>_<video_type>_<short_name>`: `title`, `status` "idea",
 >    `video_type`, `product`, `platforms`, `reference_ids`, `angle`, `goal`, `seconds` (15–45); the `had` block in
@@ -227,9 +248,9 @@ today's three videos. About three minutes."
 >    `family`, with `first_words` (under 2 seconds to say) and `on_screen`. The same proof in all three. Add the
 >    three ids to that angle's `videos` and set it `status` "testing". Leave the storyboard empty: it's made in
 >    Module 3.
-> Rules: each video makeable today by one person with a phone in 10 minutes of filming, one 5-minute green-screen
-> slot, and product photos, cut-outs and moving graphics (the no-footage video needs no filming except the proof
-> clip). Every video is animated (`automations/animated-styles.md`): no plain footage. Respect `on_camera`: if no one appears, talk-to-camera becomes hands and
+> Rules: each video makeable today from what the owner has: 10 minutes of phone filming (only if they picked real
+> footage), one 5-minute green-screen turn (only if picked), and product photos, cut-outs and moving graphics (the
+> no-filming videos need nothing filmed except the proof: `<their proof answer>`). Every video is animated (`automations/animated-styles.md`): no plain footage. Respect `on_camera`: if no one appears, talk-to-camera becomes hands and
 > product with a voice. Green-screen: they talk to camera holding the product while words and graphics pop beside
 > them, so pick a talking-to-camera reference, ideally one with text or graphics beside the person
 > (`automations/green-screen.md` §1).
@@ -251,8 +272,9 @@ TODAY'S THREE VIDEOS · one angle (A01), three ways
                  Hooks: question · myth-buster · proof first
 2 Green screen   you + Clean MAX, "STICKY?" beside you, the cloth test
                  Hooks: shocking fact · mistake · POV
-3 Animated mix   no filming: R003's rhythm with your photos, the cloth test
+3 Animated       no filming: R003's rhythm with your photos, the cloth test
                  Hooks: before-after · number · call-out
+(Each line shows the direction they chose: UGC style, Animated · house style, Paper-cut… as picked.)
 
 YOUR NEXT TWO WEEKS
 6 posts · Tue, Thu, Sat · 8:30pm · TikTok + Instagram
@@ -261,8 +283,10 @@ Each post changes one thing: a new person, a new reason, or a new format
 Say:
 - "This is **multiply**: one good idea, made three ways. Each video has three hooks, so we learn which kind wins."
 - "Every one moves: words pop in, arrows draw, your product slides in. No plain videos."
-- "Today's green-screen video is the one to make now: the green screen is only here today. After the workshop, a
-  cheap green cloth or my AI cut-out does the same job."
+- If they picked the green screen: "Today's green-screen video is the one to make now: the green screen is only here
+  today. After the workshop, a cheap green cloth or my AI cut-out does the same job."
+- If they picked no filming at all: "Nothing to film today except your proof. Your videos are made from your photos."
+- "Every video follows your **taste book**: it's in your brand folder, and you can say 'update my taste' any time."
 - "Reply YES, or tell me what to change, e.g. 'video 2: use the refill pads instead'."
 - Small changes (a product, a day, a time, a hook's words): edit the files yourself, refresh, show the line again.
 - They want a different idea altogether: switch today's three to another angle from the bank yourself (copy its
@@ -276,7 +300,7 @@ Say:
 1. `progress.json`: `done["2"]` = now. Refresh the dashboard (quietly).
 2. `<HQ>/CLAUDE.md`: "Where we are: Module 2 done · next: module3". Under "The brand": two lines, "Angles: <n> in
    the bank (<ids>); today's angle <id>: <problem> → <angle>." and "References: <n> studied, <n> picked. Calendar
-   from <date>. Today's videos: <three ids>."
+   from <date>. Today's videos: <three ids>." and "Taste book: brand/tastebook.md".
 3. Say:
    - "Done: you have your best ideas, proof they sell, and two weeks of posts."
    - Value line: "That's a day of scrolling, note-taking and planning for a marketing assistant, in under an hour."
@@ -304,5 +328,8 @@ Say:
 - **They want to use a trending song:** "Business accounts can't use most trending songs. We'll use music that's
   cleared for brands, in Module 4." (`knowledge/platforms.md` §2)
 - **The director's plan uses a product or claim they don't have:** fix it yourself in the file, and say so.
-- **Running behind:** skip Step 7 (the library tour). Step 8 stays (the problems menu, and the look: default the
-  mimic animated mix with the best reference; let the director pick today's angle). The plan card in Step 10 is the must.
+- **The taste book worker isn't back by Step 10:** carry on; Module 3 waits for it before drawing the animatics. It
+  fails → write a short one yourself from the 3 best references' `direction` notes (`automations/tastebook.md` step 2).
+- **Running behind:** skip Step 7 (the library tour) and the "videos you love" question. Step 8 stays (the problems
+  menu, and the directions: take the suggestion ★; let the director pick today's angle). The taste book still runs
+  in the background. The plan card in Step 10 is the must.

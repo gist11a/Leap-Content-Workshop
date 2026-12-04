@@ -1,11 +1,12 @@
 # Module 3 · Scripts, storyboards + your filming guide (about 35 minutes)
 
 **They get:** a storyboard preview for each of today's three videos, approved by them, a script for each, and a
-filming list to use at lunch and at their green-screen slot.
-**Files touched:** `videos/<id>/video.json` (storyboard, hooks, `green_screen.slot`, `mimic`), `videos/<id>/storyboard/`,
+filming list for lunch (only for videos that need filming, plus the proof).
+**Files touched:** `videos/<id>/video.json` (storyboard, hooks, `mimic`, `look`, `ugc_format`), `videos/<id>/storyboard/`,
 `videos/<id>/work/` (the draft animatics), `videos/<id>/script.md`, `approvals.json`, `progress.json`, `<HQ>/CLAUDE.md`.
 **Recipes:** `<HQ>/automations/storyboard-preview.md`, `<HQ>/automations/animated-styles.md` (§1 motion layer, §2
-mimic, §3 paper-cut, §4 the animatic) and `<HQ>/automations/green-screen.md` §1–2. Read them now. **The basis:** `<HQ>/knowledge/hook-angle-direction.md`
+mimic, §2b house style, §3 paper-cut, §4 the animatic, §6 UGC style), `<HQ>/automations/green-screen.md` §1–2 (only if
+a green-screen video was picked), `<HQ>/knowledge/edit-standard.md` and `<HQ>/brand/tastebook.md`. Read them now. **The basis:** `<HQ>/knowledge/hook-angle-direction.md`
 (§2 hook families, §5 the 7 beats). Every storyboard is built from its video's `had` block, not from a reference.
 **Helpers and Opus calls:** **director (Opus) once**, for all three storyboards · worker (Sonnet) builds the three
 draft animatics and snapshots their frames, then writes the scripts · runner (Haiku) cuts out product photos, refreshes.
@@ -15,9 +16,11 @@ draft animatics and snapshots their frames, then writes the scripts · runner (H
 Follow START.md's rules all the way through: short messages, lettered menus, one question at a time, no tech words.
 This module is tight on time: start helpers in the background and keep talking while they work.
 The three videos are the ones Module 2 made (`videos/*/video.json` with `status` "idea"). Call them by their titles.
-They are **one angle × three directions** (real-footage, green-screen and a no-footage one: animated-mix or
-paper-cut; or hands-demo, animated-mix and paper-cut if nobody is on camera): the same `had` block (problem,
-angle, persona, proof) in three formats, each with hooks A/B/C from three different hook families.
+They are **one angle × the three directions the owner chose in Module 2** (any three of real-footage,
+green-screen, ugc, animated-mix (mimic or house), paper-cut; read each `video_type`, `look`, `ugc_format`): the same
+`had` block (problem, angle, persona, proof) in three formats, each with hooks A/B/C from three different hook
+families. **Taste book first:** if `brand/tastebook.md` isn't there yet (Module 2's worker still running or failed),
+wait for it or write the short one yourself (`automations/tastebook.md` step 2) before Step 3.
 
 ---
 
@@ -27,7 +30,7 @@ angle, persona, proof) in three formats, each with hooks A/B/C from three differ
 ```
 MODULE 3 OF 9 · SCRIPTS, STORYBOARDS + FILMING GUIDE
 ──────────────────────────────────
-YOU GET: three storyboards you approve, and a list to film at lunch
+YOU GET: three storyboards you approve, and what (if anything) to film at lunch
 ```
 Say, short:
 - "Before anything is filmed or made, you see a **storyboard**: one moving frame per shot, the words, the timing."
@@ -43,22 +46,30 @@ all three videos in this one call** (ids: `<the three ids>`), with these additio
 > - real-footage: shots one person films in 10 minutes in one place, following `brand.json` → `on_camera` (hands
 >   only or product only if that's what they chose). Every shot gets a `motion` line from the motion layer
 >   (`automations/animated-styles.md` §1): footage never sits plain. `character.note` says who films.
-> - animated-mix: write `mimic` (the reference's grammar, §2) from the picked reference's labels; shots built from
->   their product cut-outs, moving words, icons and charts in that rhythm, no footage except the proof clip. Name
->   the photo each shot uses in `frame_prompt`.
+> - animated-mix, `look` mimic: write `mimic` (the reference's grammar, §2) from the picked reference's labels; shots
+>   built from their product cut-outs, moving words, icons and charts in that rhythm, no footage except the proof.
+>   `look` house: the brand's motion-graphics style (§2b): a number or question hook, diagrams, counters, step cards.
+>   Name the photo each shot uses in `frame_prompt`.
+> - ugc: the `ugc_format` (§6): a phone-native feel from their photos, a cut every 1.2–1.8 s, native captions, the
+>   brand or owner speaking (never a fake customer); name the photo or crop for each shot.
+> - **Every type:** follow `brand/tastebook.md` (cut length, caption style, type, colours, transitions, sounds) and
+>   `knowledge/edit-standard.md` §2–3 (one story, one look; the hook lands in 0.5 s, cut right after it). Each of the
+>   three videos must look clearly different from the other two.
 > - paper-cut: the paper world (§3): product cut-outs with white edges, paper figures (or a photo cut-out of the
 >   owner, if they appear), torn-paper reveals between beats, a voice; no footage except the proof clip.
 > - green-screen: 7 shots, one per beat, each with `scene` and `position` (`automations/green-screen.md` §1). Filmed in 3 takes
->   in a 5-minute slot: the hooks, the whole script (product lifted at the FIX line), the product alone. If the product, its pack or their usual outfit is green, say so in `notes`.
+>   in about 5 minutes at the station: the hooks, the whole script (product lifted at the FIX line), the product alone. If the product, its pack or their usual outfit is green, say so in `notes`.
 > - `product_refs`: up to 3 paths from the product's `photos`.
 > - **Build every storyboard from its `had` block** (`knowledge/hook-angle-direction.md` §5): 7–9 shots in beat
 >   order, each with its `beat` (hook, problem, why, how, stakes, fix, proof; HOW may take two shots). Problem first;
 >   the product appears **only from the FIX shot on**, never in the first 4 seconds. The **last shot is the PROOF**:
 >   the `had.proof`, filmed for real in one take, never cut, never faked; its `action` says "one real take, never
 >   cut"; the call to action goes on screen over it. Seconds scaled from the §5 table to `seconds`.
-> - The proof is filmed **once at lunch** (with the real-footage takes) and ends all three videos: the animated-mix
->   or paper-cut uses that clip as its last shot (in a phone frame, polaroid or torn-paper window); the green-screen shows it on a big card beside them (or they do the test live
->   in take 2, if it fits at the station).
+> - The proof is filmed **once at lunch** (with the real-footage takes, or as a 10-second hands-only clip if no
+>   video needs filming; or the real photo/clip the owner has: Module 2's proof answer) and ends all three videos:
+>   ugc shows it full screen; animated-mix and paper-cut in a phone frame, polaroid or torn-paper window; the
+>   green-screen on a big card beside them (or live in take 2). "No proof today" → the videos end on the FIX with no
+>   proof claim.
 > - `hook_variants`: keep Module 2's A, B and C and **their families**. You may sharpen the words and the on-screen
 >   text; never change a family, and never add a hook the body doesn't pay off.
 
@@ -79,7 +90,9 @@ the look of the finished video. No AI pictures. About 10 minutes for all three."
    > `motion`, the brand colours and fonts, the product cut-outs from `brand/product-photos/cutouts/` (only from the
    > FIX shot on). real-footage: a grey "you here" silhouette (or grey hands) and a grey box where each take goes.
    > green-screen: the scene with a grey "you stand here" silhouette at each shot's `position` (green-screen §1).
-   > animated-mix: the mimicked rhythm from `mimic.grammar`. paper-cut: the paper look and stop-motion (§3). The proof
+   > ugc: the `ugc_format` with native captions and quick cuts (§6). animated-mix: `look` mimic, the rhythm from
+   > `mimic.grammar`; `look` house, the brand's motion-graphics style (§2b). paper-cut: the paper look and
+   > stop-motion (§3). Every type in the taste book's fonts, colours, caption style and cut length. The proof
    > shot: a grey box "your proof clip" for now. `npx hyperframes check "videos/<id>/work" --json` (fix errors), then
    > `npx hyperframes snapshot "videos/<id>/work" --no-end --at <mid-point of each shot>`; copy each PNG to `videos/<id>/storyboard/frame-<NN>.png`,
    > set each shot's `frame` and `storyboard.frames_from` "animatic". If time allows, `npx hyperframes render "videos/<id>/work"
@@ -135,7 +148,8 @@ Writing the script doesn't move the status (it stays "approved"). Refresh when d
 
 ## Step 6 · Your filming guide (a card per video, then the phone settings)
 
-The real-footage card (filmed at lunch), from the script's Filming guide, EXAMPLE:
+Cards only for the videos that need filming (real-footage, green-screen) and for the proof. The real-footage card
+(filmed at lunch), from the script's Filming guide, EXAMPLE:
 ```
 FILM AT LUNCH · WHY FLOORS STAY STICKY (real footage)
 ──────────────────────────────────                                    (EXAMPLE)
@@ -147,11 +161,10 @@ Take 4  PROOF: white cloth on the floor, grey, then clean  kitchen floor · 8 s 
         ★ ONE TAKE, DON'T STOP, NEVER CUT. All three videos end on this.
 B-roll  Close-up of the pad · hands wringing it · mop in use · the pack   (5 s each)
 ```
-For the green-screen, ask once: "What's your green-screen slot number? It's on your name card." Save it to
-`video.json` → `green_screen.slot`. Then its card: the one in `automations/green-screen.md` §2, with their title,
-slot, product and side filled in. Shortened EXAMPLE:
+For a green-screen video, its card: the one in `automations/green-screen.md` §2, with their title, product and side
+filled in. They go when the station is free (no slot numbers). Shortened EXAMPLE:
 ```
-GREEN SCREEN · WHY FLOORS STAY STICKY        slot 7 · about 5 minutes
+GREEN SCREEN · WHY FLOORS STAY STICKY        about 5 minutes
 ──────────────────────────────────                                    (EXAMPLE)
 Feet on the tape mark, 1–1.5 big steps in front of the green · phone upright, eye level, back camera
 Take 1  Hooks A, B and C, each twice, looking into the lens
@@ -162,10 +175,17 @@ Proof   your cloth clip from lunch plays on a big card beside you: point at it
 ```
 Say: "No green clothes: green disappears on screen. Wipe the lens first. The station lead at the green screen can
 film it on your phone for you."
-For the no-footage video (animated-mix or paper-cut): nothing to film. Its last shot is the same proof take from
-lunch, and any hands-and-product clips they get are a bonus. Say: "Your third video is made from your photos. The
-voice for this one we choose after lunch: a voice note of your own, an ElevenLabs voice, or words on screen. If you like, record a
-voice note of the line at lunch too."
+For no-filming videos (ugc, animated-mix, paper-cut): nothing to film. Their last shot is the proof (the take from
+lunch, or the photo or clip they have), and any hands-and-product clips they get are a bonus. If **no** video needs
+filming, the only card is the proof:
+```
+FILM AT LUNCH · YOUR PROOF (10 seconds)                               (EXAMPLE)
+──────────────────────────────────
+Hands only, phone upright, by a window · the cloth on the floor: grey, then one swipe, then clean
+★ ONE TAKE, DON'T STOP, NEVER CUT. All three videos end on this.
+```
+Say: "These videos are made from your photos. The voice we choose after lunch: a voice note of your own, an
+ElevenLabs voice, or words on screen. If you like, record a voice note of the lines at lunch too."
 
 Then the phone settings, once:
 ```
@@ -184,17 +204,18 @@ Say:
 ## Step 7 · Close the module
 
 1. `progress.json`: `done["3"]` = now. Refresh the dashboard (quietly).
-2. `<HQ>/CLAUDE.md`: "Where we are: Module 3 done · next: module4 (they film at lunch; green-screen slot
-   <n>)". Under "The brand", today's videos line: "storyboards approved <date>".
+2. `<HQ>/CLAUDE.md`: "Where we are: Module 3 done · next: module4 (lunch: <what they film, or only the proof, or
+   nothing>)". Under "The brand", today's videos line: "storyboards approved <date>".
 3. Say:
    - "Done: three storyboards you approved, three scripts, and your filming list."
    - Value line: "That's a production meeting and a script writer's morning, in half an hour."
    - Progress card: `YOUR DAY   ■■■□□□□□□   3 of 9` · `BADGE UNLOCKED: DIRECTOR'S CUT`, then
      "🏅 **Director's Cut** unlocked. Your progress page just lit up."
    - "Quick check: Settings → Usage. If the bar is past about 70%, tell me."
-   - Gate: "That's 3 of 9 done. One short module on your video tools, then lunch. **At lunch, film with this
-     list and go to the green screen at your slot, then drag the files into DROP FOOTAGE HERE.** Any names are
-     fine; I'll sort them.
+   - Gate: "That's 3 of 9 done. One short module on your video tools, then lunch. **At lunch, film what's on your
+     cards** (the green screen: go when it's free), **then drag the files into DROP FOOTAGE HERE.** Any names are
+     fine; I'll sort them." (Nothing to film → "At lunch, just film your 10-second proof, or relax: your videos are
+     made from your photos.")
      Type **module4** when you're ready."
 
 ## If things go wrong
@@ -205,17 +226,17 @@ Say:
   for now; fix the cut-out in Module 5.
 - **They don't like any of the three ideas:** keep the one they like most, redo one from a picked reference yourself,
   and park the third for next week (`calendar/ideas.json`). Two approved videos is fine for today.
-- **They're shy on camera:** switch the real-footage shots to hands and voice-over (`hands-demo`), update
-  `on_camera`, and edit the shots yourself. Say: "Lots of top sellers never show a face." Swap the green-screen for
-  the other no-footage look (paper-cut or animated-mix): copy its `had` and hooks into a new card, the director isn't
-  needed. Or a colleague stands in at the green screen.
+- **They're shy on camera, or can't film after all:** swap that video to a no-filming direction ("swap video 2 to
+  UGC style": change `video_type` / `look` / `ugc_format`, keep `had` and the hooks, redraw its animatic yourself
+  or with the same worker; the director isn't needed). Or switch real footage to hands only (`hands-demo`). Say:
+  "Lots of top sellers never show a face." Or a colleague stands in at the green screen.
 - **Green product or green clothes:** green parts disappear. Swap the outfit if they can. A green product: film its
   shots on a table away from the screen (the scene shows them on a card), or we use the AI cut-out after lunch
   (slower) (`automations/green-screen.md` §1).
-- **They missed their slot:** ask the station lead for the next free slot, or a slot in the afternoon break.
+- **The green-screen queue is long:** go in the afternoon break, or swap that video to a no-filming direction.
 - **The proof doesn't show clearly** (the cloth barely changes, bad light): film it once more by a window. Never
   speed it up, cut it or fake it. Still unclear → say so in one line; the videos end on the FIX with no proof claim
   (note it in each `video.json` → `notes`), and the angle goes back to the director next Monday.
 - **They didn't bring the product:** film the real-footage video tonight; they can drop the files in any time.
-  The no-footage video goes ahead after lunch anyway. Green-screen: hold the pack or a photo of it on their phone; the
+  No-filming videos go ahead after lunch anyway. Green-screen: hold the pack or a photo of it on their phone; the
   scene shows the real product photos on cards.

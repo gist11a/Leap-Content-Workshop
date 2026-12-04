@@ -47,8 +47,10 @@
   "best_times": [],
   "owner_email": null,
   "morning_email": false,
-  "notes": "Filled in during Module 1. claims_allowed: only claims the owner can prove. platforms: their account handles. on_camera: who appears in videos. branded_content: stays false; a paid partnership is marked per video (video.json branded_content). AI labels are decided per video (video.json ai_label). music_beds: [{file, title, by, licence, source, credit, mood, saved_on}] in brand/music/ (Module 4). elevenlabs: filled in Module 4 from the connector's usage check (knowledge/elevenlabs.md); takes = voice versions per line, the owner's choice.",
+  "notes": "Filled in during Module 1. claims_allowed: only claims the owner can prove. platforms: their account handles. on_camera: who appears in videos. branded_content: stays false; a paid partnership is marked per video (video.json branded_content). AI labels are decided per video (video.json ai_label). music_beds: [{file, title, by, licence, source, credit, mood, saved_on}] in brand/music/ (Module 4). elevenlabs: filled in Module 4 from the connector's usage check (knowledge/elevenlabs.md); takes = voice versions per line, the owner's choice. sfx: the CC0 sound pack in brand/sfx/ [{file, title, by, licence, source}] (automations/tastebook.md). loves: links to videos the owner loves (Module 2), read once for the taste book. Taste book: brand/tastebook.md.",
   "music_beds": [],
+  "sfx": [],
+  "loves": [],
   "elevenlabs": {
     "connected": false,
     "plan": null,

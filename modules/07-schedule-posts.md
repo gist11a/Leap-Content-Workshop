@@ -130,7 +130,7 @@ DONE." Never try it.
 
 Say: "Shopee Video has no booking page on the laptop. You post it from the Shopee app on your phone. I'll get it
 ready."
-1. Pick the strongest video for Shopee (the real-footage one, hook A, unless they prefer another). Write a short
+1. Pick the strongest video for Shopee (the real-footage or UGC-style one, hook A, unless they prefer another). Write a short
    Shopee caption from its TikTok caption: no hashtag walls, no claim that isn't in `brand/products.json`. Add a
    `schedule.json` item with `platform` "shopee_video", `status` "ready".
 2. Card:

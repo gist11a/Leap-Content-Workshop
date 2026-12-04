@@ -196,8 +196,8 @@ Open the four stills for them (Mac `open "<png>"`; Windows Git Bash
    - "**Collage B-roll**: needs a paid Gemini developer account and another AI tool (Codex). Extra monthly cost."
    - "**ReelMimic**: the deep version of today's mimic: copies a reference's pacing in detail, but takes 1 to 3.5
      hours per video. (HyperFrames' own copy-a-video tools are part of its paid Pro plan.)"
-   - "Today's tools already make all four styles: real footage with animations, green screen, the mimic animated mix
-     and the paper-cut mix. Ask your trainer if you want one later."
+   - "Today's tools already make all five styles: real footage with animations, green screen, UGC style, fully
+     animated (mimic or your house style) and the paper-cut mix. Ask your trainer if you want an extra later."
 
 ## Step 8 · Close the module (and lunch)
 
@@ -220,7 +220,8 @@ Open the four stills for them (Mac `open "<png>"`; Windows Git Bash
      - "Now lunch, and filming. Open your filming guide from this morning on your phone, or look at it on the
        dashboard."
      - "Film every take on the list: vertical, wipe the lens, window light, quiet room, three tries of the hook line."
-     - "Go to the green screen at your slot (slot <n>, on your name card). The station lead can film it for you."
+     - Green-screen video picked: "Go to the green screen when it's free; the station lead can film it for you."
+     - Nothing to film: "Just your 10-second proof, if your cards show one. Your videos are made from your photos."
      - "Then drag every file from your phone into **DROP FOOTAGE HERE** in your Content HQ. Any names are fine."
      - "Phone to laptop: AirDrop (iPhone to Mac), or a cable, or Google Drive / WhatsApp to yourself. Ask a trainer
        if it's slow."

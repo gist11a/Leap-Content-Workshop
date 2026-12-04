@@ -65,7 +65,7 @@ Worker job (all chosen platforms, one after another, in one job):
 > watching after 3 seconds: YouTube "stayed to watch"; Instagram 100 minus "skip rate"; TikTok only if a 3-second
 > figure is shown), `followers_gained`. As shown; `null` if not shown. Never work a number out from a chart.
 > Tag each, from its cover and caption: `video_type` (the §4 "Video type" column of `knowledge/hook-angle-direction.md`: real-footage, green-screen,
-> animated-mix or paper-cut), `hook` (`{"first_words", "on_screen_text"}`, as seen; `null` if you can't
+> ugc, animated-mix or paper-cut), `hook` (`{"first_words", "on_screen_text"}`, as seen; `null` if you can't
 > tell), and in the words of `knowledge/hook-angle-direction.md`: `hook_family` (§2), `angle_type` (§3), `direction`
 > (§4 format), `problem` and `angle` (one line each, as the post says them). Label only where you can tell from the
 > cover, first words and caption; otherwise `null`. Set `video_id` null, `variant` null, `angle_id` null,

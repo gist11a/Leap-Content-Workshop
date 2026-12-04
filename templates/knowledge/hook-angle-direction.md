@@ -11,7 +11,7 @@ ANGLE TYPE which kind of idea it is (§3)                  myth-buster
 PERSONA    who talks, to whom                             a tired mum, talking to camera in her kitchen
 PROOF      what the camera shows that proves it           a white cloth wiped after mopping: grey, then clean
 HOOKS      3 openings, each from a different family (§2)  only the first 2 seconds change
-DIRECTION  the format and how it's made (§4)             talk to camera · green screen · mimic animated mix · paper-cut
+DIRECTION  the format and how it's made (§4)             talk to camera · green screen · UGC style · animated · paper-cut
 SCRIPT     the 7 beats (§5)                               problem first, product last, the proof is the ad
 ```
 
@@ -90,10 +90,13 @@ Short-form versions of the classic content-idea types (the first column is the i
 | `interview`: street-interview style | `real-footage` | yes | a question to friends or staff (real people, with permission) |
 | `hands-demo`: only hands and the product | `real-footage` | yes, no face | for owners who don't want to be on camera |
 | `green-screen`: explainer on the green screen | `green-screen` | yes | persona on the green screen; the WHY/HOW drawn beside them |
-| `animated-mix`: mimic a winning reference | `animated-mix` | **no** | its rhythm and look, with their product cut-outs, moving words, icons, a voice |
+| `ugc`: UGC style, made from photos | `ugc` | **no** | a creator-made phone feel: POV, lists, checklists, quick cuts, native captions, an honest brand voice |
+| `animated-mix`: mimic a winning reference | `animated-mix` (`look` mimic) | **no** | its rhythm and look, with their product cut-outs, moving words, icons, a voice |
+| `motion-graphics`: the brand's house style | `animated-mix` (`look` house) | **no** | number-led hook, diagrams, counters, the product card, all in the brand's look |
 | `paper-cut`: cut-paper stop-motion | `paper-cut` | **no** | product cut-outs, paper figures, torn-paper reveals, a voice |
 
-How each one looks and moves: `automations/animated-styles.md`. **Every direction is animated:** footage always gets
+How each one looks and moves: `automations/animated-styles.md`; the quality bar for all of them:
+`knowledge/edit-standard.md`. **Every direction is animated:** footage always gets
 the motion layer (words slamming in, punch-ins, arrows and diagrams on WHY/HOW, counters, the product card at FIX).
 Real clips can sit inside an animated-mix or paper-cut shot; the proof is always real.
 
@@ -119,7 +122,7 @@ the proof, not the pack** · export every hook version.
 From one decided angle:
 - **New persona:** same script, a different person (a dad, a student, a couple, staff).
 - **New angle:** same problem, a different reason or moment (morning, before guests, after a party).
-- **New direction:** same angle, another format (talk to camera → green screen → animated mix → paper-cut).
+- **New direction:** same angle, another format (talk to camera → green screen → UGC style → animated → paper-cut).
 - **New hooks:** 3 more families on the same body.
 One angle → 6–10 videos. The weekly plan multiplies last week's winner before inventing anything new.
 

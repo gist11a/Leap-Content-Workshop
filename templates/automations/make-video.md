@@ -3,6 +3,8 @@
 - **helper:** worker (Sonnet) for the HyperFrames build; runner (Haiku) for transcripts, frame checks and exports.
 - **Only for videos whose `storyboard.approved` is true.** Never start a full render without it.
 - Build in `videos/<id>/work/`; finished files go to `videos/<id>/exports/`.
+- **Quality bar: `knowledge/edit-standard.md`** (the taste book `brand/tastebook.md`, the cut pass, pacing numbers,
+  easing, library sound on the cut, safe zones, the review pass and the score). Read both before building.
 - **Every video is open in the editor** (HyperFrames Studio, `automations/open-in-studio.md`): the owner can change
   anything there, and Claude builds on their edits, never over them.
 - **Built on the Hook · Angle · Direction template** (`knowledge/hook-angle-direction.md`): the shots follow the
@@ -22,24 +24,28 @@
 7. **Nothing plain:** the motion layer on every beat (`automations/animated-styles.md` §1), a transition at every
    beat change, and a sound on every motion.
 
-## The four video types (directions)
+## The five video types (directions)
 1. **real-footage** — their own takes (a face, or only hands and the product), cut to the beats, hook first, jump
    cuts, **with the motion layer on top** (animated-styles §1): words slamming in, punch-ins, arrows and diagrams on
    WHY/HOW, step cards, counters, the product card with its price at FIX (price only from `brand/products.json`),
    ending on the proof take with the call to action over it.
    Runner: `npx hyperframes transcribe "<take>" --model small -d "videos/<id>/work"` (local engine) for each take, moving
-   each `transcript.json` to `footage/take-<NN>.transcript.json` before the next. Worker: build the composition from the
-   takes and the transcript with the `/hyperframes` skills; trim silences and retakes.
+   each `transcript.json` to `footage/take-<NN>.transcript.json` before the next. Worker: **the cut pass first**
+   (`edit-standard.md` §4: best take, silences over 0.35 s, stutters and false starts out, cut straight after the
+   hook), then the composition with the `/hyperframes` skills.
 2. **green-screen** — the owner on the workshop green screen, holding the product, with an animated HyperFrames scene
    around them (big word behind their head, the WHY/HOW drawn beside them, product cards at FIX, price tag, ticks,
    captions, the proof on a card with the call to action). Keying and the scene build: `automations/green-screen.md`.
-3. **animated-mix** (no footage needed) — "mimic": a winning reference's rhythm and look (`video.json` → `mimic`),
-   built from their product cut-outs, moving words, icons, charts, any real clips they have, AI B-roll from Module 6
-   if approved, and a voice: `automations/animated-styles.md` §2.
-4. **paper-cut** (no footage needed) — a cut-paper world: product cut-outs with white edges, paper figures or a photo
+3. **ugc** (no filming) — UGC style: a phone-native, creator-made feel from their product photos, quick cuts, native
+   captions, an honest brand voice (never a fake customer): `automations/animated-styles.md` §6 (`ugc_format`).
+4. **animated-mix** (no filming) — fully animated: `look` "mimic" copies a winning reference's rhythm
+   (`video.json` → `mimic`, animated-styles §2) or `look` "house" uses the brand's own motion-graphics style
+   (animated-styles §2b); product cut-outs, moving words, icons, charts, any real clips they have, AI B-roll from
+   Module 6 if approved, and a voice.
+5. **paper-cut** (no filming) — a cut-paper world: product cut-outs with white edges, paper figures or a photo
    cut-out of the owner, torn-paper reveals, stop-motion, paper sounds, a voice with captions on paper strips:
    `automations/animated-styles.md` §3.
-- Mixes: a real clip can sit inside an animated-mix or paper-cut shot (phone frame, polaroid, torn-paper window); the
+- Mixes: a real clip can sit inside a ugc, animated-mix or paper-cut shot (phone frame, polaroid, torn-paper window); the
   proof is always a real clip or a real photo, whole.
 - Voiceovers and sound effects (optional): `automations/voice-and-sound.md` (ElevenLabs, free credits, priced first). Every audio file goes in `video.json` → `audio`.
 
@@ -47,7 +53,9 @@
 1. **Draft and check before the full render:** worker builds the draft, then `npx hyperframes snapshot "videos/<id>/work" --no-end --at <each
    shot's mid-point>` and compares each PNG with the storyboard frame (same framing, text readable inside the middle
    80%, product clear, the shot's `motion` there) **and with its beat**: no product before the FIX shot; WHY/HOW have a close-up or graphic;
-   the last snapshot is the proof with the call to action on it (not a pack shot). Go through the edit checklist.
+   the last snapshot is the proof with the call to action on it (not a pack shot). Go through the edit checklist,
+   then the **review pass** (runner, Haiku: every line of the edit list keep / cut / move, `edit-standard.md` §9)
+   and the **score** (§10, 9 or more, saved in `video.json` → `quality`).
    Fix, then snapshot again. Make sure the video's editor is open (`automations/open-in-studio.md` §2; it reloads by
    itself). Show the owner 3 of the snapshots and the editor link: "This is how it looks. Play it or change anything
    in your editor. Make it?" On YES, set `status` "edited". If they edited in the editor first: open-in-studio §4

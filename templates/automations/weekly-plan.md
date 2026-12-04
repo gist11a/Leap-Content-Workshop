@@ -28,8 +28,9 @@
         hasn't tried.
      3. **A new angle only if a slot is left, or nothing won yet** (too few posts or numbers to call a winner): the
         director decides it on the template, adds it to the angle bank (`status` "new"), and it takes the slot.
-     Keep the directions in the mix (real-footage, green-screen, animated-mix, paper-cut; at least one
-     no-footage video a week so a busy week still posts), at most 1 post in 5 an offer, and every post naming `angle_id`,
+     Keep the directions in the mix (real-footage, green-screen, ugc, animated-mix, paper-cut; mostly the ones the owner
+     can make, see `<HQ>/CLAUDE.md` "Today's directions"; at least one
+     no-filming video a week so a busy week still posts), at most 1 post in 5 an offer, and every post naming `angle_id`,
      `angle_type`, `persona`, `hook_family` and `hook_idea`.
 4. **Director call 2: storyboards (optional).** For up to 3 of next week's posts, create `videos/<id>/video.json` with
    the storyboard (as `automations/storyboard-preview.md` step 1): `had` copied from the angle plus `multiply_from`

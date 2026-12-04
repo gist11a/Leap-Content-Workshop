@@ -35,8 +35,9 @@ Details live in `brand/`, `research/`, `calendar/` and `videos/`.
 - `videos/<YYYY-MM-DD>_<type>_<product>/` — one folder per video: `video.json` (the card), `script.md`,
   `storyboard/` (preview frames), `footage/`, `work/` (HyperFrames project, open in the editor; green-screen cut-outs), `audio/`
   (voiceovers and sound effects), `ai/` (generated images and B-roll + `prompts.json`), `exports/` (finished files +
-  `captions.txt`). Video types: `real-footage`, `green-screen`, `animated-mix`, `paper-cut`
-  (`automations/animated-styles.md`; the last two need no footage; footage always gets the motion layer).
+  `captions.txt`). Video types: `real-footage`, `green-screen`, `ugc`, `animated-mix`
+  (`look` mimic or house), `paper-cut` (`automations/animated-styles.md`; the last three need no filming; footage
+  always gets the motion layer). Quality bar for every video: `knowledge/edit-standard.md` + `brand/tastebook.md`.
 - `posts/schedule.json` — posts prepared and scheduled. `posts/posted.json` — what went live, with links.
 - `analytics/<YYYY-MM-DD>.json` — numbers read that day. `analytics/learnings.md` — what works, in plain words.
 - `automations/` recipes · `automations.json` · `approvals.json` · `alerts.json` · `progress.json`.
@@ -67,6 +68,11 @@ Shape: `tools/video.template.json`. `status` moves only forward (except a storyb
 - **"change this to …"** (they clicked something in the editor) → open-in-studio §4: read the selection, change only
   that, then check.
 - **"close the editors"** → open-in-studio §6.
+- **"swap video <n> to <UGC style / animated / paper-cut / real footage / green screen>"** → change that video's
+  `video_type` (and `look` / `ugc_format`), keep its `had` and hooks, redraw its storyboard animatic, ask for a new
+  storyboard YES. Only before it's made (status up to "approved"); after that it becomes a new video.
+- **"update my taste"** → `automations/tastebook.md` again (new references or a winning look).
+- **"make it moody / faster / calmer / more premium / bigger hook"** → `knowledge/edit-standard.md` §11.
 - **"refresh my dashboard"** → run the refresh step, then "Press Cmd+R / Ctrl+R on the dashboard."
 - **"file my footage"** → the footage recipe now (`automations/footage-inbox.md`).
 - **"research again"** → `automations/research-refresh.md` (asks first: it uses Kalodata and browser time).
@@ -77,7 +83,7 @@ Shape: `tools/video.template.json`. `status` moves only forward (except a storyb
 - **"schedule my posts"** → `automations/schedule-posts.md` (the owner at the laptop: they pick files and press Schedule).
 - **"make a voiceover for <video>"** / **"add sound effects"** / **"clean up the sound"** → `automations/voice-and-sound.md`.
 - **"how many ElevenLabs credits do I have?"** → the connector's usage check, one line.
-- **"make my videos"** → `automations/make-video.md` for every video in `recorded` (and approved animated-mix or
+- **"make my videos"** → `automations/make-video.md` for every video in `recorded` (and approved ugc, animated-mix or
   paper-cut videos): preview stills and a YES per video before each render.
 - **"render my hook variants"** → `automations/make-video.md` step 3 for videos that have only hook A.
 - **"pause my automations"** / **"resume my automations"** → see "How to schedule an automation".

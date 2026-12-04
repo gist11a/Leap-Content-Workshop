@@ -29,11 +29,11 @@ the other side). How the 7 beats look here:
 **Frames (the animatic, `automations/animated-styles.md` §4):** before filming, the worker builds the draft scene
 with a grey **"you stand here" silhouette** (an inline SVG shape in their `position`), the big word, the WHY/HOW
 drawings and the product cards, and snapshots each shot's mid-point → `storyboard/frame-<NN>.png` (`frames_from`
-"animatic"). After the slot, the real cut-out replaces the silhouette in the same draft and the frames are
+"animatic"). After filming, the real cut-out replaces the silhouette in the same draft and the frames are
 snapshotted again (Module 5). No AI pictures.
 
-**The slot:** at the workshop each owner has a green-screen slot number (on their name card). Save it in
-`green_screen.slot` and put it on the filming card.
+**At the workshop** the green screen runs as a simple queue: owners go when it's free (lunch to Module 5); the
+station lead can film for them. No slot numbers.
 
 **Watch for green in the product or clothes.** If the product, its pack or their outfit is green, say so at
 storyboard time: green parts will disappear. Options: film the product shots on a table away from the screen (as
@@ -41,7 +41,7 @@ B-roll the scene shows on a card), swap the outfit, or use the AI cut-out instea
 
 ## 2. Filming at the green-screen station (the card the owner takes)
 ```
-GREEN SCREEN · <title>                       slot <n> · about 5 minutes
+GREEN SCREEN · <title>                       about 5 minutes
 ──────────────────────────────────
 Stand 1–1.5 big steps in front of the green, not touching it. Feet on the tape mark.
 Phone upright, at eye level, 1.5 m away, back camera. 1080p 30 fps. Tap your face to lock focus.

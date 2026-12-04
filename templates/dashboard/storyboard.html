@@ -120,7 +120,9 @@ td.n{font:600 12px var(--mono);width:36px;color:var(--ink2)}
   function src(p){ if (!p) return null; if (/^(https?:|data:)/.test(p)) return p;
     return /^(brand|videos|research)\//.test(p) ? "../" + p : "../videos/" + encodeURIComponent(id) + "/" + p; }
   function img(p, alt){ var s = src(p); return s ? '<img src="' + esc(s) + '" alt="' + esc(alt) + '" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;none&quot;>No photo yet</div>\'">' : '<div class="none">—</div>'; }
-  var STYLE = {"real-footage":"Real footage + motion layer","green-screen":"Green screen + animated scene","animated-mix":"Mimic animated mix","paper-cut":"Paper-cut mix","product-edit":"Animated mix"};
+  var STYLE = {"real-footage":"Real footage + motion layer","green-screen":"Green screen + animated scene","ugc":"UGC style","animated-mix":"Animated","paper-cut":"Paper-cut mix","product-edit":"Animated mix"};
+  var LOOK = {"mimic":"mimic","house":"house style"}, UGCF = {"pov":"POV","wish-i-knew":"wish I knew","checklist":"checklist","mistakes":"mistakes","how-i-use-it":"how I use it","question-reply":"question reply"};
+  function sty(v){ var b = STYLE[v.video_type] || v.video_type || "", x = v.video_type === "animated-mix" ? LOOK[v.look] || v.look : v.video_type === "ugc" ? UGCF[v.ugc_format] || v.ugc_format : ""; return x ? b + " · " + x : b; }
 
   function render(){
     id = decodeURIComponent((location.hash || "").slice(1));
@@ -131,7 +133,7 @@ td.n{font:600 12px var(--mono);width:36px;color:var(--ink2)}
       app.innerHTML = '<div class="head"><div><h1>Storyboards<span class="dot">.</span></h1><div class="sub">Pick a video</div></div></div>' +
         (id ? '<p class="warn">No video called "' + esc(id) + '" yet. Ask Claude to refresh your dashboard, then press Cmd+R / Ctrl+R.</p>' : "") +
         (ks.length ? '<div class="list">' + ks.map(function(k){ var v = videos[k] || {}; var sb = v.storyboard || {};
-          return '<a href="#' + esc(encodeURIComponent(k)) + '"><span><b>' + esc(v.title || k) + '</b><br><span class="sub mono">' + esc([k, STYLE[v.video_type] || v.video_type].filter(Boolean).join(" · ")) + '</span></span>' +
+          return '<a href="#' + esc(encodeURIComponent(k)) + '"><span><b>' + esc(v.title || k) + '</b><br><span class="sub mono">' + esc([k, sty(v)].filter(Boolean).join(" · ")) + '</span></span>' +
             '<span class="chip ' + (sb.approved ? "ok" : "wait") + '">' + (sb.approved ? "Approved" : "Preview") + '</span></a>'; }).join("") + "</div>"
           : '<p class="empty" style="padding:20px 0">No videos yet. They appear here from Module 3.</p>');
       return;
@@ -144,7 +146,7 @@ td.n{font:600 12px var(--mono);width:36px;color:var(--ink2)}
     document.title = (v.title || id) + " · Storyboard";
 
     var h = '<div class="head"><div><h1>' + esc(v.title || id) + '<span class="dot">.</span></h1><div class="sub">' +
-      esc([id, STYLE[v.video_type] || v.video_type, total ? total + " s" : null, shots.length + " shots"].filter(Boolean).join(" · ")) + '</div></div>' +
+      esc([id, sty(v), total ? total + " s" : null, shots.length + " shots"].filter(Boolean).join(" · ")) + '</div></div>' +
       '<span class="chip ' + (sb.approved ? "ok" : "wait") + '">' + (sb.approved ? "Approved " + esc(sb.approved_at || "") : "Preview · not made yet") + "</span></div>";
     if (!sb.approved) h += '<div class="notice"><p><b>This is a preview.</b> Nothing is filmed or made in full until you say YES. Change one shot and only that frame is redrawn.</p>' +
       '<div class="acts"><button class="btn dark" data-c="YES to the storyboard for ' + esc(id) + '">Copy “YES to the storyboard”</button>' +
@@ -171,7 +173,7 @@ td.n{font:600 12px var(--mono);width:36px;color:var(--ink2)}
     var pv = src(sb.preview);
     if (pv) h += '<section class="box"><h2>Moving preview</h2><video id="pv" class="pv" style="--ar:' + esc(ar) + '" src="' + esc(pv) + '" controls muted playsinline preload="metadata"></video><p class="empty" style="margin-top:8px">A rough draft of the whole video. Tap a shot to jump to it.</p></section>';
     var hd = v.had || {};
-    if (hd.problem || hd.angle) h += '<section class="box"><h2>Hook · Angle · Direction</h2><dl class="kv">' + [["Problem", hd.problem], ["Angle", [hd.angle_type, hd.angle].filter(Boolean).join(": ")], ["Persona", hd.persona], ["Proof", hd.proof], ["Direction", STYLE[v.video_type] || v.video_type], ["Mimics", (v.mimic || {}).reference_id], ["Multiplied", hd.multiply_from ? hd.changed + " changed from " + hd.multiply_from : ""]].filter(function(r){ return r[1]; }).map(function(r){ return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl></section>";
+    if (hd.problem || hd.angle) h += '<section class="box"><h2>Hook · Angle · Direction</h2><dl class="kv">' + [["Problem", hd.problem], ["Angle", [hd.angle_type, hd.angle].filter(Boolean).join(": ")], ["Persona", hd.persona], ["Proof", hd.proof], ["Direction", sty(v)], ["Mimics", v.look === "house" ? "" : (v.mimic || {}).reference_id], ["Quality", (v.quality || {}).score != null ? v.quality.score + " / 10" + ((v.quality.misses || []).length ? " · fix: " + v.quality.misses.join(", ") : "") : ""], ["Multiplied", hd.multiply_from ? hd.changed + " changed from " + hd.multiply_from : ""]].filter(function(r){ return r[1]; }).map(function(r){ return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl></section>";
     var hv = (v.hook_variants || []).filter(function(x){ return x && (x.first_words || x.on_screen); });
     if (hv.length) h += '<section class="box"><h2>Hook variants</h2><div class="hooks">' + hv.map(function(x){
       return '<div class="hook"><span class="v">' + esc(x.id) + '</span><p>' + (x.family ? "<small>" + esc(x.family) + "</small>" : "") + esc(x.first_words || "") + (x.on_screen ? "<small>On screen: " + esc(x.on_screen) + "</small>" : "") + "</p></div>"; }).join("") + "</div></section>";

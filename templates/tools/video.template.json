@@ -2,7 +2,9 @@
   "id": "YYYY-MM-DD_type_product",
   "title": null,
   "status": "idea",
-  "video_type": "real-footage|green-screen|animated-mix|paper-cut",
+  "video_type": "real-footage|green-screen|ugc|animated-mix|paper-cut",
+  "look": null,
+  "ugc_format": null,
   "product": null,
   "platforms": [
     "tiktok",
@@ -99,6 +101,12 @@
     "opened_at": null,
     "note": "The video's editor: HyperFrames Studio on this laptop for work/ (automations/open-in-studio.md). The port never changes; the brand sting uses 3100, videos 3101 and up."
   },
+  "quality": {
+    "score": null,
+    "misses": [],
+    "reviewed_at": null,
+    "note": "knowledge/edit-standard.md §10: the 10-point score (9+ before the owner sees it) and the review pass (§9)."
+  },
   "mimic": {
     "reference_id": null,
     "grammar": {
@@ -116,7 +124,6 @@
     "note": "Only for animated-mix (automations/animated-styles.md §2): the reference's grammar, never its content, footage, voice, music, face or logo."
   },
   "green_screen": {
-    "slot": null,
     "method": "chromakey|remove-background|null",
     "key_colour": null,
     "similarity": 0.12,
@@ -134,5 +141,5 @@
   "ai_label": false,
   "branded_content": false,
   "music_credit": null,
-  "notes": "audio entries: {file, kind voiceover|sfx|music|own-voice|isolated, source elevenlabs|openverse|owner, voice, model, credits, made_on, replaced}. exports entries: {variant, file, seconds, family (the hook family of that variant)}. Results rows (analytics/<date>.json) carry hook_family, angle_id, angle_type, direction. preview: storyboard/preview.mp4, a draft render of the animatic (optional). Each shot's motion: one line on what moves (automations/animated-styles.md §1). studio.url: the editor link (http://127.0.0.1:<port>/#project/work)."
+  "notes": "audio entries: {file, kind voiceover|sfx|music|own-voice|isolated, source elevenlabs|openverse|owner, voice, model, credits, made_on, replaced}. exports entries: {variant, file, seconds, family (the hook family of that variant)}. Results rows (analytics/<date>.json) carry hook_family, angle_id, angle_type, direction. preview: storyboard/preview.mp4, a draft render of the animatic (optional). Each shot's motion: one line on what moves (automations/animated-styles.md §1). studio.url: the editor link (http://127.0.0.1:<port>/#project/work). look: for animated-mix \"mimic\" (a reference's rhythm, see mimic) or \"house\" (the brand's own motion-graphics style). ugc_format: for ugc, one of pov|wish-i-knew|checklist|mistakes|how-i-use-it|question-reply (automations/animated-styles.md §6)."
 }

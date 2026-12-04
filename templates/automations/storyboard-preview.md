@@ -42,7 +42,7 @@ Storyboard frames are **HyperFrames snapshots of a quick draft in the video's ow
 |---|---|---|
 | `real-footage` **before filming** | Animatic: the motion layer, words on screen, product photos, a grey "you here" silhouette and a grey box for each take | worker (Sonnet): build the draft in `work/`, `npx hyperframes snapshot "videos/<id>/work" --no-end --at <mid-point of each shot>`, copy to `storyboard/frame-<NN>.png` |
 | `real-footage` **after filming** | Stills from their takes at each shot's time (fast), then the same animatic with the real takes in it | runner (Haiku): `ffmpeg -ss <t> -i "<take>" -frames:v 1 -vf "scale=720:-2" "videos/<id>/storyboard/frame-<NN>.jpg"`; worker re-snapshots once the edit is built |
-| `green-screen` | Animatic of the scene with a grey "you stand here" silhouette; after the slot, the same scene with their real cut-out (`automations/green-screen.md` §1, §4) | worker (Sonnet), as above |
+| `green-screen` | Animatic of the scene with a grey "you stand here" silhouette; after filming, the same scene with their real cut-out (`automations/green-screen.md` §1, §4) | worker (Sonnet), as above |
 | `animated-mix` | Animatic in the mimicked style with their product cut-outs (`animated-styles.md` §2) | worker (Sonnet), as above |
 | `paper-cut` | Animatic in paper: product cut-outs, paper figures, torn paper (`animated-styles.md` §3) | worker (Sonnet), as above |
 

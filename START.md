@@ -23,7 +23,7 @@ module1   Set up + your brand          badge: Brand Ready
 module2   References + content calendar badge: Trend Spotter
 module3   Scripts, storyboards + filming guide   badge: Director's Cut
 module4   Your video tools             badge: Studio Open
-(lunch)   They film their takes with the filming guide; green-screen slots run lunch to Module 5
+(lunch)   They film their takes and the proof (if their videos need filming); the green screen runs as a queue
 module5   Make the videos              badge: First Cut   ← three videos, previewed then rendered
 module6   AI images and B-roll         badge: Art Department
 module7   Schedule your posts          badge: On Air
@@ -110,14 +110,21 @@ ask, keep files tidy and ask for their YES. To keep their Claude allowance low, 
   problem → angle → persona → proof → three hooks from three hook families → direction → 7 beats. References prove what
   sells and show how it's filmed; the template decides what we say. Angles live in `research/angle-bank.json`; one
   angle is multiplied into many videos by changing one thing.
-- **The four video types (directions):** `real-footage` (their own takes, a face or only hands and the product, always
+- **The five video types (directions):** `real-footage` (their own takes, a face or only hands and the product, always
   with the motion layer on top), `green-screen` (them on the workshop's green screen with the product, an animated
-  scene around them: `automations/green-screen.md`), and two that need **no footage**: `animated-mix` ("mimic": a
-  winning reference's rhythm with their product photos, moving words and a voice) and `paper-cut` (a cut-paper,
-  stop-motion world). Recipe: `automations/animated-styles.md`. Nothing goes out as plain footage.
-- **Today's three videos = one angle × three directions:** real-footage, green-screen, and one no-footage video
-  (animated-mix or paper-cut, their pick). Nobody wants to be on camera → hands-and-product real-footage,
-  animated-mix and paper-cut (the green screen is skipped).
+  scene around them: `automations/green-screen.md`), and three that need **no filming**: `ugc` (UGC style: a
+  creator-made phone feel from their photos, quick cuts, native captions, an honest brand voice), `animated-mix`
+  (fully animated: "mimic" a winning reference's rhythm, or the brand's "house" motion-graphics style) and
+  `paper-cut` (a cut-paper, stop-motion world). Recipe: `automations/animated-styles.md`. Nothing goes out plain.
+- **Today's three videos = one angle × three directions, the owner's choice** (Module 2 Step 8): any three of the
+  five, suggested from what they can do today. Many owners can't film: three no-filming videos (e.g. UGC style +
+  house animation + paper-cut) is a full day. They can swap a video's direction any time before it's made
+  ("swap video 2 to UGC style").
+- **Every video meets the edit standard** (`knowledge/edit-standard.md`): the taste book written in Module 2, the cut
+  pass, pacing numbers, easing, library sound on the cut, safe zones, a review pass and a score of 9+ before the
+  owner sees it.
+- **The proof is always real:** a real clip, a real photo of a real result, or a real number from `products.json`.
+  Owners with no footage film a 10-second hands-only proof on their phone at lunch, or use a photo they have.
 - **Storyboards use real animated frames** (HyperFrames snapshots of a quick draft, or footage stills), never
   AI-made pictures.
 - **Every video is open in the editor** (HyperFrames Studio, free, on the laptop: `automations/open-in-studio.md`)

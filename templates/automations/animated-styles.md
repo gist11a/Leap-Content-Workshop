@@ -1,19 +1,23 @@
-# Recipe: Animated styles (the motion layer, the mimic animated mix, the paper-cut mix, the storyboard animatic)
+# Recipe: Video styles (the motion layer, mimic or house-style animation, paper-cut, UGC style, the storyboard animatic)
 
 Every video Content HQ makes is animated. **Footage never goes out plain**, and **a video doesn't need footage**:
 not everyone wants to be on camera, and not every idea needs filming.
 - **helper:** worker (Sonnet) with the `/hyperframes` skills (`hyperframes-animation`, `hyperframes-registry`,
   `hyperframes-creative`, `media-use`); runner (Haiku) for cut-outs, frames and checks.
 - Every `work/` project is open in the editor, HyperFrames Studio (`automations/open-in-studio.md`).
-- Built on `knowledge/hook-angle-direction.md` (the 7 beats, the edit checklist) and `automations/make-video.md`.
+- Built on `knowledge/hook-angle-direction.md` (the 7 beats, the edit checklist), **`knowledge/edit-standard.md` (the
+  taste book, cut pass, pacing, easing, sound, review pass and score: read it first)** and `automations/make-video.md`.
 
-## The four directions (`video_type`)
-| `video_type` | Needs footage? | What it looks like | Good for |
+## The five directions (`video_type`): the owner picks any three
+| `video_type` | Needs filming? | What it looks like | Good for |
 |---|---|---|---|
 | `real-footage` | Their takes (a face, or only hands and the product) | The takes cut to the beats, with the motion layer (§1) on top | Talk to camera, skits, demos, interviews |
-| `green-screen` | A 5-minute slot at the venue | Their cut-out inside an animated scene (`automations/green-screen.md`) | Explainers |
-| `animated-mix` | **No** | **Mimic:** a winning reference's rhythm and look (§2) with their product photos, moving words, icons, charts and a voice | Anyone, and brands where nobody wants to be on camera |
-| `paper-cut` | **No** | **Paper-cut mix:** cut-paper product and people, torn-paper reveals, stop-motion (§3) | Stories, how-tos, myth-busters, "why it happens" |
+| `green-screen` | A short turn at the venue's green screen | Their cut-out inside an animated scene (`automations/green-screen.md`) | Explainers |
+| `ugc` | **No** | **UGC style:** a phone-native, creator-made feel from their product photos, quick cuts, native captions and a voice (§6) | Reviews-style tips, "things I wish I knew", POV, checklists |
+| `animated-mix` | **No** | **Fully animated:** a winning reference's rhythm (`look` "mimic", §2) or the brand's own motion-graphics house style (`look` "house", §2b) | Explainers, numbers, comparisons, myth-busters |
+| `paper-cut` | **No** | **Paper-cut mix:** cut-paper product and people, torn-paper reveals, stop-motion (§3) | Stories, how-tos, "why it happens" |
+
+Two videos may share a direction only with a different look (e.g. `animated-mix` mimic + `animated-mix` house).
 
 **Mixes are welcome.** Any real clip (the proof take, hands-and-product B-roll, a voice note) can sit inside an
 `animated-mix` or `paper-cut` shot: in a phone frame, a polaroid, a torn-paper window, a split screen. The proof
@@ -38,7 +42,7 @@ No plain cuts from one take to the next. Each beat gets motion, and every motion
 - Taste rules: at most one big effect per second; text inside the middle 80% (clear of the app's buttons); the face
   and the product never covered; the proof never cut, sped up or covered (the call to action sits on a band over it).
 
-## 2. Mimic animated mix (`animated-mix`)
+## 2. Mimic animated mix (`animated-mix`, `look` "mimic")
 "Mimic" = copy a winning video's **grammar**, never its content.
 1. **Pick the reference:** the owner's pick from the reference library ("Mimic this" on `dashboard/references.html`),
    or the highest `recreate_score` reference whose angle type fits the video's `had`. Write `video.json` → `mimic`:
@@ -56,6 +60,17 @@ No plain cuts from one take to the next. Each beat gets motion, and every motion
    `npx hyperframes snapshot "videos/<id>/work" --no-end --at <t,…>` and compare the rhythm with the reference's notes.
    HyperFrames' own `reverse-any-video` and `style-sampling` are **Pro (paid) features**: never start them; only if
    the owner already pays for HyperFrames Pro and asks.
+
+## 2b. House-style animation (`animated-mix`, `look` "house")
+No reference needed: the brand's own motion-graphics look from the taste book. The bar: an animated product ad made
+in HyperFrames with no After Effects (number-led hook, causes, reveal, total, call to action).
+- **Story shape:** a number or a question in the hook ("RM 30 a month on mop pads?"), the problem as a simple
+  scene, the WHY as a diagram that draws on, the HOW as 2–3 step cards, STAKES as a counter, the product card at
+  FIX (cut-out, name, price from `products.json`), the real proof in a phone frame with the call to action.
+- **Look:** flat shapes and icons in the brand colours, one icon style, the taste book's type system, soft shadows,
+  a subtle background drift so nothing sits still; numbers count up; charts and price tags animate in with easing.
+- **Consistency:** one "camera" (everything moves on one plane, or every scene pushes in the same way), the same
+  product cut-out throughout, one transition family (`edit-standard.md` §2).
 
 ## 3. Paper-cut mix (`paper-cut`)
 A handmade, cut-paper world built in HyperFrames (no extra software).
@@ -94,7 +109,25 @@ Storyboards are drawn from **real animated frames**, never from AI-made pictures
 6. Each shot also gets `motion`: one line saying what moves ("words slam in, punch-in, whoosh").
 
 ## 5. Checks (before the owner sees it)
+- The review pass and the score in `knowledge/edit-standard.md` §9–10 (score 9 or more), then these:
 - Every beat has motion; nothing sits still longer than about 2 seconds.
 - No product before the FIX shot; the last shot is the real proof, whole, with the call to action on it.
 - Text readable on a phone, inside the middle 80%; no copied words, music, logos or faces from the reference.
 - `npx hyperframes check "videos/<id>/work" --json` clean; snapshots compared with the storyboard frames and their beats.
+
+## 6. UGC style (`ugc`): looks made by a creator on a phone, needs no filming
+The feel of a creator's own phone video, built in HyperFrames from what the owner already has. Honest: it is the
+brand talking (the owner's voice or the brand voice), never a fake customer and never an AI person posing as one.
+- **Formats** (pick one per video, in the taste book's look): POV text over the product ("POV: you finally fixed your
+  sticky floor"), "things I wish I knew" list, the owner's checklist on a phone-notes style screen, "3 mistakes"
+  with crossed-out photos, "how I use it" step cards, a reply-to-a-question card (the question rewritten, never a
+  real buyer's name or photo).
+- **Pictures:** their product photos and cut-outs with fast handheld-style moves (small random drift and 1.0 → 1.08
+  punch-ins, never a slow Ken Burns), close-up crops of the label and texture, any real phone clips they have
+  (hands, the product in use), AI B-roll from Module 6 only with the owner's YES.
+- **Text:** native-looking captions (the app's style: bold sans, white with a dark outline, 2–3 words at a time,
+  centre-safe), one hook line on screen from frame 1, a progress feel (1/3, 2/3, 3/3) for lists.
+- **Pace:** quicker than other types: a cut every 1.2–1.8 s, no transition effects beyond hard cuts and punch-ins
+  (that's what makes it feel native), one or two sounds per beat from the sound pack.
+- **Voice:** their own voice note (best), the ElevenLabs brand voice, or text only with music.
+- **Proof:** the real proof clip or photo, full screen, last, with the call to action as a native-style caption.

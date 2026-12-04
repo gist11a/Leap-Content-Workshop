@@ -163,7 +163,7 @@ dialog::backdrop{background:rgba(7,23,24,.6)}
   var vids = []; Object.keys(RAW.videos || {}).forEach(function(k){ var v = parse(RAW.videos[k]); if (v) { v.__id = k; vids.push(v); } });
   var byId = {}; refs.forEach(function(r){ byId[r.id] = r; });
   var FAM = [["call-out","If your [thing] looks like this…"],["question","Why does your [thing] still…?"],["shocking-fact","A belief broken in one line"],["intriguing","Nobody tells you this about…"],["mistake","Stop [habit]. Here's why."],["myth-buster","[Belief]? Not true."],["proof-first","The result first, no words"],["before-after","From [bad] to [good] in [time]"],["comparison","[Usual way] vs [new way]"],["number","3 signs your [thing]…"],["pov","POV: you just…"],["story","I did [wrong thing] until…"],["stakes","If you can see it, they can too"],["price","Costs less than X a day"],["challenge","Let's test it…"]];
-  var FORMAT = {"talk-to-camera":"Talk to camera","skit":"Skit","green-screen":"Green screen","animated-mix":"Mimic animated mix","paper-cut":"Paper-cut mix","interview":"Interview","product-edit":"Animated mix"};
+  var FORMAT = {"talk-to-camera":"Talk to camera","skit":"Skit","green-screen":"Green screen","ugc":"UGC style","hands-demo":"Hands demo","motion-graphics":"Motion graphics","animated-mix":"Mimic animated mix","paper-cut":"Paper-cut mix","interview":"Interview","product-edit":"Animated mix"};
   function fmt(r){ return (r.direction || {}).format || ""; }
   function fam(r){ return (r.hook || {}).family || ""; }
   function used(r){ return vids.filter(function(v){ return (v.reference_ids || []).indexOf(r.id) >= 0 || (v.mimic || {}).reference_id === r.id; }).length; }

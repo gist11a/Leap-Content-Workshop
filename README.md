@@ -34,14 +34,14 @@ Attendees never read the module files. They paste one line into Claude, and Clau
 |---|---|---|
 | 9:30 | Welcome (trainer) | What "Claude does it in the browser" means, the promises, the model split |
 | 9:50 | **1 · Set up + your brand** | Content HQ, products from their shop page (or an interview), brand profile, product photos |
-| 10:30 | **2 · References + content calendar** | The Hook · Angle · Direction template; references from Kalodata, TikTok, Instagram and YouTube labelled in its words; an angle bank (problem, angle, persona, proof, 3 hooks); a 2-week calendar built by multiplying angles; today's 3 videos = one angle × three directions |
+| 10:30 | **2 · References + content calendar** | The Hook · Angle · Direction template; references from Kalodata, TikTok, Instagram and YouTube labelled in its words; an angle bank (problem, angle, persona, proof, 3 hooks); a 2-week calendar built by multiplying angles; a taste book (cut length, captions, type, colours, sounds) from their picked references; today's 3 videos = one angle × three directions **they choose** from five (real footage, green screen, UGC style, animated, paper-cut) |
 | 11:20 | Break | |
-| 11:35 | **3 · Scripts, storyboards + filming guide** | A storyboard preview per video drawn as a HyperFrames animatic (real animated frames, no AI pictures; optional moving preview), approved; a filming guide and their green-screen card |
+| 11:35 | **3 · Scripts, storyboards + filming guide** | A storyboard preview per video drawn as a HyperFrames animatic (real animated frames, no AI pictures; optional moving preview), approved; filming cards only for videos that need filming (or just a 10-second proof) |
 | 12:10 | **4 · Your video tools** | HyperFrames + FFmpeg checked, ElevenLabs connected + a brand voice picked, a 5-second brand sting made (preview first, then rendered), Openverse rules |
-| 12:35 | Lunch | **They film** the real-footage takes with the guide; **green-screen slots** start (5 min each, until Module 5); everything goes in `DROP FOOTAGE HERE` |
-| 1:35 | **5 · Make the videos** | Footage filed; real-footage video (motion layer on top) and green-screen video made (green removed, animated scene built, snapshots → YES → render); the no-footage video (mimic animated mix or paper-cut) built with a voice; hook variants |
+| 12:35 | Lunch | **They film** what their cards ask for (real footage, the green screen as a queue, or only a 10-second proof; many film nothing); everything goes in `DROP FOOTAGE HERE` |
+| 1:35 | **5 · Make the videos** | Only the steps for their picks: footage filed; real-footage (cut pass, motion layer) and green-screen videos made; each no-filming video (UGC style, animated mimic/house, paper-cut) built with a voice; every build: taste book, review pass, a quality score of 9+ before their YES; hook variants |
 | 2:50 | Break | |
-| 3:05 | **6 · AI images and B-roll** | ChatGPT or Gemini in Claude's browser: B-roll and covers with the real product; the no-footage video finished |
+| 3:05 | **6 · AI images and B-roll** | ChatGPT or Gemini in Claude's browser: B-roll and covers with the real product; the no-filming videos finished |
 | 3:40 | **7 · Schedule your posts** | Claude fills TikTok Studio, Meta Business Suite and YouTube Studio; the owner picks the file and presses Schedule |
 | 4:15 | **8 · Track what works** | A baseline from their recent posts, first learnings, the results section |
 | 4:45 | **9 · Automate it + finale** | One daily routine (footage, results, posts to schedule; Mondays: research + next week's plan + storyboards), weekly rhythm, finale |
@@ -67,10 +67,17 @@ Attendees never read the module files. They paste one line into Claude, and Clau
 - **Posting:** native schedulers; Claude fills the form, the owner picks the file and presses Schedule.
 - **ChatGPT / Gemini:** in Claude's browser on the owner's account; Claude writes the prompt and may press Generate.
 - **No OpusClip.** Real-footage edits are HyperFrames + FFmpeg; captions from local speech-to-text.
-- **Video types (directions):** `real-footage` and `green-screen` (footage, always with the motion layer on top),
-  `animated-mix` ("mimic": a winning reference's rhythm with product cut-outs, no footage) and `paper-cut` (cut-paper
-  stop-motion in HyperFrames, no footage). Recipe: `templates/automations/animated-styles.md`. Today's three = one
-  angle × real-footage, green-screen and one no-footage look (nobody on camera → hands-demo + both no-footage looks).
+- **Video types (directions):** `real-footage` and `green-screen` (footage, always with the motion layer on top), and
+  three that need no filming: `ugc` (UGC style: a creator-made phone feel from product photos, quick cuts, native
+  captions, an honest brand voice), `animated-mix` (fully animated: "mimic" a winning reference's rhythm, or the
+  brand's "house" motion-graphics style) and `paper-cut` (cut-paper stop-motion). Recipe:
+  `templates/automations/animated-styles.md`. Today's three = one angle × **any three directions the owner picks**
+  (Module 2 suggests a mix from what they can film; "swap video 2 to UGC style" changes one until it's made).
+- **Quality bar:** `templates/knowledge/edit-standard.md` (from a study of creators editing with Claude +
+  HyperFrames): a taste book per brand (`automations/tastebook.md`, written in Module 2 from picked references), a
+  cut pass before graphics, pacing numbers (a change every 1.5–3 s, cut right after the hook), easing and one type
+  system, CC0 library sounds placed on the cut, safe zones, a line-by-line review pass by a second helper, and a
+  10-point score (9+ before the owner sees it); plain-word changes ("faster", "more premium").
 - **Reference library page:** `dashboard/references.html`: thumbnails (cover images saved via oEmbed, 360 px),
   filters (platform, format, hook family, angle type, status), search, sort, a hook bank and the angle bank,
   "Mimic this" / "Add this hook" copy buttons.
@@ -120,15 +127,15 @@ Content HQ/
 5. **HyperFrames on a mid-range Windows laptop:** render time for a 30-second 1080×1920 video; `snapshot` speed.
 6. **Green screen:** light it evenly (two soft lights on the screen, one on the person), tape a floor mark 1–1.5 m in
    front; film a test take on a mid-range Android and an iPhone and key it with `templates/automations/green-screen.md`
-   §3. Time a slot (aim: 5 minutes) and print the slot rota on the name cards.
+   §3. Time one turn (aim: 5 minutes). It runs as a queue: no slot numbers.
 7. **ElevenLabs:** a fresh free account → directory connector → visible in a new Code-tab session; one voiceover and
    one sound effect; that the download links save with curl; real credit use against the table.
 8. **Allowance:** one attendee's full day on Pro (Sonnet chat + the listed Opus calls) to see where the 5-hour limit lands.
 
 ## Green-screen station (trainer notes)
-- One **station lead** from the floor team runs it all day. Slots of 5 minutes, numbered on name cards, from lunch
-  (12:35) to the end of Module 5; 20 attendees ≈ 100 minutes, so slots also run during Module 5's filing step and
-  the 2:50 break. Missed slot → the next free one, or a break.
+- One **station lead** from the floor team runs it all day, as a simple queue from lunch (12:35) to the end of Module 5.
+  Only attendees who picked the green-screen video come (expect fewer than half); about 5 minutes each. Long queue →
+  the 2:50 break, or Claude swaps that video to a no-filming direction.
 - Kit: the green screen, two soft lights for the screen, one for the person, a tripod with a phone clamp, tape mark,
   a small table for the product, a "QUIET · FILMING" sign.
 - The card Claude gives each attendee says what to film (3 takes). The station lead can film on the attendee's phone.

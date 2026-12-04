@@ -30,6 +30,8 @@ which file to save. You reply with a short summary.
   "videos/<id>/work" --sdr --quality <q> -o <file>`. Paths in this course are from `<HQ>`. Snapshot names its stills
   `frame-00-at-<t>s.png`, `frame-01-…` in `--at` order (plus a `contact-sheet.jpg`): still `00` is shot 01, so copy
   still i to `storyboard/frame-<i+1, two digits>.png`. One still again: add `--keep` (it saves `at-<t>s.png`).
+- **Quality:** every build follows `knowledge/edit-standard.md` and `brand/tastebook.md` (cut pass, pacing, easing,
+  library sound, safe zones, the edit list for the review pass, the score in `video.json` → `quality`).
 - **The editor:** every `work/` project is open in HyperFrames Studio (`automations/open-in-studio.md`); the owner may
   have changed it there. Read the current files before you edit and build on their changes; never rebuild from
   scratch over them. A job that names "this" in the editor: read the selection (open-in-studio §4).
