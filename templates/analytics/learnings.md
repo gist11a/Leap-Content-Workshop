@@ -6,3 +6,6 @@
 ## What doesn't
 
 ## Try next week
+
+## Multiply next
+(the winning angle, and the one thing to change: persona, angle, direction or hooks)

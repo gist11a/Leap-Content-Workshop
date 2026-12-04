@@ -1,15 +1,19 @@
 # Module 2 · References + your content calendar (about 50 minutes)
 
-**They get:** a library of videos that already sell in their niche (studied, never copied), a two-week content
-calendar, and today's three video ideas.
-**Files touched:** `research/kalodata/<today>.json`, `research/references.json`, `calendar/calendar.json`,
-`videos/<id>/video.json` (three new), `runs.json`, `progress.json`, `<HQ>/CLAUDE.md`.
-**Recipe:** `<HQ>/automations/research-refresh.md`. Read it now.
+**They get:** the Hook · Angle · Direction way of planning a video, a library of videos that already sell in their
+niche (studied, never copied), their first 3–5 angles, a two-week content calendar built from those angles, and
+today's three videos: one angle, made three ways.
+**Files touched:** `research/kalodata/<today>.json`, `research/references.json`, `research/angle-bank.json`,
+`brand/brand.json` (`audience.pains`, new words only), `calendar/calendar.json`, `videos/<id>/video.json` (three new),
+`runs.json`, `progress.json`, `<HQ>/CLAUDE.md`.
+**Read now:** `<HQ>/knowledge/hook-angle-direction.md` (the template: the basis of every plan; this module points to
+it, never repeats it) and the recipe `<HQ>/automations/research-refresh.md`.
 **Helpers and Opus calls:** worker (Sonnet) does the research in Claude's browser, one job at a time · runner
-(Haiku) refreshes · **director (Opus) once**, for the calendar and today's three ideas.
+(Haiku) refreshes · **director (Opus) once**, for the angle bank, the calendar and today's three videos.
 **Gate at the end:** a short break, then `module3`.
 
 Follow START.md's rules all the way through: short messages, lettered menus, one question at a time, no tech words.
+To the owner, a "hook family" is "a kind of hook" and an "angle" is "the idea" or "the reason to care".
 Safety for this module (START §6.5): references are **studied, never copied**. No downloads, no reposts, no copied
 words or audio. The helper never likes, follows, comments or saves.
 
@@ -21,30 +25,47 @@ words or audio. The helper never likes, follows, comments or saves.
 ```
 MODULE 2 OF 9 · REFERENCES + CONTENT CALENDAR
 ──────────────────────────────────
-YOU GET: what sells in your niche, and two weeks of video ideas
+YOU GET: your best video ideas, proof they sell, and two weeks of posts
 ```
 Say, short:
-- "The fastest way to good videos: study what already sells in your niche, then make **our own** version."
-- "My helper will look at top products and videos on Kalodata, TikTok, Instagram and YouTube, and take notes."
+- "Good videos start with one thing: a problem your buyer has, and a surprising reason behind it."
+- "We plan every video on one simple page. Then my helper checks what already sells in your niche, as evidence."
 - "Then my senior helper plans your next two weeks, and today's three videos."
 - "Reply YES when you're ready."
 
-## Step 2 · How we read a video: four labels (one message, then pause)
+## Step 2 · How we plan a video: Hook · Angle · Direction (one message, then pause)
 
 Say:
-- "Every video we study gets four labels. They're how we copy the **idea**, never the video."
+- "Every video we make is planned on this one page, in this order."
 ```
-VIDEO TYPE   what kind it is: a review, a demo, a before-and-after, an unboxing
-HOOK         the first 2 seconds: first words, first picture, the text on screen
-ANGLE        the reason to care: saves time, saves money, looks good, solves a mess
-DIRECTION    how it's made: camera, place, pace, cuts, captions, music
+HOOK · ANGLE · DIRECTION
+──────────────────────────────────
+PROBLEM    what your buyer is fed up with, in their words
+ANGLE      the surprising reason behind it
+PERSONA    who talks, and to whom
+PROOF      the one shot that shows it's true
+HOOK       the first 2 seconds (we write 3, each a different kind)
+DIRECTION  how it's made: talk to camera, green screen, or a product edit
 ```
-EXAMPLE, one reference read with the labels:
+EXAMPLE, one idea planned on the page:
 ```
-TikTok · @kemas.rumah · 1.2M views                                    (EXAMPLE)
-Type: problem-solution      Hook: "Stop mopping twice." + dirty floor close-up
-Angle: saves time           Direction: phone, condo kitchen, fast cuts, word-by-word captions
+ONE IDEA, PLANNED                                                     (EXAMPLE)
+Problem    "My floor is sticky again an hour after mopping."
+Angle      It's the dirty mop water, not the floor.            (myth-buster)
+Persona    a tired mum, talking to camera in her kitchen
+Proof      a white cloth wiped after mopping: grey. After Clean MAX: clean.
+Hooks      A "Still mopping with the same bucket water?"        (question)
+           B "Lantai melekit? Bukan salah lantai."              (myth-buster)
+           C the grey cloth, no words, "This is after mopping."  (proof first)
+Direction  talk to camera + close-ups of the cloth
 ```
+Then the rules, short:
+- "Problem first, product last. Clean MAX only shows up near the end."
+- "One idea per video. Two reasons to care means two videos."
+- "The proof is the ad. One real shot, filmed in one take, never faked."
+- "Hooks A, B and C change only the first 2 seconds. The rest of the video is the same."
+- "The videos we study are our evidence: which kinds of hook and which ideas already sell in your niche."
+
 "Reply YES and we'll check you're signed in."
 
 ## Step 3 · Signed in? (the owner looks, you open the pages)
@@ -81,31 +102,38 @@ Say first, plainly, then go:
 - "My helper is going now. Watch my browser: it moves at a person's pace, on purpose."
 - "It reads **at most 12 pages** on Kalodata and **10 videos** on each app, with pauses between. That keeps your
   accounts safe and your Kalodata within its free limits."
+- "It labels every video on our page: the problem, the idea, the kind of hook, the proof, the format."
 - "If a puzzle or sign-in pops up, it stops and I'll ask you. About 15 minutes."
 
 Run `automations/research-refresh.md` steps 2 and 3 as **one worker (Sonnet) job**, `helpers/worker.md` + both job
 texts from the recipe with `<market>`, `<words>`, `<platforms>` filled in. Add: "Give every new entry `status`
 "new". Ids start at R001 if the library is empty."
-- Run it in the background so you can keep talking. While it runs, keep it light: one or two lines on what the
-  four labels mean for **their** product ("For a mop, before-and-after is a strong type: the floor shows the result").
+- Run it in the background so you can keep talking. While it runs, keep it light: one or two lines on which kinds
+  of hook might suit **their** product ("For a mop, a proof-first hook is strong: the dirty cloth says it all").
 - `SIGNED_OUT <site>` or `VERIFY <site>` → the owner fixes it in the browser, reply DONE; send the worker again
   for the **unfinished part only**.
 - Kalodata says "limit reached" or "upgrade" → stop Kalodata, keep what was read, carry on with the apps.
 - Running long (past 20 minutes) or the allowance bar past about 70% → tell the worker to stop at 6 videos a platform.
 
-Then do the recipe's step 4 (no duplicates, a line in `runs.json`, refresh).
+Then do the recipe's step 4 (no duplicates, a line in `runs.json`, refresh). The angle bank is still empty, so
+there are no angle suggestions yet: the director writes the first angles in Step 9.
 
-## Step 6 · The strongest references (card, then they pick)
+## Step 6 · What already wins, and the strongest references (card, then they pick)
 
-Show the best 6–8 from `references.json`, highest `recreate_score` first, numbered. Numbers exactly as read; missing
-= "not shown". One line each:
+Count `hook.family`, `angle_type` and `direction.format` across `references.json`, then show the best 6–8 references,
+highest `recreate_score` first, numbered. Numbers exactly as read; missing = "not shown". One line each:
 ```
+WHAT ALREADY WINS IN YOUR NICHE                                       (EXAMPLE)
+──────────────────────────────────
+Kinds of hook   proof first (3) · mistake (2) · question (2)
+Ideas           demo (3) · mistake (2) · before-after (2)
+Formats         talk to camera (4) · product edit (3) · green screen (1)
+
 STRONGEST REFERENCES
-──────────────────────────────────                                   (EXAMPLE)
-1  TikTok · demo · "Stop mopping twice" · fast proof on a real floor · 5/5
-2  Kalodata · UGC review · "I was so tired of…" · honest mum, phone selfie · 5/5
-3  Instagram · before-after · split screen, no words · result says it all · 4/5
-4  YouTube · tutorial · "3 mop mistakes" · teaches, then shows the fix · 4/5
+1  TikTok · mistake hook · "Stop mopping twice" · demo · talk to camera · 5/5
+2  Kalodata · story hook · "I was so tired of…" · story · talk to camera · 5/5
+3  Instagram · proof first · split screen, no words · before-after · product edit · 4/5
+4  YouTube · number hook · "3 mop mistakes" · how-to · talk to camera · 4/5
 ```
 "Which ones would you like to make your own version of? Pick 3 to 5, e.g. **1 2 4**. Any you dislike? Say
 'skip 3'." (They can say "show me 1" → give the link; they watch it themselves in their normal browser.)
@@ -115,60 +143,119 @@ STRONGEST REFERENCES
 
 Open the dashboard in their normal browser: Mac `open "<HQ>/dashboard/index.html"`; Windows
 `explorer.exe "<HQ in Windows form>\dashboard\index.html"`.
-Say: "This is your dashboard. Scroll to **Reference library**: everything we studied, with the four labels.
-It grows every week by itself once we set up your routine in Module 9."
+Say: "This is your dashboard. Scroll to **Reference library**: everything we studied, labelled with the kind of
+hook and the idea. Just above it, **Your angle bank** fills up in a few minutes. It all grows every week by itself
+once we set up your routine in Module 9."
 
-## Step 8 · Director call: your calendar + today's three videos (Opus, the only one this module)
+## Step 8 · Decide your angles (one or two menus)
 
-Say: "Now my senior helper plans your next two weeks, and the three videos we make today. About two minutes."
+Draft 4–5 buyer problems yourself, each one sentence in a buyer's words, no brand words, from:
+`brand.json` → `audience.pains`, `products.json` (`what_it_is`, `key_benefits`) and the `problem` of the picked
+references (then the rest). Say where each came from. Ask:
+"These are the problems I think your buyers have. Which are real for **your** buyers? Pick 3 to 5, e.g. **A B D**,
+and fix the words if they'd say it differently."
+```
+YOUR BUYERS' PROBLEMS                                                 (EXAMPLE)
+A) "My floor is sticky again an hour after mopping."   (your brand file)
+B) "Mopping hurts my back."                            (3 top videos)
+C) "The mop smells after a few days."                  (your brand file)
+D) "I mop twice and it still looks dirty."             (2 top videos)
+E) Something else — tell me in your own words
+```
+- Keep their words exactly. Add any new problem to `brand.json` → `audience.pains` (keep what's there).
+- Fewer than 3 → ask once: "What do buyers ask you most, in chat or reviews?" Their answer is a problem too.
+- Then one quick pick: "Which one do buyers bring up the most? Today's three videos are built on it."
+  ```
+  A) You choose, from what sells in the references ★
+  B) <problem A>
+  C) <problem B>
+  D) Something else — tell me
+  ```
+  (One option per problem they picked.)
+
+## Step 9 · Director call: angles → calendar → today's three videos (Opus, the only one this module)
+
+Say: "Now my senior helper turns your problems into angles, plans your next two weeks from them, and sets up
+today's three videos. About three minutes."
 **Director (Opus)**, `helpers/director.md` + the job:
-> Read `<HQ>/brand/brand.json`, `<HQ>/brand/voice.md`, `<HQ>/brand/products.json`, `<HQ>/research/references.json`
-> (picked first, then the rest; skip `status` "skip") and `<HQ>/analytics/learnings.md`. Nothing else.
-> 1. **Calendar:** two weeks starting today in `<HQ>/calendar/calendar.json` (shape in `helpers/director.md`):
->    `posts_per_week` posts a week, on `best_times`, on their `platforms`, mixing the three video types
->    (`real-footage`, `product-edit`, `green-screen`), main products first. Every post names its `reference_ids`,
->    `angle` and `hook_idea` (the exact first words). Respect `on_camera`: if no one appears, real-footage means
->    hands and product only. Green-screen: they talk to camera holding the product while words and graphics
->    pop beside them, so pick a talking-to-camera reference, ideally one with text or graphics beside the person
->    (`automations/green-screen.md` §1).
-> 2. **Today's three videos**, one per type, also the first three posts in the calendar (set their `video_id`).
->    For each, create `<HQ>/videos/<id>/video.json` from `<HQ>/tools/video.template.json`, id
->    `<today>_<video_type>_<short_name>`: `title`, `status` "idea", `video_type`, `product`, `platforms`,
->    `reference_ids`, `angle`, `goal`, `seconds` (15–45), `hook_variants` A only (`first_words`, `on_screen`).
->    Leave the storyboard empty: it's made in Module 3. Each must be makeable today by one person with a phone in
->    10 minutes of filming, one 5-minute green-screen slot, product photos and a few AI images.
-> Reply in under 8 lines: the plan in plain words, and which reference inspired each of today's videos.
+> Read `<HQ>/knowledge/hook-angle-direction.md` (your method), `<HQ>/brand/brand.json`, `<HQ>/brand/voice.md`,
+> `<HQ>/brand/products.json`, `<HQ>/research/references.json` (picked first, then the rest; skip `status` "skip"),
+> `<HQ>/research/angle-bank.json` and `<HQ>/analytics/learnings.md`. Nothing else.
+> The owner confirmed these buyer problems, in their words: `<problems>`. Today's angle: `<their pick, or "you
+> choose the strongest">`.
+> 1. **Angle bank:** write one angle per confirmed problem (3–5) to `<HQ>/research/angle-bank.json` (shape in its
+>    `notes`), ids from A01. Each: `product`, `problem` (the owner's words), `angle`, `angle_type`, `personas`
+>    (1–3, within `on_camera`), `proofs` (only shots that `claims_allowed` and `products.json` back up), `hooks`
+>    (3, from 3 different families, `first_words` + `on_screen`), `directions`, `reference_ids` (the references
+>    whose hook family, angle type or format show it already winning), `videos` [], `status` "new". Mix angle
+>    types. No proof for a problem → no angle for it; say so.
+> 2. **Calendar:** two weeks starting today in `<HQ>/calendar/calendar.json` (shape in `helpers/director.md`),
+>    built FROM the angles by multiplying: `posts_per_week` posts a week, on `best_times`, on their `platforms`.
+>    Start from the strongest angle and change ONE thing per post (persona, angle, direction or hooks); bring in
+>    the other angles the same way. Every post names `angle_id`, `angle`, `angle_type`, `persona`, `hook_family`,
+>    `hook_idea` (the exact first words), `video_type`, `reference_ids`, `multiply_from` and `changed`. Mix the three
+>    video types; at most 1 post in 5 an offer.
+> 3. **Today's three videos = ONE angle (the strongest, or the owner's pick), three directions:** `real-footage`
+>    (talk to camera + close-ups), `product-edit`, `green-screen` (explainer). They are the first three posts in the
+>    calendar (set their `video_id`). For each, create `<HQ>/videos/<id>/video.json` from
+>    `<HQ>/tools/video.template.json`, id `<today>_<video_type>_<short_name>`: `title`, `status` "idea",
+>    `video_type`, `product`, `platforms`, `reference_ids`, `angle`, `goal`, `seconds` (15–45); the `had` block in
+>    full (`angle_id`, `problem`, `angle`, `angle_type`, `persona`, `proof`; video 1 `multiply_from` null, videos 2
+>    and 3 `multiply_from` video 1's id and `changed` "direction"); `hook_variants` A, B, C, each a different
+>    `family`, with `first_words` (under 2 seconds to say) and `on_screen`. The same proof in all three. Add the
+>    three ids to that angle's `videos` and set it `status` "testing". Leave the storyboard empty: it's made in
+>    Module 3.
+> Rules: each video makeable today by one person with a phone in 10 minutes of filming, one 5-minute green-screen
+> slot, product photos and a few AI images. Respect `on_camera`: if no one appears, talk-to-camera becomes hands and
+> product with a voice. Green-screen: they talk to camera holding the product while words and graphics pop beside
+> them, so pick a talking-to-camera reference, ideally one with text or graphics beside the person
+> (`automations/green-screen.md` §1).
+> Reply in under 8 lines: the angles in plain words, which one is today's and why, and which references show it working.
 
 Then refresh the dashboard.
 
-## Step 9 · Show the plan (card → YES)
+## Step 10 · Show the plan (card → YES)
 
 ```
+YOUR ANGLES                                                           (EXAMPLE)
+──────────────────────────────────
+A01  Sticky floor → it's the dirty mop water        myth-buster   ★ today
+A02  Sore back → the handle is set too low           mistake
+A03  Smelly mop → it never dries properly            problem-solution
+
+TODAY'S THREE VIDEOS · one angle (A01), three ways
+1 Real footage   you talk to camera in your kitchen + the cloth test
+                 Hooks: question · myth-buster · proof first
+2 Product edit   photos + clips, words on screen, the cloth test
+                 Hooks: before-after · number · call-out
+3 Green screen   you + Clean MAX, "STICKY?" beside you, the cloth test
+                 Hooks: shocking fact · mistake · POV
+
 YOUR NEXT TWO WEEKS
-──────────────────────────────────                                    (EXAMPLE)
 6 posts · Tue, Thu, Sat · 8:30pm · TikTok + Instagram
-Mix: 2 real footage · 2 product edits · 2 green-screen
-
-TODAY'S THREE VIDEOS
-1 Real footage   "Stop mopping twice"     you + Clean MAX in your kitchen   (from ref 1)
-2 Product edit   "RM89 vs a cleaner"      photos + clips, words on screen   (from ref 4)
-3 Green screen   "Why floors stay sticky" you + Clean MAX, "STICKY?" behind you  (from ref 2)
+Each post changes one thing: a new person, a new reason, or a new format
 ```
-"Today's green-screen video is the one to make now: the green screen is only here today. After the workshop, a cheap
-green cloth or my AI cut-out does the same job."
-"Reply YES, or tell me what to change, e.g. 'video 2: use the refill pads instead'."
-- Small changes (a product, a day, a time): edit the files yourself, refresh, show the line again.
-- They want a different idea altogether: write it yourself from the references they picked; don't call the director again.
-- "It's on your dashboard under **Content calendar** and **Pipeline**. Press Cmd+R / Ctrl+R to see it."
+Say:
+- "This is **multiply**: one good idea, made three ways. Each video has three hooks, so we learn which kind wins."
+- "Today's green-screen video is the one to make now: the green screen is only here today. After the workshop, a
+  cheap green cloth or my AI cut-out does the same job."
+- "Reply YES, or tell me what to change, e.g. 'video 2: use the refill pads instead'."
+- Small changes (a product, a day, a time, a hook's words): edit the files yourself, refresh, show the line again.
+- They want a different idea altogether: switch today's three to another angle from the bank yourself (copy its
+  `had` details and hooks into the three cards), or plan a new one on the template from their words. Don't call
+  the director again.
+- "It's on your dashboard under **Your angle bank**, **Content calendar** and **Pipeline**. Press Cmd+R / Ctrl+R to
+  see it."
 
-## Step 10 · Close the module
+## Step 11 · Close the module
 
 1. `progress.json`: `done["2"]` = now. Refresh the dashboard (quietly).
-2. `<HQ>/CLAUDE.md`: "Where we are: Module 2 done · next: module3". Under "The brand": one line, "References:
-   <n> studied, <n> picked. Calendar from <date>. Today's videos: <three ids>."
+2. `<HQ>/CLAUDE.md`: "Where we are: Module 2 done · next: module3". Under "The brand": two lines, "Angles: <n> in
+   the bank (<ids>); today's angle <id>: <problem> → <angle>." and "References: <n> studied, <n> picked. Calendar
+   from <date>. Today's videos: <three ids>."
 3. Say:
-   - "Done: you know what sells in your niche, and you have two weeks of ideas."
-   - Value line: "That's a day of scrolling and note-taking for a marketing assistant, in under an hour."
+   - "Done: you have your best ideas, proof they sell, and two weeks of posts."
+   - Value line: "That's a day of scrolling, note-taking and planning for a marketing assistant, in under an hour."
    - Progress card: `YOUR DAY   ■■□□□□□□□   2 of 9` · `BADGE UNLOCKED: TREND SPOTTER`, then
      "🏅 **Trend Spotter** unlocked. Your progress page just lit up."
    - "Quick check: Settings → Usage. If the bar is past about 70%, tell me."
@@ -180,10 +267,18 @@ green cloth or my AI cut-out does the same job."
 - **Kalodata shows nothing for their market or category:** try the English category word only, or the nearest
   market. Still nothing → "Kalodata is thin for this niche; the apps will do." Carry on.
 - **Few results (under 6 references):** fine for today. Pick from what's there. Don't run the research again now.
+  The angles come from their problems; the references only back them up.
 - **A site keeps asking "are you human":** stop that site for today; never try again in a loop. Note it in `runs.json`.
+- **No proof for an angle** (nothing in `claims_allowed` or `products.json` can show it on camera): pick another
+  angle. Never film a made-up test. Ask: "Can you show this on camera, in one take?" If yes, add it to
+  `claims_allowed` in their words.
+- **The owner can't name a problem:** use the questions angle. "What do buyers ask in your chat, or say in
+  reviews?" One real question becomes the problem, `angle_type` "faq". Still nothing → use the problems the
+  references show, and say so.
 - **They love a video and ask to download or repost it:** "We never do that. It's someone else's work, and the
   platforms punish it. We'll make our own version, which works better for your shop anyway."
 - **They want to use a trending song:** "Business accounts can't use most trending songs. We'll use music that's
   cleared for brands, in Module 4." (`knowledge/platforms.md` §2)
 - **The director's plan uses a product or claim they don't have:** fix it yourself in the file, and say so.
-- **Running behind:** skip Step 7 (the dashboard tour). The calendar card in Step 9 is the must.
+- **Running behind:** skip Step 7 (the dashboard tour). Step 8 stays (one menu is enough: let the director pick
+  today's angle). The plan card in Step 10 is the must.

@@ -36,7 +36,7 @@ mkdir -p "$HQ/dashboard"
 {
   printf 'window.CONTENT_HQ_RAW = {\n'
   printf '"generated": "%s",\n' "$(date '+%Y-%m-%d %H:%M')"
-  for pair in "brand:brand/brand.json" "products:brand/products.json" "references:research/references.json" \
+  for pair in "brand:brand/brand.json" "products:brand/products.json" "references:research/references.json" "angles:research/angle-bank.json" \
               "calendar:calendar/calendar.json" "ideas:calendar/ideas.json" "schedule:posts/schedule.json" \
               "posted:posts/posted.json" "automations:automations.json" "approvals:approvals.json" \
               "alerts:alerts.json" "runs:runs.json" "progress:progress.json"; do

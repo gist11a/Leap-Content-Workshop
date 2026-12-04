@@ -106,6 +106,10 @@ ask, keep files tidy and ask for their YES. To keep their Claude allowance low, 
   drop folder is fine; if the folder grows past about 20 GB, ask before anything else.
 - One folder per video: `videos/<video-id>/` with `video.json` (its card: status, script, storyboard, exports,
   posts, results). Video id = `<YYYY-MM-DD>_<type>_<short-product>`, e.g. `2026-12-10_real-footage_cleanmax`.
+- **Every video starts on the Hook · Angle · Direction template** (`<HQ>/knowledge/hook-angle-direction.md`):
+  problem → angle → persona → proof → three hooks from three hook families → direction → 7 beats. References prove what
+  sells and show how it's filmed; the template decides what we say. Angles live in `research/angle-bank.json`; one
+  angle is multiplied into many videos by changing one thing.
 - **The three video types:** `real-footage` (their own takes, edited), `product-edit` (photos, clips and AI B-roll
   with words on screen), `green-screen` (them on the workshop's green screen with the product, an animated scene
   around them: `automations/green-screen.md`).

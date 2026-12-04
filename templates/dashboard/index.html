@@ -126,7 +126,7 @@ pre.learn{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0;background:va
   function num(n){ return typeof n === "number" && isFinite(n) ? (Math.abs(n) >= 10000 ? (n/1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, "") + "K" : n.toLocaleString("en-MY")) : "—"; }
   var main = document.getElementById("main");
   if (!RAW) { main.innerHTML = '<div class="sec"><div class="empty"><b>No data yet</b>Ask Claude: “refresh my dashboard”, then press Cmd+R (Mac) or Ctrl+R (Windows).</div></div>'; return; }
-  var brand = parse(RAW.brand, "brand/brand.json") || {}, refs = arr(parse(RAW.references, "research/references.json"), "references");
+  var brand = parse(RAW.brand, "brand/brand.json") || {}, refs = arr(parse(RAW.references, "research/references.json"), "references"), angles = arr(parse(RAW.angles, "research/angle-bank.json"), "angles");
   var cal = arr(parse(RAW.calendar, "calendar/calendar.json"), "weeks"), sched = arr(parse(RAW.schedule, "posts/schedule.json"), "posts");
   var posted = arr(parse(RAW.posted, "posts/posted.json"), "posts"), autos = arr(parse(RAW.automations, "automations.json"));
   var appr = arr(parse(RAW.approvals, "approvals.json")), alerts = arr(parse(RAW.alerts, "alerts.json"));
@@ -191,12 +191,19 @@ pre.learn{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0;background:va
       return '<div class="post">' + esc(p.angle || p.hook_idea || p.caption || p.video_id || "Post") + "<small>" + esc([p.time || String(p.when || "").slice(11, 16), (p.platforms || [p.platform]).filter(Boolean).join(" · "), p.video_type || p.status].filter(Boolean).join(" · ")) + "</small></div>"; }).join("") + "</div>"; }).join("") + "</div>";
   out += sec("calendar", "Content calendar", "Next two weeks", "Planned posts from your calendar, plus anything already scheduled.", cb);
 
+  /* angle bank: hook · angle · direction */
+  var ab = angles.length ? '<div class="tbl"><table><thead><tr><th>Problem → angle</th><th>Type</th><th>Hooks</th><th>Proof</th><th>Made</th><th>Status</th></tr></thead><tbody>' +
+    angles.map(function(a){ var fams = []; (a.hooks || []).forEach(function(h){ if (h.family && fams.indexOf(h.family) < 0) fams.push(h.family); });
+      return "<tr><td><b>" + esc(a.problem || "—") + "</b><br>" + esc(a.angle || "") + "</td><td>" + esc(a.angle_type || "—") + "</td><td>" + esc(fams.join(" · ") || "—") + "</td><td>" + esc((a.proofs || [])[0] || "—") + '</td><td class="n">' + (a.videos || []).length + '</td><td><span class="chip ' + (a.status === "winner" ? "c-m" : a.status === "retired" ? "c-p" : "c-g") + '">' + esc(a.status || "new") + "</span></td></tr>"; }).join("") + "</tbody></table></div>"
+    : '<div class="empty"><b>No angles yet</b>Module 2 decides your first angles: problem, angle, persona, proof and three hooks.</div>';
+  out += sec("angles", "Hook · Angle · Direction", "Your angle bank", "Every video starts here: the problem, the surprising reason, who says it, the proof, and three hooks. One angle becomes many videos.", ab);
+
   /* references */
   var types = []; refs.forEach(function(r){ if (r.video_type && types.indexOf(r.video_type) < 0) types.push(r.video_type); });
   var rb = refs.length ? '<div class="filters" id="rf"><button class="f" aria-pressed="true" data-t="">All ' + refs.length + "</button>" + types.map(function(t){ return '<button class="f" aria-pressed="false" data-t="' + esc(t) + '">' + esc(t) + "</button>"; }).join("") + "</div>" +
     '<div class="tbl"><table><thead><tr><th>Type</th><th>Hook</th><th>Angle</th><th>Where</th><th class="n">Views</th><th class="n">Recreate</th></tr></thead><tbody id="rt">' +
     refs.slice().sort(function(a, b){ return (b.recreate_score || 0) - (a.recreate_score || 0) || (b.views || 0) - (a.views || 0); }).map(function(r){ var hk = r.hook || {};
-      return '<tr data-t="' + esc(r.video_type || "") + '"><td>' + esc(r.video_type || "—") + "</td><td>" + esc(hk.first_words || hk.on_screen_text || "—") + "</td><td>" + esc(r.angle || "—") + "</td><td>" + (r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.platform || "link") + "</a>" : esc(r.platform || "—")) + '</td><td class="n">' + num(r.views) + '</td><td class="n">' + (r.recreate_score ? "★".repeat(Math.min(5, r.recreate_score)) : "—") + "</td></tr>"; }).join("") + "</tbody></table></div>"
+      return '<tr data-t="' + esc(r.video_type || "") + '"><td>' + esc(r.video_type || "—") + "</td><td>" + esc([hk.family, hk.first_words || hk.on_screen_text].filter(Boolean).join(": ") || "—") + "</td><td>" + esc([r.angle_type, r.angle].filter(Boolean).join(": ") || "—") + "</td><td>" + (r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.platform || "link") + "</a>" : esc(r.platform || "—")) + '</td><td class="n">' + num(r.views) + '</td><td class="n">' + (r.recreate_score ? "★".repeat(Math.min(5, r.recreate_score)) : "—") + "</td></tr>"; }).join("") + "</tbody></table></div>"
     : '<div class="empty"><b>No references yet</b>Module 2 fills your library from Kalodata, TikTok, Instagram and YouTube.</div>';
   out += sec("refs", "Reference library", "What works in your niche", "Studied for their structure only: type, hook, angle and pacing. Never reposted or copied.", rb);
 

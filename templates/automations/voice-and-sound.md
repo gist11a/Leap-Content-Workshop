@@ -31,7 +31,7 @@
 
 ## 3. Sound effects (a small pack per video)
 - Plan 2–4 sounds from the storyboard: a whoosh for the hook word, a pop for the price tag, a soft ding for the
-  checklist, a riser for the end card. **Always set `duration_seconds`** (0.5–2 s = 20–80 credits each).
+  checklist, a riser as the proof lands. **Always set `duration_seconds`** (0.5–2 s = 20–80 credits each).
 - Price the whole pack in one line ("4 sounds, about 160 credits"), YES, make them in the video's flow, save each
   (`audio/sfx-whoosh.mp3` …), add each to `audio` (`"kind": "sfx"`).
 - Free fallback: Openverse audio, CC0 only (`knowledge/platforms.md` music rules), or no sound effects.

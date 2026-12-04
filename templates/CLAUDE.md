@@ -29,6 +29,7 @@ Details live in `brand/`, `research/`, `calendar/` and `videos/`.
 ## Folder map
 - `DROP FOOTAGE HERE/` — the owner drops recordings here. The runner files them into `videos/<id>/footage/`.
 - `brand/` — `brand.json` (who, voice, colours, fonts, audience, rules), `products.json`, `voice.md`, `product-photos/`, logo.
+- `research/angle-bank.json` — the brand's angles (Hook · Angle · Direction): every video starts here.
 - `research/references.json` — the reference library (one entry per video studied). `research/kalodata/<date>.json`.
 - `calendar/calendar.json` — planned posts by date. `calendar/ideas.json` — ideas not scheduled yet.
 - `videos/<YYYY-MM-DD>_<type>_<product>/` — one folder per video: `video.json` (the card), `script.md`,
@@ -38,6 +39,8 @@ Details live in `brand/`, `research/`, `calendar/` and `videos/`.
 - `posts/schedule.json` — posts prepared and scheduled. `posts/posted.json` — what went live, with links.
 - `analytics/<YYYY-MM-DD>.json` — numbers read that day. `analytics/learnings.md` — what works, in plain words.
 - `automations/` recipes · `automations.json` · `approvals.json` · `alerts.json` · `progress.json`.
+- `knowledge/hook-angle-direction.md` — the template every video is planned on: problem, angle, persona, proof,
+  hook families, direction, the 7-beat script, the edit checklist, multiply.
 - `knowledge/elevenlabs.md` — ElevenLabs tools and credits.
 - `knowledge/platforms.md` — platform specs and rules (TikTok, Instagram, YouTube, Shopee Video). Read only the section needed.
 - `dashboard/index.html` — the dashboard. `dashboard/storyboard.html#<video-id>` — a video's storyboard preview.
@@ -57,6 +60,8 @@ Shape: `tools/video.template.json`. `status` moves only forward:
 - **"refresh my dashboard"** → run the refresh step, then "Press Cmd+R / Ctrl+R on the dashboard."
 - **"file my footage"** → the footage recipe now (`automations/footage-inbox.md`).
 - **"research again"** → `automations/research-refresh.md` (asks first: it uses Kalodata and browser time).
+- **"multiply my best angle"** → take the angle marked winner (or the best result) and make 3 new video ideas by
+  changing one thing each (persona, angle, direction); director only if a new angle is needed.
 - **"make next week's plan"** → `automations/weekly-plan.md`.
 - **"check my results"** → `automations/analytics-check.md`.
 - **"schedule my posts"** → `automations/schedule-posts.md` (the owner at the laptop: they pick files and press Schedule).

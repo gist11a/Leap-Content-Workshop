@@ -118,7 +118,7 @@ Worker job (`helpers/worker.md` + the `/hyperframes` skills):
 > (slow push-in or gentle pan so it moves, the shot's `on_screen` text on top inside the middle 80%). A clip from
 > Step 4, if any, goes where the storyboard fits it best. `npx hyperframes check --json`, fix every error.
 > Snapshot every shot's mid-point into `storyboard/frame-<NN>.png` (set `frames_from` "snapshot"). **Don't render.**
-> Reply with the three stills that show the hook, an AI shot and the end card.
+> Reply with the three stills that show the hook, an AI shot and the last shot (the proof).
 
 Refresh. "Press Cmd+R / Ctrl+R on your storyboard page and pick your product video. This is how it looks. Make it?"
 ```

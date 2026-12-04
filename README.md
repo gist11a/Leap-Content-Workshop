@@ -34,7 +34,7 @@ Attendees never read the module files. They paste one line into Claude, and Clau
 |---|---|---|
 | 9:30 | Welcome (trainer) | What "Claude does it in the browser" means, the promises, the model split |
 | 9:50 | **1 · Set up + your brand** | Content HQ, products from their shop page (or an interview), brand profile, product photos |
-| 10:30 | **2 · References + content calendar** | A reference library from Kalodata, TikTok, Instagram and YouTube (type · hook · angle · direction), 2-week calendar, today's 3 videos defined |
+| 10:30 | **2 · References + content calendar** | The Hook · Angle · Direction template; references from Kalodata, TikTok, Instagram and YouTube labelled in its words; an angle bank (problem, angle, persona, proof, 3 hooks); a 2-week calendar built by multiplying angles; today's 3 videos = one angle × three directions |
 | 11:20 | Break | |
 | 11:35 | **3 · Scripts, storyboards + filming guide** | A storyboard preview per video (key frames, character, product, shots, creator profile, metadata), approved; a filming guide and their green-screen card |
 | 12:10 | **4 · Your video tools** | HyperFrames + FFmpeg checked, ElevenLabs connected + a brand voice picked, a 5-second brand sting made (preview first, then rendered), Openverse rules |
@@ -49,6 +49,12 @@ Attendees never read the module files. They paste one line into Claude, and Clau
 
 ## Design decisions (owner, December 2026)
 - **Claude Pro, mixed Mac and Windows.** Every core module works on both. Heavy tools are optional extras.
+- **Hook · Angle · Direction is the basis** (December 2026). Every video is planned on one template
+  (`templates/knowledge/hook-angle-direction.md`): problem, angle, persona, proof, three hooks from 15 hook families,
+  direction, a 7-beat script (hook, problem, why, how, stakes, fix, proof), an edit checklist, then "multiply" (change
+  one thing, get a new video). Built from a DTC brand's "45 ads in 2 days" playbook, hook-type lists (50 Hooks for
+  Professional Content Creating) and Equinet Academy's 50 content ideas, written in our own words. References from
+  Kalodata and the platforms are the evidence, not the plan. Today's three videos are one angle in three directions.
 - **Model split:** the chat runs on **Sonnet 5.5**. **Opus** (the "director" helper) only sets direction and definition:
   brand profile, calendar, storyboards, learnings (at most one call in Modules 1, 2, 3 and 8). **Sonnet** workers do
   browser work, scripts and HyperFrames; **Haiku** runners file footage, grab frames, transcribe and refresh.
@@ -86,7 +92,7 @@ Content HQ/
   DROP FOOTAGE HERE/      ← the only folder they touch
   CLAUDE.md               ← the brand's brain
   brand/                  brand.json · products.json · voice.md · product-photos/
-  research/               references.json · kalodata/<date>.json
+  research/               angle-bank.json · references.json · kalodata/<date>.json
   calendar/               calendar.json · ideas.json
   videos/<date>_<type>_<product>/
       video.json · script.md · storyboard/ · footage/ · work/ · audio/ · ai/ · exports/

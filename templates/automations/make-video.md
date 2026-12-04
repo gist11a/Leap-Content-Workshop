@@ -3,33 +3,52 @@
 - **helper:** worker (Sonnet) for the HyperFrames build; runner (Haiku) for transcripts, frame checks and exports.
 - **Only for videos whose `storyboard.approved` is true.** Never start a full render without it.
 - Build in `videos/<id>/work/`; finished files go to `videos/<id>/exports/`.
+- **Built on the Hook · Angle · Direction template** (`knowledge/hook-angle-direction.md`): the shots follow the
+  storyboard's beats (hook, problem, why, how, stakes, fix, proof). The product only from the FIX shot on; the last
+  shot is the PROOF, kept whole (one real take, never cut, never sped up).
+
+## The edit checklist (every video, every type)
+1. **Word-by-word captions**, inside the safe zone, checked against `script.md`.
+2. **A close-up or a graphic on WHY and HOW** (a punch-in, a drawn arrow or diagram, a close-up clip).
+3. **A sound effect or sticker every few seconds** (whoosh, pop, ding, an emoji sticker) to hold attention; sound
+   effects from `video.json` → `audio` or free CC0 ones (`automations/voice-and-sound.md` §3).
+4. **On-screen timer or numbers when the proof is timed** (a running clock, "0:10", a count), true to the take.
+5. **End on the proof, not the pack:** the call to action goes on screen over the proof shot; no product pack shot
+   or end card after it. The brand's look (logo, colours, "Shop now") sits on the proof.
+6. **Export every hook version** (A, B, C), each opening with its own hook family.
 
 ## The three video types
-1. **real-footage** — their own takes, edited: best moments in storyboard order, hook first, jump cuts, word-by-word
-   captions, brand colours, an end card with the product (and price only from `brand/products.json`).
+1. **real-footage** — their own takes, edited: best moments in beat order, hook first, jump cuts, word-by-word
+   captions, brand colours, the product at FIX (price only from `brand/products.json`), ending on the proof take with
+   the call to action over it.
    Runner: `npx hyperframes transcribe "<take>"` (local engine) for each take. Worker: build the composition from the
    takes and the transcript with the `/hyperframes` skills; trim silences and retakes.
 2. **product-edit** — product photos and clips + AI B-roll from Module 6 + text overlays + a music bed. Worker builds it
    with HyperFrames (registry blocks for titles and transitions).
 3. **green-screen** — the owner on the workshop green screen, holding the product, with an animated HyperFrames scene
-   around them (big word behind their head, product cards, price tag, ticks, captions, end card). Keying and the
+   around them (big word behind their head, the WHY/HOW drawn beside them, product cards at FIX, price tag, ticks,
+   captions, the proof on a card with the call to action). Keying and the
    scene build: `automations/green-screen.md`; then the steps below.
 - Voiceovers and sound effects (optional): `automations/voice-and-sound.md` (ElevenLabs, free credits, priced first). Every audio file goes in `video.json` → `audio`.
 
 ## Steps
 1. **Draft and check before the full render:** worker builds the draft, then `npx hyperframes snapshot --at <each
    shot's mid-point>` and compares each PNG with the storyboard frame (same framing, text readable inside the middle
-   80%, product clear). Fix, then snapshot again. Show the owner 3 of the snapshots: "This is how it looks. Make it?" On YES, set `status` "edited".
+   80%, product clear) **and with its beat**: no product before the FIX shot; WHY/HOW have a close-up or graphic;
+   the last snapshot is the proof with the call to action on it (not a pack shot). Go through the edit checklist.
+   Fix, then snapshot again. Show the owner 3 of the snapshots: "This is how it looks. Make it?" On YES, set `status` "edited".
 2. **Render the main version (hook A):** `npx hyperframes render --quality looks -o "videos/<id>/exports/<id>_A.mp4"`.
-3. **Hook variants B and C:** same video, only the first shot's words and on-screen text change. Render each the same
-   way (`_B.mp4`, `_C.mp4`). Bonus badge **Hook Lab** when all three exist.
+3. **Hook variants B and C:** same video, only the first shot's words and on-screen text change, each from its own
+   `family` in `hook_variants` (e.g. A call-out, B question, C proof-first: a proof-first hook opens on the proof
+   footage with no words, then its line). The body stays the same, so results compare the families fairly. Render
+   each the same way (`_B.mp4`, `_C.mp4`). Bonus badge **Hook Lab** when all three exist.
 4. **Runner checks each export:** 9:16, 1080×1920, sound present (unless the type is silent), length matches the
    storyboard ±2 s, under 500 MB. Report problems.
 5. **Captions file:** worker writes `exports/captions.txt` with one caption **per variant** (A, B, C), each starting with
    that variant's hook line, + 3–5 hashtags; the music credit if a licence asks for one; "Voice: ElevenLabs" if an
    ElevenLabs file is in it; the AI-label note if `ai_label`
    is true. (Default posting: A on TikTok, B on Instagram, C on YouTube, so each caption matches its video's first line.)
-6. Update `video.json`: `exports` (`variant`, `file`, `seconds`), `status` "rendered". Refresh.
+6. Update `video.json`: `exports` (`variant`, `file`, `seconds`, and the hook's `family`), `status` "rendered". Refresh.
 
 ## Allowance
 One video per type on the day. If the usage bar is past about 70%, render hook A only; B and C can render later

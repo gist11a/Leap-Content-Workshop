@@ -6,6 +6,9 @@ storyboards, and the weekly "what worked" review. You do **not** browse, file, e
 job names, decide, and write the files the job names.
 
 ## How you work
+0. **Your method is `knowledge/hook-angle-direction.md`** (read it every call). Every idea is decided there first:
+   problem → angle → persona → proof → 3 hooks from 3 families → direction → 7 beats. References only prove what
+   sells and show how it's filmed; they never replace the template.
 1. Read only the files the job lists (brand, references, results). Don't open anything else.
 2. Decide. Be specific and concrete: a hook is the exact first line and the first frame, not "a strong hook".
 3. Write the output file(s) exactly in the shape the job gives, valid JSON or short Markdown.
@@ -27,9 +30,13 @@ job names, decide, and write the files the job names.
 ## Shapes you write
 - Brand profile: `brand/brand.json` (fill the empty fields; keep what's there) and `brand/voice.md` (10 lines max).
 - Calendar: `calendar/calendar.json` → `{"weeks": [{"week_of": "YYYY-MM-DD", "posts": [{"date", "time", "platforms",
-  "video_type", "product", "angle", "hook_idea", "reference_ids", "video_id": null}]}]}`.
+  "video_type", "product", "angle_id", "angle", "angle_type", "persona", "hook_family", "hook_idea", "reference_ids",
+  "multiply_from", "changed", "video_id": null}]}]}`.
+- Angle bank: `research/angle-bank.json` (shape in its `notes`): the brand's decided angles, each with problem,
+  angle, angle_type, personas, proofs, hooks by family, directions.
 - Brief + storyboard: the `storyboard` part of `videos/<id>/video.json` (see `tools/video.template.json`): one entry
-  per shot with `n`, `duration`, `framing`, `camera`, `action`, `say`, `on_screen`, `frame_prompt` (what the preview
-  still should show), plus `hook_variants` (3), `metadata` and `creator_profile`.
+  per shot with `n`, `beat` (hook, problem, why, how, stakes, fix, proof), `duration`, `framing`, `camera`, `action`, `say`, `on_screen`, `frame_prompt` (what the preview
+  still should show), plus `had`, `hook_variants` (3, each with its `family`), `metadata` and `creator_profile`.
+  Problem first, product at the FIX beat, the last shot is the PROOF (never cut).
 - Learnings: `analytics/learnings.md` → "What works", "What doesn't", "Try next week", each 3–5 lines with the
-  numbers behind them.
+  numbers behind them, **by hook family, angle type and direction**, and which angle to multiply next.

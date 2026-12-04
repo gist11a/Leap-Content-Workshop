@@ -5,6 +5,10 @@
 - Runs: in Module 2 (with the owner watching), and weekly in the routine.
 - **Limits per run:** Kalodata at most **12 page views**, at least 5 seconds apart, no exports, no bulk downloads;
   TikTok, Instagram, YouTube at most **10 videos each**. Stop at any limit, "upgrade" wall, sign-in or puzzle check.
+- **What references are for:** evidence for the Hook · Angle · Direction template
+  (`knowledge/hook-angle-direction.md`): which hook families, angle types and formats already win in this niche, and
+  how they're filmed. Every reference is labelled in the template's words, so the library and the angle bank speak
+  the same language. References never replace the template.
 
 ## 1. Get ready (you, the chat)
 Read `brand/brand.json` (`what_we_sell`, `audience`, `market`, `platforms`) and `brand/products.json` (names). Pick
@@ -24,19 +28,40 @@ Read `brand/brand.json` (`what_we_sell`, `audience`, `market`, `platforms`) and 
 > "videos": [...], "creators": [...], "note"}`.
 
 ## 3. TikTok, Instagram, YouTube Shorts (worker job 2, one platform after another)
+> First read `knowledge/hook-angle-direction.md` §2–5 (hook families, angle types, formats, the 7 beats). Use only
+> its names, written as the slugs in `research/angle-bank.json` → `notes` (e.g. `proof-first`, `myth-buster`,
+> `talk-to-camera`).
 > For each platform in `<platforms>` (signed in by the owner): search `<words>` (TikTok search, Instagram Reels search,
 > YouTube search filtered to Shorts). Pick up to 10 videos per platform that are **product videos a small brand could
 > remake**: real people, a phone, a kitchen or a desk, clear product, many views for the account's size. Open each
 > one, watch the first seconds (one screenshot at `scale: 0.4` of the first frame is allowed), read the caption and
 > numbers. For each, write a reference entry (shape in `research/references.json` → `notes`): `platform`, `link`,
-> `account`, `found_via`, `views`/`likes`/`comments`/`shares` as shown, `seconds`, `video_type`, `hook` (first words,
-> first frame, on-screen text), `angle`, `direction` (camera, setting, pacing, cuts per 10 s, captions, music),
-> `structure` (the beats), `why_it_works`, `recreate_score` 1–5, `recreate_notes` (what this brand needs to remake
-> the structure) and `status` "new". Add Kalodata videos too, marked `found_via` "kalodata".
+> `account`, `found_via`, `views`/`likes`/`comments`/`shares` as shown, `seconds`, `video_type`, and in the
+> template's words:
+> - `hook`: `family` (one of the 15; the closest one if it mixes two), `first_words`, `first_frame`, `on_screen_text`
+> - `problem` (the buyer's pain it opens on, in plain words; null if there isn't one), `angle` (the reason or belief
+>   it uses), `angle_type` (one of the template's types)
+> - `proof`: the shot that proves the claim (a test, a before/after, a close-up), or null if it only tells
+> - `direction`: `format` (talk-to-camera, skit, green-screen, product-edit, interview), `camera`, `setting`,
+>   `pacing`, `cuts_per_10s`, `captions`, `music`
+> - `structure`: the beats in order, named with the 7 beats where they fit (hook, problem, why, how, stakes, fix,
+>   proof)
+> - `why_it_works`, `recreate_score` 1–5, `recreate_notes` (what this brand needs to remake the structure, including
+>   a proof it could film) and `status` "new".
+> Add Kalodata videos too, marked `found_via` "kalodata", labelled as far as the title, cover and text shown allow
+> (unknown = null; never guess numbers).
 > Never download, never save the video, never copy the caption into anything we post. Ids continue from the highest `R`.
 > Save into `research/references.json` (append, keep the rest).
 
 ## 4. Finish (you)
 - Don't duplicate: skip a link already in the library.
-- Tell the owner in 3 lines: how many references, the 3 strongest (type · hook · why), anything that stopped a site.
+- Tell the owner in 3 lines: how many references, what wins most (the top 2–3 kinds of hook, ideas and formats, with
+  counts), the 3 strongest (hook family · angle type · why), and anything that stopped a site.
+- **Suggest angles (suggestions only; the director decides):** if `research/angle-bank.json` already has angles and
+  a new reference shows a problem or angle the bank doesn't have yet, add at most 2 entries there with `status`
+  "new": `product`, `problem`, `angle`, `angle_type`, `directions`, `reference_ids`, `hooks` only if the reference
+  makes the family obvious, `proofs` only from `brand.json` → `claims_allowed` and `products.json` (no proof → don't
+  suggest it), `videos` [], and `result_note` "Suggested by research on <today>; not decided yet". Ids continue from
+  the highest `A`. The weekly plan's director keeps, sharpens or retires them. Skip this when the bank is empty
+  (Module 2: the director writes the first angles right after).
 - Add a line to `runs.json`; update `automations.json` if it's there; refresh the dashboard.

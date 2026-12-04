@@ -28,7 +28,8 @@ YOU GET: a content routine that runs every morning, without you
 Say, short:
 - "Right now I only work when you ask. Let's change that."
 - "Claude has a built-in alarm clock. Every morning it opens a fresh Claude that does your routine: files new
-  recordings, reads your results, gets finished videos ready to book, and on Mondays plans next week."
+  recordings, reads your results, gets finished videos ready to book, and on Mondays plans next week, starting
+  from what worked."
 - "Then it leaves you a five-line summary on your dashboard."
 - "Reply YES when you're ready."
 
@@ -123,26 +124,34 @@ Say, short:
 
 ## Step 7 · Your weekly rhythm (while the routine runs)
 
-1. "Last thing: your week, on paper. Pick what you'll actually do."
+1. First, how the Monday plan thinks, short:
+   - "Every Monday I **multiply first**: I take your best idea from the results and change one thing."
+   - "A new person on camera, a new reason, a new way of filming, or three new kinds of hook. Same idea, new video."
+   - "One good idea can give you 6 to 10 videos. Only when it stops working do we look for a new one."
+   Then: "Last thing: your week, on paper. Pick what you'll actually do."
    ```
    EVERY MORNING (2 minutes)
    A) Read the summary on my dashboard ★
    B) Act on red alerts (sign in again, sort recordings) ★
    EVERY WEEK
-   C) Monday: say "what needs my YES?" and approve the plan and storyboards ★
+   C) Monday: say "what needs my YES?" and approve the plan (your best idea,
+      one thing changed) and storyboards ★
    D) One filming hour, with the filming guide (tell me the day)
    E) After filming: drop the files in DROP FOOTAGE HERE, then "schedule my posts" when videos are ready ★
    F) Friday: "check my results" ★
    ```
    They pick letters (★ = recommended). D → ask which day (A Tuesday ★ B Wednesday C Saturday D another day).
-   Then one take-home line:
+   Then two take-home lines:
    - "No workshop green screen at home? A cheap green cloth works: well lit, no wrinkles, 1–1.5 steps behind you.
      Or film in front of a plain wall and I use the slower AI cut-out."
+   - "Every new idea gets one page: the problem, the surprising reason, who talks, the proof, three hooks, and
+     how it's filmed. Say **multiply my best angle** (your best idea) any day and I make the next one from it."
 2. Write `<HQ>/MY-ROUTINE.md`: a short, friendly page with their picks as a checklist, the routine's time, the magic
-   phrases, the take-home line above, and who to ask for help:
-   - **what needs my YES?** · **file my footage** · **schedule my posts** · **check my results** · **make next week's
-     plan** · **refresh my dashboard** · **how many ElevenLabs credits do I have?** · **pause my automations** /
-     **resume my automations**
+   phrases, the take-home lines above, a short "Multiply first" note (Monday's plan takes the winning idea and
+   changes one thing: who talks, the reason, the way it's filmed, or the hooks), and who to ask for help:
+   - **what needs my YES?** · **file my footage** · **schedule my posts** · **check my results** · **multiply my
+     best angle** · **make next week's plan** · **refresh my dashboard** · **how many ElevenLabs credits do I
+     have?** · **pause my automations** / **resume my automations**
    - "Laptop on, Claude open, my browser signed in."
    - Help: "Your Leap trainer, or scale@leapecommerce.com".
 3. "It's saved as **MY-ROUTINE** in your Content HQ folder. Pin it, print it, or just ask me."
@@ -157,7 +166,7 @@ Say, short:
    ──────────────────────────────────
    Built today by Aisha, with Claude
    34 reference videos studied · 5 picked
-   3 videos made · 7 hooks · 9 posts booked
+   1 idea, made 3 ways · 7 hooks · 9 posts booked
    First "what works": demos beat greetings
    Daily routine · every morning, ready by 9:00
    Nothing goes out without your YES

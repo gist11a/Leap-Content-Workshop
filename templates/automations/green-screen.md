@@ -2,7 +2,7 @@
 
 The owner films themselves holding their product in front of the **workshop green screen**. Claude removes the green
 (FFmpeg), then builds an animated scene around them in HyperFrames: brand-colour background, a big word behind their
-head, product photo cards, the price tag, ticks for claims, captions and an end card.
+head, product photo cards, the price tag, ticks for claims, captions, ending on the proof with the call to action.
 
 - **helpers:** director (Opus) defines it with the other storyboards (Module 3); runner (Haiku) samples the green,
   keys the takes and makes check frames; worker (Sonnet) builds and renders the composition.
@@ -10,13 +10,21 @@ head, product photo cards, the price tag, ticks for claims, captions and an end 
 - Only for videos whose `storyboard.approved` is true. Never render in full without it.
 
 ## 1. The storyboard (before filming)
-The director writes 5–7 shots like any storyboard, plus, per shot, `scene` (what moves behind and around them) and
-`position` (`left`, `centre`, `right`: where they stand in the frame, so cards can fill the other side). Typical beats:
-1. **Hook** — they say the hook to camera; a huge brand word lands *behind* their head.
-2. **Problem** — 2–3 short words or icons pop beside them.
-3. **Product** — they lift the product; its photo card slides in on the empty side.
-4. **Proof** — ticks build one by one (only `claims_allowed`), or the price tag pops (only from `products.json`).
-5. **Call to action** — end card: logo, "Shop now", where to buy, with them still in frame.
+The director writes the storyboard from the video's `had` block like any other (`automations/storyboard-preview.md`
+§1): 7 shots, one per beat of `knowledge/hook-angle-direction.md` §5, each with its `beat`, plus `scene` (what moves
+behind and around them) and `position` (`left`, `centre`, `right`: where they stand in the frame, so cards can fill
+the other side). How the 7 beats look here:
+1. **HOOK** — they say the hook to camera; the hook's key word lands huge *behind* their head (hooks B and C get
+   their own word).
+2. **PROBLEM** — 2–3 short words or icons pop beside them: the problem in the buyer's words. No product yet.
+3. **WHY** — the angle drawn beside them: a simple animated diagram, arrow or icon of the cause.
+4. **HOW** — the build-up or the mistake drawn step by step on the empty side (a close-up clip on a card also works).
+5. **STAKES** — what it costs if ignored: one big number or word (numbers only from `products.json` or the owner).
+6. **FIX** — they lift the product; its photo card slides in on the empty side, ticks build one by one (only
+   `claims_allowed`), the price tag pops (only from `products.json`).
+7. **PROOF** — their proof shot (the `had.proof` clip filmed for real, on a big card beside them, never cut) or the
+   product test done live in take 2. The call to action (logo, "Shop now", where to buy) goes on screen over the
+   proof, with them still in frame. The video ends on the proof, not the pack.
 
 **Frames:** on the workshop day there's no time to build the scene before filming: the storyboard page shows each
 shot's words, and the frames appear when the worker builds the scene with the real cut-out (Module 5),
@@ -40,7 +48,7 @@ Phone upright, at eye level, 1.5 m away, back camera. 1080p 30 fps. Tap your fac
 The green must fill the whole picture behind you, edge to edge.
 No green clothes, nothing shiny. Hair tied back if it's very wispy.
 Take 1  Hooks: say hook A, B and C, each twice, looking into the lens.
-Take 2  The whole script in one go, holding <product> at chest height, label to camera.
+Take 2  The whole script in one go. Product out of sight; lift it to chest height at the fix line, label to camera.
 Take 3  The product alone, held still close to the lens, slowly turned (5 s).
 Stand on your <position> side.  2 seconds of quiet before and after each take.
 ```

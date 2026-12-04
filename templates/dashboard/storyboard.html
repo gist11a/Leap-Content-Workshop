@@ -147,14 +147,16 @@ td.n{font:600 12px var(--mono);width:36px;color:var(--ink2)}
       '<div class="ph" aria-hidden="true"><b>Shot ' + n + '</b>' + esc(s.frame_prompt || s.action || "Frame not made yet") + "</div>" +
       '<span class="num">' + n + "</span>" + (s.duration ? '<span class="dur">' + esc(s.duration) + " s</span>" : "") +
       (s.on_screen ? '<span class="ost">' + esc(s.on_screen) + "</span>" : "") + "</div>" +
-      '<div class="cap"><span class="t">SHOT ' + n + " · " + esc([s.framing, s.action].filter(Boolean).join(" · ")) + "</span>" +
+      '<div class="cap"><span class="t">SHOT ' + n + " · " + esc([s.beat ? String(s.beat).toUpperCase() : "", s.framing, s.action].filter(Boolean).join(" · ")) + "</span>" +
       (s.say ? '<span class="say">“' + esc(s.say) + '”</span>' : "") + (s.camera ? '<span class="cam">' + esc(s.camera) + "</span>" : "") + (s.scene ? '<span class="cam">Scene: ' + esc(s.scene) + (s.position ? " · you stand " + esc(s.position) : "") + "</span>" : "") + "</div></article>";
   }).join("") : '<p class="empty">No shots yet.</p>') + "</div>";
 
   h += '<aside class="side">';
+  var hd = v.had || {};
+  if (hd.problem || hd.angle) h += '<section class="box"><h2>Hook · Angle · Direction</h2><dl class="kv">' + [["Problem", hd.problem], ["Angle", [hd.angle_type, hd.angle].filter(Boolean).join(": ")], ["Persona", hd.persona], ["Proof", hd.proof], ["Direction", v.video_type], ["Multiplied", hd.multiply_from ? hd.changed + " changed from " + hd.multiply_from : ""]].filter(function(r){ return r[1]; }).map(function(r){ return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl></section>";
   var hv = (v.hook_variants || []).filter(function(x){ return x && (x.first_words || x.on_screen); });
   if (hv.length) h += '<section class="box"><h2>Hook variants</h2><div class="hooks">' + hv.map(function(x){
-    return '<div class="hook"><span class="v">' + esc(x.id) + '</span><p>' + esc(x.first_words || "") + (x.on_screen ? "<small>On screen: " + esc(x.on_screen) + "</small>" : "") + "</p></div>"; }).join("") + "</div></section>";
+    return '<div class="hook"><span class="v">' + esc(x.id) + '</span><p>' + (x.family ? "<small>" + esc(x.family) + "</small>" : "") + esc(x.first_words || "") + (x.on_screen ? "<small>On screen: " + esc(x.on_screen) + "</small>" : "") + "</p></div>"; }).join("") + "</div></section>";
   h += '<section class="box"><h2>Character reference' + (ch.name ? " — " + esc(ch.name) : "") + "</h2>" +
     ((ch.refs || []).length ? '<div class="refs">' + ch.refs.slice(0, 4).map(function(p){ return img(p, "Character"); }).join("") + "</div>" : '<p class="empty">' + esc(ch.note || "No character reference.") + "</p>") +
     (ch.note && (ch.refs || []).length ? '<p class="empty" style="margin-top:8px">' + esc(ch.note) + "</p>" : "") + "</section>";

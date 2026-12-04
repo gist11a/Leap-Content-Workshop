@@ -13,19 +13,33 @@
   "angle": null,
   "goal": null,
   "seconds": 30,
+  "had": {
+    "angle_id": null,
+    "problem": null,
+    "angle": null,
+    "angle_type": null,
+    "persona": null,
+    "proof": null,
+    "multiply_from": null,
+    "changed": null,
+    "note": "Hook · Angle · Direction (knowledge/hook-angle-direction.md). Decided before the storyboard. changed = persona|angle|direction|hooks when multiplied from another video."
+  },
   "hook_variants": [
     {
       "id": "A",
+      "family": null,
       "first_words": null,
       "on_screen": null
     },
     {
       "id": "B",
+      "family": null,
       "first_words": null,
       "on_screen": null
     },
     {
       "id": "C",
+      "family": null,
       "first_words": null,
       "on_screen": null
     }
@@ -47,7 +61,8 @@
         "frame_prompt": null,
         "frame": "storyboard/frame-01.jpg",
         "scene": null,
-        "position": null
+        "position": null,
+        "beat": "hook|problem|why|how|stakes|fix|proof"
       }
     ],
     "character": {
@@ -94,5 +109,5 @@
   "results": {},
   "ai_label": false,
   "music_credit": null,
-  "notes": "audio entries: {file, kind voiceover|sfx|music|own-voice|isolated, source elevenlabs|openverse|owner, voice, model, credits, made_on, replaced}."
+  "notes": "audio entries: {file, kind voiceover|sfx|music|own-voice|isolated, source elevenlabs|openverse|owner, voice, model, credits, made_on, replaced}. exports entries: {variant, file, seconds, family (the hook family of that variant)}. Results rows (analytics/<date>.json) carry hook_family, angle_id, angle_type, direction."
 }
