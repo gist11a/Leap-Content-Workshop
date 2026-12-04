@@ -1,7 +1,6 @@
 # ElevenLabs — voice, sound effects and clean-up (rules for Claude)
 
-The owner connects their own **free ElevenLabs account** to Claude (get-ready page → "ElevenLabs", guide:
-`course/pages/elevenlabs.html`). Free = **10,000 credits a month**, reset monthly. Every generation spends their
+The owner connects their own **free ElevenLabs account** to Claude (get-ready page → "ElevenLabs"). Free = **10,000 credits a month**, reset monthly. Every generation spends their
 credits, so it follows START.md safety rule 1: show the cost, wait for YES.
 
 ## 1. Which connector they have

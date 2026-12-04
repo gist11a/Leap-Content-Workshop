@@ -113,7 +113,7 @@ Follow `automations/voice-and-sound.md` §1. You call the ElevenLabs tools yours
 1. **Connected?** `account_get_usage` (free). It works → save plan, credits and reset date to `brand.json` →
    `elevenlabs` (`connected` true). Say: "Your ElevenLabs is connected: <left> of 10,000 credits this month."
    Not there → "ElevenLabs isn't in this chat yet. To add it: Settings → Connectors → Browse → ElevenLabs → Connect,
-   then start a new session. Guide: https://gist11a.github.io/Leap-Content-Workshop/pages/elevenlabs.html"
+   then start a new session."
    ```
    A) Skip it for today ★
    B) I'll connect it at lunch

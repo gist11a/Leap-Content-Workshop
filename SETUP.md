@@ -62,8 +62,7 @@ Claude can't add a connector: they do it in Claude's settings, you guide them on
 1. Free account: they open **elevenlabs.io** in their normal browser and sign up (Google sign-in is fine). Free plan,
    no card. Never type their password or code.
 2. Connect it: Claude → **Settings → Connectors → Browse connectors** → search **ElevenLabs** → **Connect** → sign
-   in → **Authorize**. (Step by step:
-   https://gist11a.github.io/Leap-Content-Workshop/pages/elevenlabs.html.)
+   in → **Authorize**.
 3. They start a **new** Code session in Content HQ (connectors load when a session starts) and say "check ElevenLabs".
    You call the usage tool once (free) and report: plan and credits left. Not visible → "+ → Connectors" in the chat
    box, switch ElevenLabs on.

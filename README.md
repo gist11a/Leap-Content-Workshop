@@ -21,7 +21,7 @@ Attendees never read the module files. They paste one line into Claude, and Clau
    Claude makes the **Content HQ** folder, installs Node.js, FFmpeg and the HyperFrames skills (asking first), renders a
    test video, warms up local speech-to-text, and walks them through signing in to Kalodata, TikTok, Meta Business
    Suite, YouTube Studio and ChatGPT or Gemini in Claude's browser, then through connecting their free **ElevenLabs**
-   account (Settings → Connectors; guide: `pages/elevenlabs.html`).
+   account (Settings → Connectors → ElevenLabs).
 2. **On the day:** Claude → Code → new session in the **Content HQ** folder → model **Sonnet** → paste:
    ```
    Please run today's content workshop with me. First download this file word for word with curl, then follow it exactly: https://raw.githubusercontent.com/gist11a/Leap-Content-Workshop/main/START.md

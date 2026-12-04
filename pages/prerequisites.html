@@ -365,16 +365,10 @@ body.embedded .float{display:none}
         tip('<b>Claude never types your passwords or codes.</b> You do that part. Claude never posts by itself: you press Schedule.') +
         help('<b>Browser not showing?</b> Press ' + MAC('<b>Cmd + Shift + B</b>') + WIN('<b>Ctrl + Shift + B</b>') + '<span class="pickos"><b>Cmd/Ctrl + Shift + B</b></span>, or click the globe icon in the Claude window.') },
 
-    { id:"eleven", mins:8, title:"Connect ElevenLabs (free voice and sound)", sub:"10,000 free credits a month for voiceovers and sound effects.",
-      body:'<p>ElevenLabs makes voiceovers, sound effects and cleans up noisy recordings. You connect your own <b>free</b> account to Claude once. No card, no keys to copy.</p>' +
-        '<ol class="how"><li>Make a free account at <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a> (Google sign-in is fine).</li>' +
-        '<li>In the Claude app: <b>Settings → Connectors → Browse connectors</b>, search <b>ElevenLabs</b>, click <b>Connect</b>.</li>' +
-        '<li>Sign in to ElevenLabs when it asks, then click <b>Authorize</b>.</li>' +
-        '<li>Start a <b>new</b> session in the <b>Code</b> tab, in your <b>Content HQ</b> folder, and paste this:</li></ol>' +
-        say("Check my ElevenLabs connection and tell me how many credits I have. Don't make anything yet.") +
-        tip('<b>Free credits are for practice.</b> ElevenLabs lets free-plan audio be used only non-commercially. For your shop posts, Claude helps you use your own voice, words on screen, or a paid plan later. It reminds you before anything is scheduled.') +
-        help('Step by step: <a href="elevenlabs.html" target="_blank" rel="noopener">the ElevenLabs guide</a>.'),
-      cta:'<a class="btn btn-y" href="elevenlabs.html" target="_blank" rel="noopener">Open the ElevenLabs guide' + ic("arrow") + '</a>' },
+    { id:"eleven", mins:5, title:"Create an ElevenLabs account and add it to Claude", sub:"Free voice and sound for your videos.",
+      body:'<ol class="how"><li>Create a free account at <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a>.</li>' +
+        '<li>In the Claude app: <b>Settings → Connectors → Browse connectors</b>, search <b>ElevenLabs</b>, click <b>Connect</b>, sign in and <b>Authorize</b>.</li></ol>',
+      cta:'<a class="btn btn-y" href="https://elevenlabs.io" target="_blank" rel="noopener">Go to ElevenLabs' + ic("arrow") + '</a>' },
     { id:"settings", mins:3, title:"Know three settings", sub:"Pick the model, see your allowance, keep the laptop awake.",
       body:'<ol class="how"><li><b>Model picker</b>, at the bottom of the chat box: on the day choose <b>Sonnet</b>. Claude calls a senior <b>Opus</b> helper only for big decisions, to save your allowance.</li>' +
         '<li><b>Your allowance</b>: <b>Settings → Usage</b>. Pro resets every 5 hours, plus a weekly limit.</li>' +
