@@ -33,7 +33,7 @@ Details live in `brand/`, `research/`, `calendar/` and `videos/`.
 - `research/references.json` — the reference library (one entry per video studied). `research/kalodata/<date>.json`.
 - `calendar/calendar.json` — planned posts by date. `calendar/ideas.json` — ideas not scheduled yet.
 - `videos/<YYYY-MM-DD>_<type>_<product>/` — one folder per video: `video.json` (the card), `script.md`,
-  `storyboard/` (preview frames), `footage/`, `work/` (HyperFrames project; green-screen cut-outs), `audio/`
+  `storyboard/` (preview frames), `footage/`, `work/` (HyperFrames project, open in the editor; green-screen cut-outs), `audio/`
   (voiceovers and sound effects), `ai/` (generated images and B-roll + `prompts.json`), `exports/` (finished files +
   `captions.txt`). Video types: `real-footage`, `green-screen`, `animated-mix`, `paper-cut`
   (`automations/animated-styles.md`; the last two need no footage; footage always gets the motion layer).
@@ -62,6 +62,11 @@ Shape: `tools/video.template.json`. `status` moves only forward:
 - **"show my references"** → refresh, then open `dashboard/references.html`.
 - **"mimic R<nnn>"** / **"make an animated mix that mimics R<nnn>"** → a new `animated-mix` video from that reference
   (`automations/animated-styles.md` §2), storyboard first.
+- **"open my videos in the editor"** / **"open <video> in the editor"** → `automations/open-in-studio.md` §3, then
+  open the editor link(s) in their browser.
+- **"change this to …"** (they clicked something in the editor) → open-in-studio §4: read the selection, change only
+  that, then check.
+- **"close the editors"** → open-in-studio §6.
 - **"refresh my dashboard"** → run the refresh step, then "Press Cmd+R / Ctrl+R on the dashboard."
 - **"file my footage"** → the footage recipe now (`automations/footage-inbox.md`).
 - **"research again"** → `automations/research-refresh.md` (asks first: it uses Kalodata and browser time).

@@ -83,7 +83,9 @@ the look of the finished video. No AI pictures. About 10 minutes for all three."
    > shot: a grey box "your proof clip" for now. `npx hyperframes check --json` (fix errors), then
    > `npx hyperframes snapshot --at <mid-point of each shot>`; copy each PNG to `videos/<id>/storyboard/frame-<NN>.png`,
    > set each shot's `frame` and `storyboard.frames_from` "animatic". If time allows, `npx hyperframes render
-   > --quality draft -o "videos/<id>/storyboard/preview.mp4"` and set `storyboard.preview`. Refresh after each video.
+   > --quality draft -o "videos/<id>/storyboard/preview.mp4"` and set `storyboard.preview`. Open each draft in the
+   > editor, quietly (`automations/open-in-studio.md` §2 with `--no-open`; ports 3101, 3102, 3103) and save
+   > `video.json` → `studio`. Refresh after each video.
    > **No full render, no voice, no AI images.** Reply with the frame paths per video.
    These drafts are reused in Module 5, so the work isn't lost.
 3. While it works, keep talking: Step 4's teaching lines, or the filming card (Step 6) for the real-footage video.
@@ -98,6 +100,7 @@ the look of the finished video. No AI pictures. About 10 minutes for all three."
    - "Click a video. Each card is one shot: a real frame of the video, the words to say, the text on screen, how long."
    - "Grey shapes are where you or your footage go. After lunch, the real you replaces them."
    - "On the right: three hook ideas, each a different kind of hook, and who's on camera."
+   - "**Edit in HyperFrames Studio** opens this draft in your own video editor. We'll tour it before lunch."
    - "The last shot is the **proof**: the moment that shows it's true. You film it for real, in one go."
    - "Happy? Say **YES to the storyboard** (or press the copy button on the page and paste it here)."
    - "Want a change? Say **change shot 04: …**, e.g. 'change shot 04: show the refill pack, not the box'."
@@ -108,8 +111,8 @@ the look of the finished video. No AI pictures. About 10 minutes for all three."
    - **change shot NN** → edit that shot yourself (no second director call this module), keeping its `beat`. Never
      move the product before the FIX shot or cut the proof; if they ask, say why in one line ("Buyers stay for the
      problem; the product lands better after it."). Redraw only that frame:
-     edit the animatic for that shot (you, or the same worker if it's a bigger change), snapshot only that shot,
-     refresh, ask again.
+     edit the animatic for that shot (you, or the same worker if it's a bigger change; read the files first, in
+     case they changed something in the editor), snapshot only that shot, refresh, ask again.
    - **NO** → `status` "idea", note why. Offer: "Want me to redo it from another reference you picked?" Rewrite it
      yourself from that reference, then show it again. Keep it to one redo; time is short.
 

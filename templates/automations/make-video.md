@@ -3,6 +3,8 @@
 - **helper:** worker (Sonnet) for the HyperFrames build; runner (Haiku) for transcripts, frame checks and exports.
 - **Only for videos whose `storyboard.approved` is true.** Never start a full render without it.
 - Build in `videos/<id>/work/`; finished files go to `videos/<id>/exports/`.
+- **Every video is open in the editor** (HyperFrames Studio, `automations/open-in-studio.md`): the owner can change
+  anything there, and Claude builds on their edits, never over them.
 - **Built on the Hook · Angle · Direction template** (`knowledge/hook-angle-direction.md`): the shots follow the
   storyboard's beats (hook, problem, why, how, stakes, fix, proof). The product only from the FIX shot on; the last
   shot is the PROOF, kept whole (one real take, never cut, never sped up).
@@ -45,7 +47,10 @@
    shot's mid-point>` and compares each PNG with the storyboard frame (same framing, text readable inside the middle
    80%, product clear, the shot's `motion` there) **and with its beat**: no product before the FIX shot; WHY/HOW have a close-up or graphic;
    the last snapshot is the proof with the call to action on it (not a pack shot). Go through the edit checklist.
-   Fix, then snapshot again. Show the owner 3 of the snapshots: "This is how it looks. Make it?" On YES, set `status` "edited".
+   Fix, then snapshot again. Make sure the video's editor is open (`automations/open-in-studio.md` §2; it reloads by
+   itself). Show the owner 3 of the snapshots and the editor link: "This is how it looks. Play it or change anything
+   in your editor. Make it?" On YES, set `status` "edited". If they edited in the editor first: open-in-studio §4
+   (check, snapshot the changed shots) before the render.
 2. **Render the main version (hook A):** `npx hyperframes render --quality looks -o "videos/<id>/exports/<id>_A.mp4"`.
 3. **Hook variants B and C:** same video, only the first shot's words and on-screen text change, each from its own
    `family` in `hook_variants` (e.g. A call-out, B question, C proof-first: a proof-first hook opens on the proof

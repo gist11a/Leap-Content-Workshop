@@ -34,8 +34,8 @@ install what's missing (I'll ask first), and test it."
 2. `npx --yes hyperframes doctor --json` — read only the **Node, FFmpeg, FFprobe and Chrome** checks (ignore optional
    ones such as Docker; never install Docker). Fix those (FFmpeg path, the browser it downloads the first time).
 3. Test render: `npx --yes hyperframes init leap-test --skip-skills` in a temporary folder inside Content HQ, then `npx hyperframes
-   render --quality draft -o test.mp4` from inside it. It should make a short MP4. Then delete only the `leap-test`
-   folder you made.
+   render --quality draft -o test.mp4` from inside it. It should make a short MP4. Test the editor on it (step 6),
+   then delete only the `leap-test` folder you made.
 4. Speech-to-text for captions: make a 3-second test clip with FFmpeg
    (`ffmpeg -f lavfi -i "sine=frequency=440:duration=3" -f lavfi -i color=c=black:s=320x568:d=3 -shortest test-voice.mp4`)
    and run `npx hyperframes transcribe test-voice.mp4` (local engine, never `--engine heygen`). The first run downloads
@@ -44,7 +44,11 @@ install what's missing (I'll ask first), and test it."
 5. Green-screen check (for the green-screen video): `ffmpeg -hide_banner -encoders | grep libvpx-vp9` must print a
    line (it removes the green and keeps the see-through part). Missing → the FFmpeg install is too small: install the
    full build (Windows `winget install Gyan.FFmpeg`; Mac `brew reinstall ffmpeg`) after asking.
-6. The HyperFrames Studio app is optional (free plan): hyperframes.studio. Not needed for the workshop.
+6. The editor: `npx hyperframes preview "leap-test" --background --port 3199 --no-open --json`, then
+   `curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:3199/` must print `200`; open the `studioUrl` it printed
+   once to see the timeline, then `npx hyperframes preview "leap-test" --stop`. This free editor comes with
+   HyperFrames; every video opens in it on the day. The HyperFrames desktop app (hyperframes.studio) is optional and
+   not needed.
 
 ## 4. Optional, Mac only
 papercut-explainer's writing skills: `npx --yes skills add 0xS4N4TG/papercut-explainer` (skills only). Its full render

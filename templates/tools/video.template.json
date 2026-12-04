@@ -93,6 +93,12 @@
     }
   },
   "footage": [],
+  "studio": {
+    "port": null,
+    "url": null,
+    "opened_at": null,
+    "note": "The video's editor: HyperFrames Studio on this laptop for work/ (automations/open-in-studio.md). The port never changes; the brand sting uses 3100, videos 3101 and up."
+  },
   "mimic": {
     "reference_id": null,
     "grammar": {
@@ -127,5 +133,5 @@
   "results": {},
   "ai_label": false,
   "music_credit": null,
-  "notes": "audio entries: {file, kind voiceover|sfx|music|own-voice|isolated, source elevenlabs|openverse|owner, voice, model, credits, made_on, replaced}. exports entries: {variant, file, seconds, family (the hook family of that variant)}. Results rows (analytics/<date>.json) carry hook_family, angle_id, angle_type, direction. preview: storyboard/preview.mp4, a draft render of the animatic (optional). Each shot's motion: one line on what moves (automations/animated-styles.md §1)."
+  "notes": "audio entries: {file, kind voiceover|sfx|music|own-voice|isolated, source elevenlabs|openverse|owner, voice, model, credits, made_on, replaced}. exports entries: {variant, file, seconds, family (the hook family of that variant)}. Results rows (analytics/<date>.json) carry hook_family, angle_id, angle_type, direction. preview: storyboard/preview.mp4, a draft render of the animatic (optional). Each shot's motion: one line on what moves (automations/animated-styles.md §1). studio.url: the editor link (http://127.0.0.1:<port>/#project/work)."
 }

@@ -124,13 +124,15 @@ voice. Then my helper edits. About 10 minutes."
 
    **While this worker builds:** if the green-screen takes are filed, start Step 5's keying runner now (it isn't a
    render, so it can run alongside).
-3. Open those three stills for them. Say: "This is how it looks: the opening, your product, and your proof at the
-   end. Make it?"
+3. Open those three stills for them, and the video's editor link (`video.json` → `studio.url`; not loading →
+   `automations/open-in-studio.md` §3). Say: "This is how it looks: the opening, your product, and your proof at the
+   end. Press play in your editor to watch it move; change anything there if you like. Make it?"
    ```
    A) YES, make it ★
    B) Change something — tell me (a caption, a cut, the last shot)
    ```
-   B → continue the same worker with the change, new stills, ask again.
+   B → continue the same worker with the change, new stills, ask again. They changed it in the editor → open-in-studio
+   §4 (check, snapshot the changed shots) before the render.
 4. On YES: `status` "edited". Continue the same worker: render hook A (make-video step 2,
    `npx hyperframes render --quality looks -o "videos/<id>/exports/<id>_A.mp4"`), then write `exports/captions.txt`
    (make-video step 5: one caption per platform, the music credit if the licence asks, the AI-label note if `ai_label`).
@@ -180,7 +182,8 @@ away."
    > `storyboard.frames_from` "snapshot". Check each frame against its `beat`. **Don't render.** Reply with the
    > frame list.
 7. Refresh. "Press Cmd+R / Ctrl+R on your storyboard page and pick the green-screen video. That's really you in
-   there now, not a sketch. Make it?" (A) YES, make it ★ B) Change shot <n>: … — tell me)
+   there now, not a sketch. Press **Edit in HyperFrames Studio** to play it. Make it?" (A) YES, make it ★ B) Change
+   shot <n>: … — tell me)
 8. On YES: `status` "edited"; continue the worker: render hook A to `exports/<id>_A.mp4`, then `captions.txt`
    (make-video step 5).
 
@@ -221,7 +224,8 @@ Worker job, one batch:
 > are done and which have an AI B-roll placeholder.
 
 Note in `video.json` → `notes`: "First version built; AI B-roll for shots <n…> in Module 6." Leave `status`
-"recorded". Refresh. Say: "Done for now: <x> of <y> shots are ready. Press Cmd+R / Ctrl+R on your storyboard page to see them move."
+"recorded". Refresh. Say: "Done for now: <x> of <y> shots are ready. Press Cmd+R / Ctrl+R on your storyboard page,
+or **Edit in HyperFrames Studio** to see them move."
 
 ## Step 7 · Hook variants B and C (bonus: Hook Lab)
 
@@ -252,8 +256,9 @@ B) Past 70% — skip them for now
    <left> left this month.").
 3. Open each finished `_A.mp4` in their normal video player (Mac `open`; Windows `explorer.exe` with the Windows path).
    Say: "Have a watch. These are yours: finished, on your laptop, ready to post."
-   Then: "Anything you'd change before we post them?" (A) Looks good ★ B) Change something — tell me). A change =
-   one worker round and a new render of that file only.
+   Then: "Anything you'd change before we post them? Change it in your editor, or tell me." (A) Looks good ★
+   B) Change something — tell me). A change = one worker round (or their own edit, checked as open-in-studio §4) and
+   a new render of that file only.
 
 ## Step 9 · Close the module
 
@@ -273,6 +278,9 @@ B) Past 70% — skip them for now
      **module6** when you're back."
 
 ## If things go wrong
+
+- **An editor link doesn't load:** `automations/open-in-studio.md` §3 (reopen on the same port). The laptop is slow →
+  "close the editors" (§6) and reopen later; nothing is lost.
 
 - **A take is sideways or landscape:** the worker crops it to 9:16 around the person or product; if the crop loses the
   product, ask them to re-film that shot (2 minutes) or skip it.

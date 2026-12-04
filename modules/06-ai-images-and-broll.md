@@ -123,7 +123,8 @@ Worker job (`helpers/worker.md` + the `/hyperframes` skills):
 > Snapshot every shot's mid-point into `storyboard/frame-<NN>.png` (`frames_from` "animatic"). **Don't render.**
 > Reply with the three stills that show the hook, an AI shot and the last shot (the proof).
 
-Refresh. "Press Cmd+R / Ctrl+R on your storyboard page and pick your third video. This is how it looks. Make it?"
+Refresh. "Press Cmd+R / Ctrl+R on your storyboard page and pick your third video, or play it in your editor (it
+updates by itself). This is how it looks. Make it?"
 ```
 A) YES, make it ★
 B) Change something — tell me (a picture, a word, the order)

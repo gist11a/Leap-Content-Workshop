@@ -83,7 +83,7 @@ Attendees never read the module files. They paste one line into Claude, and Clau
 ## Tools (and what they cost)
 | Tool | Role | Cost / limits |
 |---|---|---|
-| HyperFrames (HeyGen, Apache-2.0) | Builds and renders every video; `snapshot` makes the preview frames; `transcribe` makes captions | Free, local. Node 22.19+ and FFmpeg |
+| HyperFrames (HeyGen, Apache-2.0) | Builds and renders every video; `snapshot` makes the preview frames; `transcribe` makes captions; `preview` opens every video in HyperFrames Studio, the editor | Free, local. Node 22.19+ and FFmpeg |
 | FFmpeg | Frames, checks, cuts | Free |
 | Openverse | Music and images | Free; only CC0 / CC BY / CC BY-SA, credit when asked |
 | ChatGPT or Gemini | AI images (and video if their plan has it) | Their own plan's limits |

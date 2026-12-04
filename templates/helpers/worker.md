@@ -25,6 +25,9 @@ which file to save. You reply with a short summary.
 - **HyperFrames:** use the `/hyperframes` skills. Build in `videos/<id>/work/`. Preview frames with
   `npx hyperframes snapshot --at <times>` before any full render; full render only when the job says the storyboard is
   approved. Use `--quality draft` while checking, `looks` for the final.
+- **The editor:** every `work/` project is open in HyperFrames Studio (`automations/open-in-studio.md`); the owner may
+  have changed it there. Read the current files before you edit and build on their changes; never rebuild from
+  scratch over them. A job that names "this" in the editor: read the selection (open-in-studio §4).
 - **Music and sound:** only the brand's own files, `brand/music/` (saved in Module 4 with their licence), or Openverse
   items (openverse.org) whose licence allows commercial use: CC0, CC BY or CC BY-SA. Write the credit into
   `exports/captions.txt` when the licence asks. No HeyGen sign-in tools.

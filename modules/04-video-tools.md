@@ -151,6 +151,16 @@ Open the four stills for them (Mac `open "<png>"`; Windows Git Bash
   and checks the file isn't empty. Then open the MP4 in their normal video player (same open command).
 - Say: "That's your first video, made on your own laptop. 'Draft' means quick quality, for checking. The real
   videos after lunch get the full quality."
+- **Your editor (2 minutes).** Runner: `automations/open-in-studio.md` §2 for `videos/_brand-sting/work` on port
+  3100 (save `setup-check.json` → `studio`), and §3 for the three storyboard drafts in case one isn't running. Open
+  the sting's editor link in their browser. Say, one line at a time:
+  - "This is your video editor, HyperFrames Studio. Free, on your laptop, no account. Press play."
+  - "The bars at the bottom are the timeline: each bar is one piece of the video. Drag an end to make it shorter."
+  - "Click your tagline in the picture, and change a word on the right. It saves by itself."
+  - "Every video today opens here: your storyboard page has an **Edit in HyperFrames Studio** button on each one.
+    Change anything you like; I keep your changes. Or click something and tell me **change this to …**."
+  They changed something → "Want me to make the sting again with your change?" (A) Yes ★ B) Later). A → the worker
+  renders the draft again (same command) and you open it.
 
 ## Step 7 · The checking demo, and a music bed (optional)
 

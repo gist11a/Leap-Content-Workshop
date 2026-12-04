@@ -188,7 +188,7 @@ pre.learn{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0;background:va
       var hk = (v.hook_variants || [])[0] || {};
       return '<a class="card" href="storyboard.html#' + encodeURIComponent(v.__id) + '"><b>' + esc(v.title || v.__id) + "</b>" + (hk.first_words ? "<p>“" + esc(hk.first_words) + "”</p>" : "") +
         '<div class="meta"><span>' + esc(v.video_type || "") + '</span><span class="chip ' + (v.status === "storyboard" ? "c-y" : ST.indexOf(v.status) >= 7 ? "c-m" : "c-g") + '">' + esc(v.status === "storyboard" ? "preview ready" : v.status) + "</span></div></a>"; }).join("") || '<p class="about" style="margin:4px">Nothing here yet.</p>') + "</div>"; }).join("") + "</div>";
-  out += sec("pipeline", "Videos", "Pipeline", "Tap a video to see its storyboard preview. A video is made in full only after you approve its preview.", pb);
+  out += sec("pipeline", "Videos", "Pipeline", "Tap a video to see its storyboard preview and open it in your editor. A video is made in full only after you approve its preview.", pb);
 
   /* calendar: next 14 days */
   var start = new Date(); var days = []; for (var i = 0; i < 14; i++){ var d = new Date(start.getTime() + i*864e5); days.push(d); }

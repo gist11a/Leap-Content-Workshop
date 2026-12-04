@@ -47,6 +47,8 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-weight:600;font-size:13.5px;cursor:pointer}
 .btn.dark{background:var(--night);border-color:var(--night);color:#fff}
+.btn.ed{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff}
+.ed-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn.done{background:var(--mint-chip);border-color:var(--mint-chip);color:var(--mint-ink)}
 
 .board{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start;padding-bottom:60px}
@@ -162,6 +164,10 @@ td.n{font:600 12px var(--mono);width:36px;color:var(--ink2)}
     }).join("") : '<p class="empty">No shots yet.</p>') + "</div></div>";
 
     h += '<aside class="side">';
+    var su = String((v.studio || {}).url || ""), okU = /^http:\/\/(127\.0\.0\.1|localhost):\d{2,5}\/#project\/[^\s"'<>]+$/.test(su);
+    h += '<section class="box"><h2>Your editor</h2>' + (okU
+      ? '<div class="ed-row"><a class="btn dark ed" href="' + esc(su) + '" target="_blank" rel="noopener">Edit in HyperFrames Studio ↗</a></div><p class="empty" style="margin-top:8px">Play it, trim it on the timeline, change words or colours. Your changes are kept. Not loading? Copy this to Claude: <button class="btn" data-c="Open ' + esc(id) + ' in the editor">“Open in the editor”</button></p>'
+      : '<p class="empty">Not open in the editor yet. <button class="btn" data-c="Open ' + esc(id) + ' in the editor">Copy “Open in the editor”</button></p>') + '</section>';
     var pv = src(sb.preview);
     if (pv) h += '<section class="box"><h2>Moving preview</h2><video id="pv" class="pv" style="--ar:' + esc(ar) + '" src="' + esc(pv) + '" controls muted playsinline preload="metadata"></video><p class="empty" style="margin-top:8px">A rough draft of the whole video. Tap a shot to jump to it.</p></section>';
     var hd = v.had || {};

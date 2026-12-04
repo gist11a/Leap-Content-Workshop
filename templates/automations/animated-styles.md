@@ -4,6 +4,7 @@ Every video Content HQ makes is animated. **Footage never goes out plain**, and 
 not everyone wants to be on camera, and not every idea needs filming.
 - **helper:** worker (Sonnet) with the `/hyperframes` skills (`hyperframes-animation`, `hyperframes-registry`,
   `hyperframes-creative`, `media-use`); runner (Haiku) for cut-outs, frames and checks.
+- Every `work/` project is open in the editor, HyperFrames Studio (`automations/open-in-studio.md`).
 - Built on `knowledge/hook-angle-direction.md` (the 7 beats, the edit checklist) and `automations/make-video.md`.
 
 ## The four directions (`video_type`)
@@ -82,13 +83,15 @@ Storyboards are drawn from **real animated frames**, never from AI-made pictures
 2. `npx hyperframes check --json` (fix errors), then `npx hyperframes snapshot --at <mid-point of each shot>` and copy
    the PNGs to `videos/<id>/storyboard/frame-<NN>.png`; set each shot's `frame`, and `storyboard.frames_from`
    "animatic".
-3. **Moving preview** (optional, if the laptop has time): `npx hyperframes render --quality draft -o
+3. **Open it in the editor:** `automations/open-in-studio.md` §2 (quietly, no browser tab): save `video.json` →
+   `studio`, so the storyboard page's **Edit in HyperFrames Studio** button opens this draft on the timeline.
+4. **Moving preview** (optional, if the laptop has time): `npx hyperframes render --quality draft -o
    "videos/<id>/storyboard/preview.mp4"` and set `storyboard.preview` "storyboard/preview.mp4". The storyboard page
    plays it, and tapping a shot jumps to it. It's a rough draft, not the video: no YES needed, nothing published.
-4. **After filming** (real-footage, green-screen): the real takes or cut-outs replace the silhouettes in the same
+5. **After filming** (real-footage, green-screen): the real takes or cut-outs replace the silhouettes in the same
    draft; snapshot again (`frames_from` "footage"). Before that, footage stills alone are fine as frames
    (`automations/storyboard-preview.md` step 2).
-5. Each shot also gets `motion`: one line saying what moves ("words slam in, punch-in, whoosh").
+6. Each shot also gets `motion`: one line saying what moves ("words slam in, punch-in, whoosh").
 
 ## 5. Checks (before the owner sees it)
 - Every beat has motion; nothing sits still longer than about 2 seconds.

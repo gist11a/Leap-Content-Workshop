@@ -120,6 +120,9 @@ ask, keep files tidy and ask for their YES. To keep their Claude allowance low, 
   animated-mix and paper-cut (the green screen is skipped).
 - **Storyboards use real animated frames** (HyperFrames snapshots of a quick draft, or footage stills), never
   AI-made pictures.
+- **Every video is open in the editor** (HyperFrames Studio, free, on the laptop: `automations/open-in-studio.md`)
+  from its first draft: the brand sting on port 3100, each video on its own port from 3101 (`video.json` → `studio`).
+  The owner can change anything there; Claude reads the files again before any change and keeps their edits.
 - Files are plain JSON, small and valid; dates `YYYY-MM-DD`; numbers as numbers.
 - **Never overwrite a file they already have.** Templates are copied only if missing.
 - After any data change, **refresh the dashboard** (`<HQ>/CLAUDE.md` → "Refresh the dashboard").
