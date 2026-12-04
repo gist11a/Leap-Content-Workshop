@@ -1,18 +1,24 @@
 # Module 5 · Make the videos (about 75 minutes)
 
-**They get:** their real-footage video and their paper-cut video finished (hook A, plus B and C where the allowance
+**They get:** their real-footage video and their green-screen video finished (hook A, plus B and C where the allowance
 allows), and a first version of their product-edit video that Module 6 finishes with AI B-roll.
-**Files touched:** `videos/<id>/` for all three (`footage/`, `storyboard/`, `work/`, `exports/`, `video.json`),
-`approvals.json`, `runs.json`, `progress.json` (bonus `hook-lab`), `<HQ>/CLAUDE.md`.
-Recipes (read them now): `automations/footage-inbox.md`, `automations/make-video.md`, and the frame table in
+**Files touched:** `videos/<id>/` for all three (`footage/`, `storyboard/`, `work/`, `audio/`, `exports/`,
+`video.json` incl. `green_screen` and `audio`), `brand/brand.json` (`elevenlabs.credits_used`), `approvals.json`,
+`runs.json`, `progress.json` (bonus `hook-lab`), `<HQ>/CLAUDE.md`.
+Recipes (read them now): `automations/footage-inbox.md`, `automations/make-video.md`, `automations/green-screen.md`,
+`automations/voice-and-sound.md` with `knowledge/elevenlabs.md`, and the frame table in
 `automations/storyboard-preview.md` step 2.
-**Helpers and Opus calls:** runner (Haiku) for filing, frames, transcripts and export checks; worker (Sonnet) for every
-HyperFrames build and render. **No director call in this module**: the storyboards were approved in Module 3.
+**Helpers and Opus calls:** runner (Haiku) for filing, frames, transcripts, green-screen keying, audio downloads and
+export checks; worker (Sonnet) for every HyperFrames build and render; ElevenLabs tools you call yourself (START §3).
+**No director call in this module**: the storyboards were approved in Module 3.
 **Gate at the end:** `module6`.
 
 Follow START.md's rules all the way through: short messages, lettered menus, one question at a time, no tech words.
-This is the longest module of the day (1:35 to 2:50). Order: file → real-footage → paper-cut → product-edit first
-version → hook variants. **Never two renders at once** (the laptop gets slow). Never show raw output: describe it.
+This is the longest module of the day (1:35 to 2:50). Order: file → real-footage → green-screen → product-edit
+first version → hook variants. **Never two renders at once** (the laptop gets slow); one worker builds at a time.
+Runner jobs that don't render (filing, keying, transcripts) may run alongside. Never show raw output: describe it.
+**Every ElevenLabs generation is priced first and needs a YES** (`knowledge/elevenlabs.md` §3); on the free plan its
+audio is practice only (START §6b), so say so whenever you offer it.
 
 ---
 
@@ -28,7 +34,8 @@ YOU GET: your videos, previewed and then made
 Say, short:
 - "Welcome back! Now we turn this morning's plans and your lunch filming into real videos."
 - "Same habit as before lunch: I show you still pictures first. Only after your YES do I make the real video."
-- "Two videos finish now. The third gets its AI pictures in the next module."
+- "Two videos finish now: your real takes and your green-screen one. The third gets its AI pictures in the next
+  module."
 - "Reply YES when you're ready."
 
 ## Step 2 · File the footage (runner)
@@ -40,21 +47,27 @@ Follow `automations/footage-inbox.md`. Notes for today:
   1 IMG_4411.mov → Clean MAX review, shot 01 (hook)
   2 IMG_4412.mov → Clean MAX review, shot 02
   3 IMG_4415.mov → Clean MAX product video, close-up
-  4 IMG_4419.m4a → Paper-cut explainer, voice line
+  4 IMG_4420.mov → Clean MAX green screen, take 1 (hooks A, B, C)
+  5 IMG_4421.mov → Clean MAX green screen, take 2 (whole script)
+  6 IMG_4422.mov → Clean MAX green screen, take 3 (product alone)
   Right? YES, or tell me the number to fix.
   ```
 - Product B-roll clips go to the **product-edit** video, each to the shot it fits best (or `broll` if none fits).
-- The paper-cut's voice line goes to the **paper-cut** video. It may be a voice memo (m4a, mp3, wav): tell the runner
-  to file those too (the recipe lists video files only). No voice line → fine: on-screen text only.
-- Status: real-footage "recorded" when every shot has a take; product-edit and paper-cut "recorded" once their clips
-  or voice line are filed (or straight away if they need none).
+- **Green-screen takes** (green in the top corners, footage-inbox step 2) go to the **green-screen** video, in the
+  station's order: hooks, whole script, product alone. A voice note (m4a, mp3, wav) goes where the owner says,
+  usually the product-edit (Step 6).
+- Status: real-footage "recorded" when every shot has a take; green-screen "recorded" once its takes are keyed
+  (Step 5); product-edit "recorded" once its clips are filed (or straight away if it needs none).
+- **Green-screen slot not done yet?** Slots run from lunch to this module (slot number on their name card,
+  `green_screen.slot`). Say: "Your green-screen slot is number <n>. Go when it's called; we carry on meanwhile."
+  Their takes get filed when they're back.
 - Runner reports a take as not vertical, under 2 s or over 2 GB → tell the owner in one line and ask:
   ```
   A) Use it anyway (I'll crop it to phone shape) ★
   B) I'll film it again now (2 minutes)
   ```
 - **No files in the drop folder yet?** Ask: "Still on your phone?" and help them move them (AirDrop, cable, Google
-  Drive). Meanwhile start Step 5 (paper-cut needs no filming).
+  Drive). Meanwhile start Step 6 (the product-edit draft needs only their photos).
 
 ## Step 3 · Your real takes, shot by shot (runner)
 
@@ -88,6 +101,9 @@ voice. Then my helper edits. About 10 minutes."
    > mid-point> --output "videos/<id>/storyboard/check"`. Compare each still with the storyboard frame (same framing,
    > text inside the middle 80%, product clear). Fix and snapshot again if needed. **Don't render.** Reply with the
    > three stills that show the hook, the middle and the end card.
+
+   **While this worker builds:** if the green-screen takes are filed, start Step 5's keying runner now (it isn't a
+   render, so it can run alongside).
 3. Open those three stills for them. Say: "This is how it looks. Make it?"
    ```
    A) YES, make it ★
@@ -97,38 +113,79 @@ voice. Then my helper edits. About 10 minutes."
 4. On YES: `status` "edited". Continue the same worker: render hook A (make-video step 2,
    `npx hyperframes render --quality looks -o "videos/<id>/exports/<id>_A.mp4"`), then write `exports/captions.txt`
    (make-video step 5: one caption per platform, the music credit if the licence asks, the AI-label note if `ai_label`).
-5. While it renders (a few minutes), say: "Making the full video now. Meanwhile, let me tell you about your
-   paper-cut." Give Step 5's opening line; start the paper-cut worker only after this render has finished.
+5. While it renders (a few minutes), say: "Making the full video now. Meanwhile, let's look at your green-screen
+   takes." Do Step 5 items 1–3 (keying and checks need no worker); start the green-screen worker only after this
+   render has finished.
 
-## Step 5 · Make the paper-cut video (worker)
+## Step 5 · Make the green-screen video (runner, then worker)
 
-Follow `automations/make-video.md`, type 3. Say: "Your paper-cut is the animated one: paper shapes, a taped headline,
-torn captions. Its storyboard pictures come from the video itself."
-1. If a voice line was filed: runner transcribes it first.
-2. **Worker job**, one batch:
-   > Build the paper-cut video `<id>` in `videos/<id>/work/` from `script.md` and the storyboard: layered paper
-   > shapes, a taped headline, word-by-word torn captions, the product photo from `brand/product-photos/` as a paper
-   > cut-out (try `npx hyperframes remove-background` on it; if that fails, place the photo on a torn paper card).
-   > Stop-motion steps, CSS paper textures and shadows, brand colours. Voice: the filed voice line with captions from
-   > its transcript, or on-screen text only. Music: first `music_beds` entry if any. End card in the brand sting's
-   > look; price only from `brand/products.json`. Hook A.
-   > `npx hyperframes check --json`, fix every error. Then `npx hyperframes snapshot --at <each shot's mid-point>
-   > --output "videos/<id>/storyboard/snap"` and copy each PNG to `videos/<id>/storyboard/frame-<NN>.png`; set each
-   > shot's `frame` to it and `storyboard.frames_from` "snapshot". **Don't render.** Reply with the frame list.
-3. Refresh. "Press Cmd+R / Ctrl+R on your storyboard page and pick the paper-cut video. Those pictures are your
-   real video now, not a sketch. Make it?" (A) YES, make it ★ B) Change shot <n>: … — tell me)
-4. On YES: `status` "edited"; continue the worker: render hook A to `exports/<id>_A.mp4`, then `captions.txt`.
+Follow `automations/green-screen.md` §3–4, then `automations/make-video.md` from step 1. Say: "Your green-screen
+video is the animated one: you, cut out, with your brand world moving behind you. First my helper takes the green
+away."
+1. **Runner job** (`helpers/runner.md` + green-screen §3 steps 1–3, 5, 7, 8), all takes in one batch: sample the
+   green, key each take to a see-through video with its sound, make the magenta check frames, transcribe, write
+   `green_screen` in `video.json`. Reply with the check-frame paths.
+2. **You look at the check frames** (green-screen §3 step 4): magenta all around, person and product whole. Fringe
+   or holes → the runner keys again with the new similarity (or blend). After 3 tries, ask before the AI cut-out
+   (§3 step 6): "A slower way: about 5–8 minutes per take, in the background. OK?"
+3. Open one good check frame for them (Mac `open`; Windows `explorer.exe "$(cygpath -w "<file>")"`). Say: "This pink
+   is where your new background goes. Is all of you there: hair, hands, the product?" (A) Yes, all there ★
+   B) Something's missing — tell me what C) Something else — tell me). B → one more key try for that part
+   (similarity down 0.02).
+4. **Noisy hall?** (The transcript missed many words, or they say it was loud at the station.) If ElevenLabs is
+   connected, price the voice isolator (`voice-and-sound.md` §4, about 500 credits per 30 seconds): "ElevenLabs can
+   clean your voice: about <n> of your <left> credits." Free plan, add: "Cleaned sound counts as ElevenLabs sound, so
+   before posting we'd go back to your original sound."
+   (A) Keep my sound as it is ★ B) Clean it C) Something else — tell me; ★ on B if their plan is paid.)
+   B → you run it; the runner saves `footage/take-<NN>-clean.mp3` at once and adds it to `audio` (`kind` "isolated").
+5. **Sound effects** (only if ElevenLabs is connected): 2–4 from the storyboard (whoosh as the big word lands, pop for
+   the price, ding for the ticks), each with a set length (`voice-and-sound.md` §3). "A few sound effects make it feel
+   finished: 4 sounds, about 160 of your <left> credits." Free plan, add: "They're for practice: before posting I'll
+   swap them for free ones." (A) Make the pack ★ B) No sound effects C) Something else — tell me; ★ on B if their
+   plan is free.) A → you make them in the video's flow; the runner saves each at once (`audio/sfx-<name>.mp3`) and
+   adds it to `audio` (`kind` "sfx"). Never generate again to "retry": check the status.
+6. **Worker job** (`helpers/worker.md` + `/hyperframes` skills), one batch:
+   > Build the green-screen video `<id>` in `videos/<id>/work/` per `automations/green-screen.md` §4: the layers in
+   > order (background in brand colours, the big hook word behind the head, the cut-out from `work/cutout-02.webm`
+   > with its own voice (or the cleaned take, if `audio` has one), product cards, price only from
+   > `brand/products.json`, ticks only from `claims_allowed`, captions from the transcript checked against
+   > `script.md`, the sound effects and first `music_beds` entry in `audio`/`brand/music`, music quiet under the
+   > voice). Hook A from take 1's cut-out. End card in the brand sting's look. `npx hyperframes check --json`, fix
+   > every error. Then `npx hyperframes snapshot --at <each shot's mid-point> --output "videos/<id>/storyboard/snap"`
+   > and copy each PNG to `videos/<id>/storyboard/frame-<NN>.png`; set each shot's `frame` to it and
+   > `storyboard.frames_from` "snapshot". **Don't render.** Reply with the frame list.
+7. Refresh. "Press Cmd+R / Ctrl+R on your storyboard page and pick the green-screen video. That's really you in
+   there now, not a sketch. Make it?" (A) YES, make it ★ B) Change shot <n>: … — tell me)
+8. On YES: `status` "edited"; continue the worker: render hook A to `exports/<id>_A.mp4`, then `captions.txt`
+   (make-video step 5; "Voice: ElevenLabs" only for files with `commercial_ok` true).
 
 ## Step 6 · A first version of the product-edit (worker)
 
 Say: "Your product video gets AI pictures in the next module. Let's build what we can now, so it only needs those."
 
+First its voice (skip if the storyboard has no `say` lines): "Who should read the words in your product video?"
+```
+A) Your own voice: record the line as a voice note now (1 minute) ★
+B) An ElevenLabs voice: great for practice; on the free plan it can't go on your shop, so we'll swap it before posting
+C) Words on screen only
+D) Something else — tell me
+```
+(Show B only if ElevenLabs is connected; on a paid plan drop the "free plan" part.)
+- **A** → show the `say` lines from `script.md`: "Read this slowly into your phone's voice recorder and drop it in
+  DROP FOOTAGE HERE." Runner files it to this video's `footage/`, transcribes it, adds it to `audio` (`kind`
+  "own-voice", `source` "owner", `commercial_ok` true).
+- **B** → `voice-and-sound.md` §2 with their brand voice from Module 4: price it (free plan: a guide track, so the
+  cheaper draft voice), "That's about <n> of your <left> ElevenLabs credits. OK?", YES, make it, the runner saves it
+  at once, `audio` entry with `plan` and `commercial_ok`. Free plan: say the §2 step 5 line.
+- **C** → words on screen only; nothing to file.
+
 Worker job, one batch:
 > Build a first version of the product-edit video `<id>` in `videos/<id>/work/`, per make-video type 2: product
 > photos from `brand/product-photos/` and the B-roll clips in `videos/<id>/footage/`, text overlays from the
-> storyboard, registry blocks for titles and transitions, the first `music_beds` entry if any, end card in the brand
-> sting's look. Shots that need AI B-roll: leave a plain brand-colour placeholder with the shot's `on_screen` text and
-> a code comment `AI-BROLL shot <n>`. `npx hyperframes check --json`, fix every error. Snapshot the built shots'
+> storyboard, registry blocks for titles and transitions, the voice from `video.json` → `audio` (if any) with
+> word-by-word captions from its transcript, the first `music_beds` entry if any (quiet under a voice), end card in
+> the brand sting's look. Shots that need AI B-roll: leave a plain brand-colour placeholder with the shot's
+> `on_screen` text and a code comment `AI-BROLL shot <n>`. `npx hyperframes check --json`, fix every error. Snapshot the built shots'
 > mid-points into `storyboard/frame-<NN>.png` (only those shots; leave the others' frames as they are). **Don't
 > render.** Reply with which shots are done and which wait for AI B-roll.
 
@@ -144,9 +201,10 @@ B) Past 70% — skip them for now
 ```
 - B → "We keep it light. Later you can say **render my hook variants**." Go to Step 8.
 - A → "Same video, two other openings. When you post, each platform gets a different one, so we learn which opening
-  works best." For the real-footage video (and the paper-cut too if time is before 2:40): continue a worker with
-  make-video step 3 (only the first shot's words and on-screen text change; render `_B.mp4` and `_C.mp4`, one after
-  the other). When all three files exist for a video, add `hook-lab` to `progress.json` → `bonus`:
+  works best." For the real-footage video (and the green-screen too if time is before 2:40): continue a worker with
+  make-video step 3 (only the first shot's words and on-screen text change; green-screen hooks B and C use their own
+  cut-outs from take 1; render `_B.mp4` and `_C.mp4`, one after the other). When all three files exist for a video,
+  add `hook-lab` to `progress.json` → `bonus`:
   "🏅 Bonus: **Hook Lab** unlocked: three openings for one video."
 
 ## Step 8 · Check, then watch (runner)
@@ -154,7 +212,9 @@ B) Past 70% — skip them for now
 1. Runner job, all exports at once (make-video step 4): 9:16, 1080×1920, sound present (unless on-screen text only),
    length matches the storyboard ±2 s, under 500 MB. Problems → one worker fix round, then check again.
 2. Update each `video.json`: `exports` (`variant`, `file`, `seconds`), `status` "rendered", `music_credit` if music was
-   used. Add a line to `runs.json`. Refresh.
+   used; check every ElevenLabs file is in `audio` with its `plan` and `commercial_ok`. Add a line to `runs.json`.
+   Refresh. If ElevenLabs was used: `voice-and-sound.md` §6 (usage check, one line: "Used about <n> credits. About
+   <left> left this month.").
 3. Open each finished `_A.mp4` in their normal video player (Mac `open`; Windows `explorer.exe` with the Windows path).
    Say: "Have a watch. These are yours: finished, on your laptop, ready to post."
    Then: "Anything you'd change before we post them?" (A) Looks good ★ B) Change something — tell me). A change =
@@ -192,5 +252,15 @@ B) Past 70% — skip them for now
 - **They don't like a finished video:** ask what, in one line. A small change = one worker round + re-render of that
   file. "Start again" = back to the storyboard (Module 3's recipe), after the workshop.
 - **The allowance runs high mid-module:** finish hook A of what's in progress, skip variants, and leave the
-  paper-cut render for the evening ("make my paper-cut video").
+  green-screen render for the evening ("make my green-screen video").
 - **Footage went to the wrong video:** the runner moves it (never deletes) and updates both `video.json` files.
+- **Bad key (green fringe, holes) after 3 tries:** the AI cut-out (green-screen §3 step 6; ask first, it runs in the
+  background). Meanwhile build the product-edit draft.
+- **The product or their outfit is green** and vanishes: show the product alone (take 3) on a card beside them, or
+  use the AI cut-out for that take. Say which, in one line.
+- **They missed their slot:** ask the station lead for one at the next break; if none, film the takes against a plain
+  wall and use the AI cut-out. Build the product-edit draft first.
+- **ElevenLabs not connected, or out of credits:** their own voice note or words on screen; no sound effects (or
+  free CC0 ones, `voice-and-sound.md` §3); keep a noisy take as it is. Never buy credits or change their plan.
+- **A generation seems stuck:** check its status, never generate again (it charges twice). Link expired → fetch that
+  generation again, no new charge (`knowledge/elevenlabs.md` §4).

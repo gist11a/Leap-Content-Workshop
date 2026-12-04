@@ -126,15 +126,17 @@ Say: "Now my senior helper plans your next two weeks, and the three videos we ma
 > (picked first, then the rest; skip `status` "skip") and `<HQ>/analytics/learnings.md`. Nothing else.
 > 1. **Calendar:** two weeks starting today in `<HQ>/calendar/calendar.json` (shape in `helpers/director.md`):
 >    `posts_per_week` posts a week, on `best_times`, on their `platforms`, mixing the three video types
->    (`real-footage`, `product-edit`, `paper-cut`), main products first. Every post names its `reference_ids`,
+>    (`real-footage`, `product-edit`, `green-screen`), main products first. Every post names its `reference_ids`,
 >    `angle` and `hook_idea` (the exact first words). Respect `on_camera`: if no one appears, real-footage means
->    hands and product only.
+>    hands and product only. Green-screen: they talk to camera holding the product while words and graphics
+>    pop beside them, so pick a talking-to-camera reference, ideally one with text or graphics beside the person
+>    (`automations/green-screen.md` §1).
 > 2. **Today's three videos**, one per type, also the first three posts in the calendar (set their `video_id`).
 >    For each, create `<HQ>/videos/<id>/video.json` from `<HQ>/tools/video.template.json`, id
 >    `<today>_<video_type>_<short_name>`: `title`, `status` "idea", `video_type`, `product`, `platforms`,
 >    `reference_ids`, `angle`, `goal`, `seconds` (15–45), `hook_variants` A only (`first_words`, `on_screen`).
 >    Leave the storyboard empty: it's made in Module 3. Each must be makeable today by one person with a phone in
->    10 minutes of filming, product photos and a few AI images.
+>    10 minutes of filming, one 5-minute green-screen slot, product photos and a few AI images.
 > Reply in under 8 lines: the plan in plain words, and which reference inspired each of today's videos.
 
 Then refresh the dashboard.
@@ -145,13 +147,15 @@ Then refresh the dashboard.
 YOUR NEXT TWO WEEKS
 ──────────────────────────────────                                    (EXAMPLE)
 6 posts · Tue, Thu, Sat · 8:30pm · TikTok + Instagram
-Mix: 2 real footage · 2 product edits · 2 paper-cut explainers
+Mix: 2 real footage · 2 product edits · 2 green-screen
 
 TODAY'S THREE VIDEOS
 1 Real footage   "Stop mopping twice"     you + Clean MAX in your kitchen   (from ref 1)
 2 Product edit   "RM89 vs a cleaner"      photos + clips, words on screen   (from ref 4)
-3 Paper-cut      "Why floors stay sticky" animated explainer, voice line    (from ref 2)
+3 Green screen   "Why floors stay sticky" you + Clean MAX, "STICKY?" behind you  (from ref 2)
 ```
+"Today's green-screen video is the one to make now: the green screen is only here today. After the workshop, a cheap
+green cloth or my AI cut-out does the same job."
 "Reply YES, or tell me what to change, e.g. 'video 2: use the refill pads instead'."
 - Small changes (a product, a day, a time): edit the files yourself, refresh, show the line again.
 - They want a different idea altogether: write it yourself from the references they picked; don't call the director again.

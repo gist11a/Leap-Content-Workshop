@@ -11,6 +11,9 @@
    Never fill a scheduler in a scheduled run: that needs the owner at the laptop.
 4. **On Mondays:** also run `automations/weekly-plan.md`, except on the day the routine was set up (its first run is
    always the light one).
+   Mondays also: if ElevenLabs is connected, its free usage check → one summary line "ElevenLabs: <left> credits left,
+   resets <date>" and update `brand.json` → `elevenlabs`. Never generate anything in a scheduled run.
+   Green-screen takes in the drop folder are filed like any footage (`footage-inbox.md`); keying waits for the owner.
 5. **Summary:** an `info` alert dated today with 3–5 lines: yesterday's best post, posts going out today, what needs
    the owner (approvals, footage to sort, storyboards to approve). If `brand.json` has `morning_email` true and Gmail is
    connected, also a Gmail **draft** to the owner. Never send.

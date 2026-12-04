@@ -12,6 +12,7 @@ chosen references in `research/references.json` (by id) and `analytics/learnings
 - Each shot: `n`, `duration`, `framing` (selfie MCU, MS, OTS, ECU, top-down…), `camera` (which phone camera, handheld
   or propped), `action`, `say` (the spoken line, in the brand's voice and language mix), `on_screen` (text on screen),
   `frame_prompt` (one sentence: what the preview still shows), `frame` (`storyboard/frame-<NN>.jpg`).
+  Green-screen videos also get `scene` (what moves behind and around them) and `position` (left / centre / right).
 - `metadata`: `palette` (5–10 hex colours from the brand and the setting), `tags` (5–7 mood words), `platform`,
   `format`, `capture_device`, `lighting`, `typography`, `tone`, `creator`, `location`, `aspect_ratio` "9:16", `time_of_day`.
 - `creator_profile`: `persona` (one line) and 3–4 `notes` on delivery and framing.
@@ -24,8 +25,8 @@ Then set `status` "storyboard", refresh, and tell the owner: "Your preview is re
 | Video type | Frames come from | Who |
 |---|---|---|
 | `real-footage` **after filming** | Stills from their takes at each shot's time, `on_screen` text shown by the page | runner (Haiku): `ffmpeg -ss <t> -i "<take>" -frames:v 1 -vf "scale=720:-2" "videos/<id>/storyboard/frame-<NN>.jpg"` |
-| `product-edit` | First their product photos as stand-ins (`frames_from` "photos"); HyperFrames snapshots replace them once the draft exists | chat copies photos; then the worker, as for paper-cut |
-| `paper-cut` | HyperFrames still frames of the composition, before any full render | worker (Sonnet): build a draft composition in `work/`, then `npx hyperframes snapshot --at <mid-point of each shot>`; copy the PNGs to `storyboard/frame-<NN>.jpg` (or .png) |
+| `product-edit` | First their product photos as stand-ins (`frames_from` "photos"); HyperFrames snapshots replace them once the draft exists | chat copies photos; then the worker, as for green-screen |
+| `green-screen` | Words only until filming (workshop day); then HyperFrames still frames of the scene with their real cut-out. On later videos, a draft scene with a grey "you stand here" silhouette first (`automations/green-screen.md` §1) | worker (Sonnet): build the composition in `work/`, then `npx hyperframes snapshot --at <mid-point of each shot>`; copy the PNGs to `storyboard/frame-<NN>.png` |
 | **Filming guide** (before they film) | One still per shot from ChatGPT or Gemini in Claude's browser, using their product photos as reference | worker (Sonnet), Module 6 rules: one image per shot, square or 9:16, the real product, no text in the image |
 
 - The character reference: `storyboard/ref-01…04.jpg` (front, side, back, close-up) only if the owner wants an

@@ -2,7 +2,7 @@
   "id": "YYYY-MM-DD_type_product",
   "title": null,
   "status": "idea",
-  "video_type": "real-footage|product-edit|paper-cut",
+  "video_type": "real-footage|product-edit|green-screen",
   "product": null,
   "platforms": [
     "tiktok",
@@ -45,7 +45,9 @@
         "say": null,
         "on_screen": null,
         "frame_prompt": null,
-        "frame": "storyboard/frame-01.jpg"
+        "frame": "storyboard/frame-01.jpg",
+        "scene": null,
+        "position": null
       }
     ],
     "character": {
@@ -74,11 +76,23 @@
     }
   },
   "footage": [],
+  "green_screen": {
+    "slot": null,
+    "method": "chromakey|remove-background|null",
+    "key_colour": null,
+    "similarity": 0.12,
+    "blend": 0.06,
+    "position": "centre",
+    "cutouts": [],
+    "note": "Only for green-screen videos. scene/position on each shot say what moves behind them and where they stand."
+  },
+  "audio": [],
+  "elevenlabs_flow": null,
   "ai_assets": [],
   "exports": [],
   "posts": [],
   "results": {},
   "ai_label": false,
   "music_credit": null,
-  "notes": null
+  "notes": "audio entries: {file, kind voiceover|sfx|music|own-voice|isolated, source elevenlabs|openverse|owner, voice, model, plan, credits, commercial_ok, made_on, replaced}. ElevenLabs free-plan files are commercial_ok false (knowledge/elevenlabs.md §5)."
 }

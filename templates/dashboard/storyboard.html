@@ -148,7 +148,7 @@ td.n{font:600 12px var(--mono);width:36px;color:var(--ink2)}
       '<span class="num">' + n + "</span>" + (s.duration ? '<span class="dur">' + esc(s.duration) + " s</span>" : "") +
       (s.on_screen ? '<span class="ost">' + esc(s.on_screen) + "</span>" : "") + "</div>" +
       '<div class="cap"><span class="t">SHOT ' + n + " · " + esc([s.framing, s.action].filter(Boolean).join(" · ")) + "</span>" +
-      (s.say ? '<span class="say">“' + esc(s.say) + '”</span>' : "") + (s.camera ? '<span class="cam">' + esc(s.camera) + "</span>" : "") + "</div></article>";
+      (s.say ? '<span class="say">“' + esc(s.say) + '”</span>' : "") + (s.camera ? '<span class="cam">' + esc(s.camera) + "</span>" : "") + (s.scene ? '<span class="cam">Scene: ' + esc(s.scene) + (s.position ? " · you stand " + esc(s.position) : "") + "</span>" : "") + "</div></article>";
   }).join("") : '<p class="empty">No shots yet.</p>') + "</div>";
 
   h += '<aside class="side">';

@@ -41,7 +41,10 @@ install what's missing (I'll ask first), and test it."
    and run `npx hyperframes transcribe test-voice.mp4` (local engine, never `--engine heygen`). The first run downloads
    a speech model; that's the point of doing it tonight. It's fine if the text comes back empty (it's a tone).
    Delete only the test files you made.
-5. The HyperFrames Studio app is optional (free plan): hyperframes.studio. Not needed for the workshop.
+5. Green-screen check (for the green-screen video): `ffmpeg -hide_banner -encoders | grep libvpx-vp9` must print a
+   line (it removes the green and keeps the see-through part). Missing → the FFmpeg install is too small: install the
+   full build (Windows `winget install Gyan.FFmpeg`; Mac `brew reinstall ffmpeg`) after asking.
+6. The HyperFrames Studio app is optional (free plan): hyperframes.studio. Not needed for the workshop.
 
 ## 4. Optional, Mac only
 papercut-explainer's writing skills: `npx --yes skills add 0xS4N4TG/papercut-explainer` (skills only). Its full render
@@ -54,9 +57,23 @@ and **Meta Business Suite** (business.facebook.com), with their Instagram connec
 5. **ChatGPT** (chatgpt.com) or **Gemini** (gemini.google.com) — whichever they pay for or prefer.
 Skip any platform they don't use. Never type the password or code for them.
 
+## 5b. ElevenLabs (voice and sound effects, free credits)
+Claude can't add a connector: they do it in Claude's settings, you guide them one step at a time.
+1. Free account: they open **elevenlabs.io** in their normal browser and sign up (Google sign-in is fine). Free plan,
+   no card. Never type their password or code.
+2. Connect it: Claude → **Settings → Connectors → Browse connectors** → search **ElevenLabs** → **Connect** → sign
+   in → **Authorize**. (Step by step:
+   https://gist11a.github.io/Leap-Content-Workshop/pages/elevenlabs.html.)
+3. They start a **new** Code session in Content HQ (connectors load when a session starts) and say "check ElevenLabs".
+   You call the usage tool once (free) and report: plan and credits left. Not visible → "+ → Connectors" in the chat
+   box, switch ElevenLabs on.
+4. Don't generate anything tonight: the credits are for the day. Save `"elevenlabs": {"connected", "plan",
+   "credits_left"}` in `setup-check.json`.
+Skipped or not working → fine: on the day their own voice and Openverse sounds do the job.
+
 ## 6. Finish
 1. Save `<HQ>/setup-check.json`: `{"checked_at", "os", "hq", "free_gb", "node", "ffmpeg", "hyperframes_doctor_ok",
-   "test_render_ok", "transcribe_ok", "signed_in": {...}, "notes"}`.
+   "test_render_ok", "transcribe_ok", "vp9_ok", "signed_in": {...}, "elevenlabs": {...}, "notes"}`.
 2. Tell them in a short card:
    ```
    READY FOR THE WORKSHOP
@@ -64,6 +81,8 @@ Skip any platform they don't use. Never type the password or code for them.
    ✓ Content HQ on your <Desktop / laptop>
    ✓ Video tools work (test video made)
    ✓ Signed in: Kalodata, TikTok, Business Suite, YouTube, ChatGPT
+   ✓ ElevenLabs connected: 10,000 free credits
    ✗ <anything missing, and what to do>
    ```
-3. "Bring your laptop, charger, phone (charged, with free space) and the products you want to film. See you there!"
+3. "Bring your laptop, charger, phone (charged, with free space) and the products you want to film. **Wear something
+   that isn't green**: you'll film on a green screen, and green clothes disappear. See you there!"

@@ -4,7 +4,8 @@
 their product-edit video finished (hook A, plus B and C if there's room).
 **Files touched:** `videos/<product-edit id>/ai/` (images + `prompts.json`), `videos/<id>/exports/<id>_cover.png` for
 each video, the product-edit's `work/`, `exports/` and `video.json` (`ai_assets`, `ai_label`, `exports`, `status`),
-`approvals.json`, `progress.json`, `<HQ>/CLAUDE.md`.
+`approvals.json`, `progress.json`, `<HQ>/CLAUDE.md`; the green-screen video's `ai/`, `work/` and `exports/` only if
+it gets an AI background.
 Recipe (read it now): `automations/ai-assets.md`. Then `automations/make-video.md` steps 1–6 for the finish.
 **Helpers and Opus calls:** worker (Sonnet) in Claude's browser for the images; worker (Sonnet) for HyperFrames;
 runner (Haiku) for moving files, export checks and the refresh step. **No director call in this module.**
@@ -68,10 +69,16 @@ B-roll for "Clean MAX in 30 seconds"
 Covers (your hook words get added on top later)
 5  Clean MAX review · the product on a table, space at the top
 6  Clean MAX in 30 seconds · same idea, different room
-7  Paper-cut explainer · the product on coloured paper
+Green-screen background (optional)
+7  A bright condo kitchen to stand you in, nobody in it, space in the middle
 That's 7 pictures from your ChatGPT plan. YES?
 ```
-- Covers show the product and setting only: no AI-made person on the cover of a real person's video.
+- Covers show the product and setting only: no AI-made person on the cover of a real person's video. The
+  green-screen video needs no AI cover: its cover is a still of them in their scene (Step 6).
+- Picture 7 is optional (ai-assets "Green-screen background plates": a 9:16 setting, no people, room to stand in).
+  Before the list, ask: "Your green-screen video: keep the brand-colour background, or stand in a real-looking
+  room?" (A) Keep the brand colours ★ B) A real-looking room C) Something else — tell me). Only B puts picture 7 on
+  the list. A realistic room → `ai_label` true on the green-screen video.
 - If Step 2 was A, add: "8 (optional) · a 5-second clip of hands using it. Videos use more of your plan." Only on YES.
 - Add an approval `{"id": "G1", "topic": "ai-images", "what": "<n> AI pictures on <tool>", "video_id":
   "<product-edit id>", "status": "waiting"}`; YES → "approved". Changes → fix the list, ask again.
@@ -121,6 +128,9 @@ B) Change something — tell me (a picture, a word, the order)
 B → one round on the same worker (a picture swap may need one more image: ask YES first).
 On YES: `status` "edited"; the worker renders hook A (make-video step 2) and writes `exports/captions.txt`
 (make-video step 5, with the AI-label note if `ai_label` is true, and the music credit if any).
+**Green-screen background (only if picture 7 was made):** after that render, the same worker puts the picture in as
+the green-screen scene's background (green-screen §4, track 0, slow drift), snapshots shot 01 for a YES, renders hook A
+again and updates its caption's AI-label note. Its B and C wait for tonight ("render my hook variants").
 Hook variants B and C: ask the usage question as in Module 5 Step 7 (A under 70% ★ / B past 70%). Under 70% → render
 B and C; add `hook-lab` to `bonus` if not there yet.
 
@@ -129,7 +139,8 @@ B and C; add `hook-lab` to `bonus` if not there yet.
 The render doesn't use the browser, so this can run alongside it (one HyperFrames render at a time still).
 Worker job:
 > For each of the three videos: a 1080×1920 still in `videos/<id>/work/cover/` (HyperFrames: the `ai-cover-*.png`
-> as background, hook A's `on_screen` words in the top third, brand fonts and colours, readable on a phone).
+> as background, or for the green-screen video a still of its scene with them in it, hook A's `on_screen` words in
+> the top third, brand fonts and colours, readable on a phone).
 > `npx hyperframes snapshot --at 0.5 --output "videos/<id>/work/cover/snap"`; copy the PNG to
 > `videos/<id>/exports/<id>_cover.png`. Reply with the three paths.
 
@@ -138,7 +149,8 @@ platform lets us choose a cover, we use these." (A) Good ★ B) Change the words
 
 ## Step 7 · Check, then watch
 
-1. Runner: check the product-edit exports (make-video step 4); update `video.json` → `exports`, `status` "rendered".
+1. Runner: check the product-edit exports (and the green-screen's new hook A, if any) (make-video step 4); update
+   `video.json` → `exports`, `status` "rendered".
    Add a line to `runs.json`. Refresh.
 2. Open `_A.mp4` in their normal player. "Your third video. Your real product, with AI help for the in-between shots."
 3. "Anything to change before we post?" (A) Looks good ★ B) Change something — tell me). A change = one worker round
@@ -175,4 +187,5 @@ platform lets us choose a cover, we use these." (A) Good ★ B) Change the words
   folder (open that folder for them first).
 - **They want a person in the B-roll:** fine for hands or a person from behind in a home scene, marked with the AI
   label. Never an AI person talking to camera as a customer, and never on a real person's video as if it were them.
-- **Short on time (past 3:35):** render hook A only, skip the covers. "Say **make my covers** later."
+- **Short on time (past 3:35):** render hook A only, skip the covers and the green-screen background swap. "Say
+  **make my covers** later."

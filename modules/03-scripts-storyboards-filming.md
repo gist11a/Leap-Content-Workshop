@@ -1,10 +1,11 @@
 # Module 3 · Scripts, storyboards + your filming guide (about 35 minutes)
 
 **They get:** a storyboard preview for each of today's three videos, approved by them, a script for each, and a
-filming list to use at lunch.
-**Files touched:** `videos/<id>/video.json` (storyboard, hooks), `videos/<id>/storyboard/`, `videos/<id>/ai/`
-(+ `prompts.json`), `videos/<id>/script.md`, `approvals.json`, `progress.json`, `<HQ>/CLAUDE.md`.
-**Recipes:** `<HQ>/automations/storyboard-preview.md` and `<HQ>/automations/ai-assets.md`. Read both now.
+filming list to use at lunch and at their green-screen slot.
+**Files touched:** `videos/<id>/video.json` (storyboard, hooks, `green_screen.slot`), `videos/<id>/storyboard/`,
+`videos/<id>/ai/` (+ `prompts.json`), `videos/<id>/script.md`, `approvals.json`, `progress.json`, `<HQ>/CLAUDE.md`.
+**Recipes:** `<HQ>/automations/storyboard-preview.md`, `<HQ>/automations/ai-assets.md` and
+`<HQ>/automations/green-screen.md` §1–2. Read them now.
 **Helpers and Opus calls:** **director (Opus) once**, for all three storyboards · worker (Sonnet) draws the guide
 frames in ChatGPT or Gemini, then writes the scripts · runner (Haiku) copies product photos into frames, refreshes.
 **Gate at the end:** `module4`, then lunch (they film).
@@ -39,8 +40,9 @@ all three videos in this one call** (ids: `<the three ids>`), with these additio
 >   `character.note` "AI-made guide only; <who films> films it".
 > - product-edit: shots built from their product photos (`brand/products.json` → `photos`), their own B-roll clips
 >   and words on screen. `frames_from` "snapshot". Name the photo each shot uses in `frame_prompt`.
-> - paper-cut: an animated cut-paper explainer (`automations/make-video.md` → type 3); a voice line or on-screen
->   text only. `frames_from` "snapshot".
+> - green-screen: 5–7 shots, each with `scene` and `position` (`automations/green-screen.md` §1). Filmed in 3 takes
+>   in a 5-minute slot: the hooks, the whole script holding the product, the product alone. `frames_from`
+>   "snapshot". If the product, its pack or their usual outfit is green, say so in `notes`.
 > - `product_refs`: up to 3 paths from the product's `photos`. Three `hook_variants` (A keeps Module 2's hook).
 
 Then set each `status` "storyboard", refresh, and tell them one line per video: shots, seconds, the hook.
@@ -74,8 +76,9 @@ D) Something else — tell me
 > photo to `videos/<id>/storyboard/frame-<NN>.jpg` and set the shot's `frame`. Shots with no photo stay as they are.
 > Never move or delete the originals. Then refresh the dashboard.
 
-**Paper-cut · nothing yet.** Its frames come from the video tool in Module 5. Say: "Your paper-cut video shows the
-words for each shot for now. Its pictures appear when we build it after lunch."
+**Green-screen · words for now.** Its frames appear in Module 5, when the scene is built around their real cut-out.
+Say: "Your green-screen video shows the words for each shot for now. Its pictures appear after lunch, with you in
+them." If the director flagged green in the product or outfit, tell them now (see "If things go wrong").
 
 ## Step 4 · Show the storyboards and get a YES per video
 
@@ -87,7 +90,7 @@ words for each shot for now. Its pictures appear when we build it after lunch."
    - "On the right: three hook ideas, and who's on camera."
    - "Happy? Say **YES to the storyboard** (or press the copy button on the page and paste it here)."
    - "Want a change? Say **change shot 04: …**, e.g. 'change shot 04: show the refill pack, not the box'."
-4. Start with the product-edit and paper-cut (their frames are ready first), then the real-footage one when the
+4. Start with the product-edit and green-screen (their pages are ready first), then the real-footage one when the
    worker is done. Press **Cmd+R / Ctrl+R** on the page after each change.
 5. Their answers, as the recipe's step 3.3 says:
    - **YES** → `storyboard.approved` true, `approved_at`, `status` "approved", approval "approved". "✓ Approved."
@@ -104,15 +107,16 @@ Once all three have a YES (two is fine if one was parked), and the frames worker
 > For each approved video in `<ids>`, write `videos/<id>/script.md` from its storyboard and `brand/voice.md`:
 > the title and length; the three hooks (A, B, C) as first words + on-screen text; then shot by shot: seconds,
 > what we see, **what to say** (short, natural, easy to say in one breath, in their language mix), text on screen;
-> the call to action. Paper-cut: the voice line in one block (or "on-screen text only"). Then a **Filming guide**
-> section: each take (what, where, how long, which camera), and a product B-roll list (close-up, hands, in use,
-> 5 seconds each). No claim or number that isn't in `brand/products.json` or `claims_allowed`.
+> the call to action. Green-screen is shot by shot too: they speak to camera. Then a **Filming guide** section:
+> each take (what, where, how long, which camera; green-screen: its 3 takes from `automations/green-screen.md` §2),
+> and a product B-roll list (close-up, hands, in use, 5 seconds each). No claim or number that isn't in
+> `brand/products.json` or `claims_allowed`.
 
 Writing the script doesn't move the status (it stays "approved"). Refresh when done.
 
 ## Step 6 · Your filming guide (a card per video, then the phone settings)
 
-One card per filming video, from the script's Filming guide, EXAMPLE:
+The real-footage card (filmed at lunch), from the script's Filming guide, EXAMPLE:
 ```
 FILM AT LUNCH · STOP MOPPING TWICE (real footage)
 ──────────────────────────────────                                    (EXAMPLE)
@@ -122,9 +126,23 @@ Take 2  Pour, one swipe, dry floor                   kitchen floor · 6 s · bac
 Take 3  You holding Clean MAX, the RM89 line         by the window · 5 s · front camera
 B-roll  Close-up of the pad · hands wringing it · mop in use · the pack   (5 s each)
 ```
-For the product-edit: only the B-roll list (any clips they can get; photos already done).
-For the paper-cut: "Record just your voice line: open the camera, press record, point it at the table and read the
-line. Or say NONE and we'll use words on screen only."
+For the green-screen, ask once: "What's your green-screen slot number? It's on your name card." Save it to
+`video.json` → `green_screen.slot`. Then its card: the one in `automations/green-screen.md` §2, with their title,
+slot, product and side filled in. Shortened EXAMPLE:
+```
+GREEN SCREEN · WHY FLOORS STAY STICKY        slot 7 · about 5 minutes
+──────────────────────────────────                                    (EXAMPLE)
+Feet on the tape mark, 1–1.5 big steps in front of the green · phone upright, eye level, back camera
+Take 1  Hooks A, B and C, each twice, looking into the lens
+Take 2  The whole script in one go, holding Clean MAX at chest height, label to camera
+Take 3  Clean MAX alone, held still close to the lens, slowly turned (5 s)
+Stand on your left side · 2 seconds of quiet before and after each take
+```
+Say: "No green clothes: green disappears on screen. Wipe the lens first. The station lead at the green screen can
+film it on your phone for you."
+For the product-edit: only the B-roll list (any clips they can get; photos already done). Say: "The voice for this
+one we choose after lunch: a voice note of your own, a practice AI voice, or words on screen. If you like, record a
+voice note of the line at lunch too."
 
 Then the phone settings, once:
 ```
@@ -143,8 +161,8 @@ Say:
 ## Step 7 · Close the module
 
 1. `progress.json`: `done["3"]` = now. Refresh the dashboard (quietly).
-2. `<HQ>/CLAUDE.md`: "Where we are: Module 3 done · next: module4 (they film at lunch)". Under "The brand", today's
-   videos line: "storyboards approved <date>".
+2. `<HQ>/CLAUDE.md`: "Where we are: Module 3 done · next: module4 (they film at lunch; green-screen slot
+   <n>)". Under "The brand", today's videos line: "storyboards approved <date>".
 3. Say:
    - "Done: three storyboards you approved, three scripts, and your filming list."
    - Value line: "That's a production meeting and a script writer's morning, in half an hour."
@@ -152,7 +170,8 @@ Say:
      "🏅 **Director's Cut** unlocked. Your progress page just lit up."
    - "Quick check: Settings → Usage. If the bar is past about 70%, tell me."
    - Gate: "That's 3 of 9 done. One short module on your video tools, then lunch. **At lunch, film with this
-     list, then drag the files into DROP FOOTAGE HERE.** Any names are fine; I'll sort them.
+     list and go to the green screen at your slot, then drag the files into DROP FOOTAGE HERE.** Any names are
+     fine; I'll sort them.
      Type **module4** when you're ready."
 
 ## If things go wrong
@@ -165,6 +184,12 @@ Say:
 - **They don't like any of the three ideas:** keep the one they like most, redo one from a picked reference yourself,
   and park the third for next week (`calendar/ideas.json`). Two approved videos is fine for today.
 - **They're shy on camera:** switch the real-footage shots to hands and voice-over, update `on_camera`, and edit the
-  shots yourself. Say: "Lots of top sellers never show a face."
+  shots yourself. Say: "Lots of top sellers never show a face." The green-screen needs a person: a colleague can
+  stand in, or park it for next week (`calendar/ideas.json`).
+- **Green product or green clothes:** green parts disappear. Swap the outfit if they can. A green product: film its
+  shots on a table away from the screen (the scene shows them on a card), or we use the AI cut-out after lunch
+  (slower) (`automations/green-screen.md` §1).
+- **They missed their slot:** ask the station lead for the next free slot, or a slot in the afternoon break.
 - **They didn't bring the product:** film the real-footage video tonight; they can drop the files in any time.
-  The product-edit and paper-cut go ahead after lunch anyway.
+  The product-edit goes ahead after lunch anyway. Green-screen: hold the pack or a photo of it on their phone; the
+  scene shows the real product photos on cards.

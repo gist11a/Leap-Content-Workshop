@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get Ready · Content Workshop · Leap</title>
-<meta name="description" content="Get your laptop ready for the Leap E-commerce content automation workshop with Kalodata. About 45 minutes. Your progress is saved on this device.">
+<meta name="description" content="Get your laptop ready for the Leap E-commerce content automation workshop with Kalodata. About 50 minutes. Your progress is saved on this device.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -225,7 +225,7 @@ body.embedded .float{display:none}
     <span class="eyebrow"><i></i>Content workshop · prep</span>
     <h1>Get ready for<br><span class="y">Content + Claude day<span class="dot">.</span></span></h1>
     <div class="lede">
-      <div><span class="tile"><svg class="i"><use href="#i-bolt"/></svg></span><span>About <span class="hl">45 minutes</span>, done a day or two before, so the whole day goes on making videos for your brand.</span></div>
+      <div><span class="tile"><svg class="i"><use href="#i-bolt"/></svg></span><span>About <span class="hl">50 minutes</span>, done a day or two before, so the whole day goes on making videos for your brand.</span></div>
       <div><span class="tile"><svg class="i"><use href="#i-store"/></svg></span><span>Tick each step as you go. Your progress <span class="hl">stays saved on this device</span>.</span></div>
     </div>
     <div class="info" role="list">
@@ -240,15 +240,15 @@ body.embedded .float{display:none}
 <main class="list">
   <div class="wrap">
     <p class="label">Your checklist</p>
-    <h2>Eight steps. About forty-five minutes<span class="dot">.</span></h2>
+    <h2>Nine steps. About fifty minutes<span class="dot">.</span></h2>
     <p class="sub">Pick your computer first, so you only see the steps that apply to you.</p>
 
     <div class="controls">
       <div class="progress" aria-live="polite">
-        <div class="big" id="big">0<small>/8</small></div>
+        <div class="big" id="big">0<small>/9</small></div>
         <div style="flex:1">
           <div class="ptrack"><div class="pfill" id="pfill"></div></div>
-          <div class="pmeta" id="pmeta">0 of 6 must-do steps done</div>
+          <div class="pmeta" id="pmeta">0 of 7 must-do steps done</div>
         </div>
       </div>
       <div class="os" role="group" aria-label="Your computer">
@@ -281,7 +281,7 @@ body.embedded .float{display:none}
       <ol class="how">
         <li>Open the <b>Claude</b> app and click <b>Code</b>.</li>
         <li>Start a <b>new session</b> and choose your <b>Content HQ</b> folder.</li>
-        <li>Check the name under the chat box says <b>Opus</b>.</li>
+        <li>Check the name under the chat box says <b>Sonnet</b>.</li>
         <li>Copy this line, paste it into Claude and press <b>Enter</b>. Claude takes it from there.</li>
       </ol>
       <div class="say"><div class="bar"><span>Paste this into Claude</span><button class="copy" type="button" data-copy="Please%20run%20today's%20content%20workshop%20with%20me.%20First%20download%20this%20file%20word%20for%20word%20with%20curl%2C%20then%20follow%20it%20exactly%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fgist11a%2FLeap-Content-Workshop%2Fmain%2FSTART.md"><svg class="i"><use href="#i-copy"/></svg>Copy</button></div><code>Please run today&#39;s content workshop with me. First download this file word for word with curl, then follow it exactly: https://raw.githubusercontent.com/gist11a/Leap-Content-Workshop/main/START.md</code></div>
@@ -298,7 +298,7 @@ body.embedded .float{display:none}
 <div class="float hide" id="float">
   <div>
     <div class="fm">Leap E-commerce · with Kalodata</div>
-    <div class="ft" id="ftxt">0 of 8 steps done</div>
+    <div class="ft" id="ftxt">0 of 9 steps done</div>
   </div>
   <button class="btn btn-y" type="button" id="fnext">Next step<svg class="i"><use href="#i-arrow"/></svg></button>
 </div>
@@ -365,6 +365,16 @@ body.embedded .float{display:none}
         tip('<b>Claude never types your passwords or codes.</b> You do that part. Claude never posts by itself: you press Schedule.') +
         help('<b>Browser not showing?</b> Press ' + MAC('<b>Cmd + Shift + B</b>') + WIN('<b>Ctrl + Shift + B</b>') + '<span class="pickos"><b>Cmd/Ctrl + Shift + B</b></span>, or click the globe icon in the Claude window.') },
 
+    { id:"eleven", mins:8, title:"Connect ElevenLabs (free voice and sound)", sub:"10,000 free credits a month for voiceovers and sound effects.",
+      body:'<p>ElevenLabs makes voiceovers, sound effects and cleans up noisy recordings. You connect your own <b>free</b> account to Claude once. No card, no keys to copy.</p>' +
+        '<ol class="how"><li>Make a free account at <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a> (Google sign-in is fine).</li>' +
+        '<li>In the Claude app: <b>Settings → Connectors → Browse connectors</b>, search <b>ElevenLabs</b>, click <b>Connect</b>.</li>' +
+        '<li>Sign in to ElevenLabs when it asks, then click <b>Authorize</b>.</li>' +
+        '<li>Start a <b>new</b> session in the <b>Code</b> tab, in your <b>Content HQ</b> folder, and paste this:</li></ol>' +
+        say("Check my ElevenLabs connection and tell me how many credits I have. Don't make anything yet.") +
+        tip('<b>Free credits are for practice.</b> ElevenLabs lets free-plan audio be used only non-commercially. For your shop posts, Claude helps you use your own voice, words on screen, or a paid plan later. It reminds you before anything is scheduled.') +
+        help('Step by step: <a href="elevenlabs.html" target="_blank" rel="noopener">the ElevenLabs guide</a>.'),
+      cta:'<a class="btn btn-y" href="elevenlabs.html" target="_blank" rel="noopener">Open the ElevenLabs guide' + ic("arrow") + '</a>' },
     { id:"settings", mins:3, title:"Know three settings", sub:"Pick the model, see your allowance, keep the laptop awake.",
       body:'<ol class="how"><li><b>Model picker</b>, at the bottom of the chat box: on the day choose <b>Sonnet</b>. Claude calls a senior <b>Opus</b> helper only for big decisions, to save your allowance.</li>' +
         '<li><b>Your allowance</b>: <b>Settings → Usage</b>. Pro resets every 5 hours, plus a weekly limit.</li>' +
@@ -380,8 +390,8 @@ body.embedded .float{display:none}
         { id:"loves", t:"3 videos you love", s:"Links to short videos (yours or anyone's) you wish you'd made." },
         { id:"claims", t:"What you can prove", s:"Certificates, awards, test results: only claims you can back up go on screen." }
       ] },
-    { id:"phone", mins:2, rec:true, title:"Bring your phone and your products", sub:"You film three short videos at lunch.",
-      body:'<p>Charge your phone, free up <b>5 GB</b>, and bring the products you want to film. A small phone stand helps. No studio needed: a table near a window is perfect.</p>' }
+    { id:"phone", mins:2, rec:true, title:"Bring your phone and your products", sub:"You film at lunch and on our green screen.",
+      body:'<p>Charge your phone, free up <b>5 GB</b>, and bring the products you want to film. A small phone stand helps. At lunch you film at a table near a window, and you get a 5-minute slot on the workshop\'s <b>green screen</b>. <b>Wear something that isn\'t green</b>: green clothes disappear on a green screen.</p>' }
   ];
   var ALL = MUST.concat(GOOD);
 

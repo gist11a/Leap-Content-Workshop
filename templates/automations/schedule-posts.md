@@ -3,6 +3,11 @@
 - **helper:** worker (Sonnet), in Claude's browser, signed in by the owner. **The owner presses Schedule.**
 - Reads `posts/schedule.json` items with status `ready`; rules in `knowledge/platforms.md` §2–4.
 
+## 0. Licence check (you, before anything else)
+For each rendered video: any `video.json` → `audio` entry with `"source": "elevenlabs"` and `"commercial_ok": false`
+(not `replaced`) → **held**: don't plan it. Tell the owner and give the menu in `knowledge/elevenlabs.md` §5.
+Music from Openverse: the licence and credit must be in `music_credit`.
+
 ## 1. Plan the slots (you, the chat)
 For each rendered video (`status` "rendered"): pick the variant and time per platform from `calendar/calendar.json`
 (or `brand.json` → `best_times`). Spread the hook variants: A on TikTok, B on Instagram, C on YouTube (so results show

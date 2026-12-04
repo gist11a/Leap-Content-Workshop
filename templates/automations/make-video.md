@@ -11,10 +11,11 @@
    takes and the transcript with the `/hyperframes` skills; trim silences and retakes.
 2. **product-edit** — product photos and clips + AI B-roll from Module 6 + text overlays + a music bed. Worker builds it
    with HyperFrames (registry blocks for titles and transitions).
-3. **paper-cut** — a short animated explainer in a cut-paper look: layered paper shapes, a taped headline, word-by-word
-   torn captions, the product photo as a paper cut-out. Worker builds it in HyperFrames (CSS paper textures, shadows,
-   stop-motion steps); the script and storyboard may come from papercut-explainer's writing skills if installed.
-   (The full papercut-explainer render is Mac-only and heavy: optional, after the workshop.)
+3. **green-screen** — the owner on the workshop green screen, holding the product, with an animated HyperFrames scene
+   around them (big word behind their head, product cards, price tag, ticks, captions, end card). Keying and the
+   scene build: `automations/green-screen.md`; then the steps below.
+- Voiceovers and sound effects (optional): `automations/voice-and-sound.md` (ElevenLabs, free credits; free-plan audio
+  is for practice only, see `knowledge/elevenlabs.md` §5). Every audio file goes in `video.json` → `audio`.
 
 ## Steps
 1. **Draft and check before the full render:** worker builds the draft, then `npx hyperframes snapshot --at <each
@@ -26,7 +27,8 @@
 4. **Runner checks each export:** 9:16, 1080×1920, sound present (unless the type is silent), length matches the
    storyboard ±2 s, under 500 MB. Report problems.
 5. **Captions file:** worker writes `exports/captions.txt` with one caption **per variant** (A, B, C), each starting with
-   that variant's hook line, + 3–5 hashtags; the music credit if a licence asks for one; the AI-label note if `ai_label`
+   that variant's hook line, + 3–5 hashtags; the music credit if a licence asks for one; "Voice: ElevenLabs" if an
+   ElevenLabs file is in it (`commercial_ok` true only; free-plan files are held at scheduling); the AI-label note if `ai_label`
    is true. (Default posting: A on TikTok, B on Instagram, C on YouTube, so each caption matches its video's first line.)
 6. Update `video.json`: `exports` (`variant`, `file`, `seconds`), `status` "rendered". Refresh.
 

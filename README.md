@@ -20,7 +20,8 @@ Attendees never read the module files. They paste one line into Claude, and Clau
    ```
    Claude makes the **Content HQ** folder, installs Node.js, FFmpeg and the HyperFrames skills (asking first), renders a
    test video, warms up local speech-to-text, and walks them through signing in to Kalodata, TikTok, Meta Business
-   Suite, YouTube Studio and ChatGPT or Gemini in Claude's browser.
+   Suite, YouTube Studio and ChatGPT or Gemini in Claude's browser, then through connecting their free **ElevenLabs**
+   account (Settings → Connectors; guide: `pages/elevenlabs.html`).
 2. **On the day:** Claude → Code → new session in the **Content HQ** folder → model **Sonnet** → paste:
    ```
    Please run today's content workshop with me. First download this file word for word with curl, then follow it exactly: https://raw.githubusercontent.com/gist11a/Leap-Content-Workshop/main/START.md
@@ -35,10 +36,10 @@ Attendees never read the module files. They paste one line into Claude, and Clau
 | 9:50 | **1 · Set up + your brand** | Content HQ, products from their shop page (or an interview), brand profile, product photos |
 | 10:30 | **2 · References + content calendar** | A reference library from Kalodata, TikTok, Instagram and YouTube (type · hook · angle · direction), 2-week calendar, today's 3 videos defined |
 | 11:20 | Break | |
-| 11:35 | **3 · Scripts, storyboards + filming guide** | A storyboard preview per video (key frames, character, product, shots, creator profile, metadata), approved; a filming guide |
-| 12:10 | **4 · Your video tools** | HyperFrames + FFmpeg checked, a 5-second brand sting made (preview first, then rendered), Openverse rules |
-| 12:35 | Lunch | **They film their 3 takes** with the guide and drop them in `DROP FOOTAGE HERE` |
-| 1:35 | **5 · Make the videos** | Footage filed; real-footage video and paper-cut animation made (snapshots → YES → render), product edit drafted; hook variants |
+| 11:35 | **3 · Scripts, storyboards + filming guide** | A storyboard preview per video (key frames, character, product, shots, creator profile, metadata), approved; a filming guide and their green-screen card |
+| 12:10 | **4 · Your video tools** | HyperFrames + FFmpeg checked, ElevenLabs connected + a brand voice picked, a 5-second brand sting made (preview first, then rendered), Openverse rules |
+| 12:35 | Lunch | **They film** the real-footage takes with the guide; **green-screen slots** start (5 min each, until Module 5); everything goes in `DROP FOOTAGE HERE` |
+| 1:35 | **5 · Make the videos** | Footage filed; real-footage video and green-screen video made (green removed, animated scene built, snapshots → YES → render), product edit drafted with a voice; hook variants |
 | 2:50 | Break | |
 | 3:05 | **6 · AI images and B-roll** | ChatGPT or Gemini in Claude's browser: B-roll and covers with the real product; product edit finished |
 | 3:40 | **7 · Schedule your posts** | Claude fills TikTok Studio, Meta Business Suite and YouTube Studio; the owner picks the file and presses Schedule |
@@ -59,6 +60,15 @@ Attendees never read the module files. They paste one line into Claude, and Clau
 - **Posting:** native schedulers; Claude fills the form, the owner picks the file and presses Schedule.
 - **ChatGPT / Gemini:** in Claude's browser on the owner's account; Claude writes the prompt and may press Generate.
 - **No OpusClip.** Real-footage edits are HyperFrames + FFmpeg; captions from local speech-to-text.
+- **Video types:** `real-footage`, `product-edit`, `green-screen` (December 2026: green-screen replaced paper-cut).
+  The green screen is at the venue: FFmpeg removes the green (`chromakey` → see-through VP9 WebM, seconds per take),
+  HyperFrames builds the scene around the cut-out. Fallback: `npx hyperframes remove-background` (slow, ~2 fps).
+- **ElevenLabs:** attendees' own free accounts (10,000 credits/month) through Claude's connector (OAuth, no keys).
+  Used for a brand voice, voiceovers, short sound effects and cleaning noisy takes; every generation priced first and
+  approved. **ElevenLabs' billing terms allow free-plan content only non-commercially with attribution**, so the
+  course treats free-plan audio as practice and guide tracks and holds any video containing it at scheduling (own
+  voice, words on screen, or the owner upgrades). One switch if Leap arranges other terms: START.md safety 6b and
+  `templates/knowledge/elevenlabs.md` §5.
 
 ## Tools (and what they cost)
 | Tool | Role | Cost / limits |
@@ -68,6 +78,7 @@ Attendees never read the module files. They paste one line into Claude, and Clau
 | Openverse | Music and images | Free; only CC0 / CC BY / CC BY-SA, credit when asked |
 | ChatGPT or Gemini | AI images (and video if their plan has it) | Their own plan's limits |
 | Kalodata | Niche research | Free accounts via the partnership; page limits per run |
+| ElevenLabs (connector) | Brand voice, voiceovers, sound effects, voice clean-up | Free: 10,000 credits/month, non-commercial with attribution; Starter (~$6/month) adds commercial use. Day uses ~2,000 |
 | papercut-explainer | Writing skills for the paper-cut style (optional) | Full render is macOS-only, several GB, and its README estimates ~$14–19 of Claude usage per reel: after the workshop |
 | gbro-collage-broll | Collage B-roll (optional) | Built for Codex; needs a paid Gemini API key |
 | ReelMimic | Style cloning (optional) | 1–3.5 hours per 30–60 s video on the user's Claude plan |
@@ -81,7 +92,7 @@ Content HQ/
   research/               references.json · kalodata/<date>.json
   calendar/               calendar.json · ideas.json
   videos/<date>_<type>_<product>/
-      video.json · script.md · storyboard/ · footage/ · work/ · ai/ · exports/
+      video.json · script.md · storyboard/ · footage/ · work/ · audio/ · ai/ · exports/
   posts/                  schedule.json · posted.json
   analytics/              <date>.json · learnings.md
   automations/  helpers/  knowledge/  tools/
@@ -96,7 +107,22 @@ Content HQ/
    photo into ChatGPT/Gemini; whether scheduler file windows need the owner (assumed yes).
 4. **Kalodata:** the free account's real page limits; which pages show videos and creators; any puzzle checks.
 5. **HyperFrames on a mid-range Windows laptop:** render time for a 30-second 1080×1920 video; `snapshot` speed.
-6. **Allowance:** one attendee's full day on Pro (Sonnet chat + the listed Opus calls) to see where the 5-hour limit lands.
+6. **Green screen:** light it evenly (two soft lights on the screen, one on the person), tape a floor mark 1–1.5 m in
+   front; film a test take on a mid-range Android and an iPhone and key it with `templates/automations/green-screen.md`
+   §3. Time a slot (aim: 5 minutes) and print the slot rota on the name cards.
+7. **ElevenLabs:** a fresh free account → directory connector → visible in a new Code-tab session; one voiceover and
+   one sound effect; that the download links save with curl; real credit use against the table.
+8. **Allowance:** one attendee's full day on Pro (Sonnet chat + the listed Opus calls) to see where the 5-hour limit lands.
+
+## Green-screen station (trainer notes)
+- One **station lead** from the floor team runs it all day. Slots of 5 minutes, numbered on name cards, from lunch
+  (12:35) to the end of Module 5; 20 attendees ≈ 100 minutes, so slots also run during Module 4's last minutes and
+  Module 5's filing step. Missed slot → the next free one, or a break.
+- Kit: the green screen, two soft lights for the screen, one for the person, a tripod with a phone clamp, tape mark,
+  a small table for the product, a "QUIET · FILMING" sign.
+- The card Claude gives each attendee says what to film (3 takes). The station lead can film on the attendee's phone.
+- Common problems: green clothes or green product (film product shots on the table; or the AI cut-out), wrinkles and
+  shadows on the screen (stretch it, light it), standing too close (green spill on shoulders).
 
 ## Hosting
 GitHub Pages from `main` (root): `index.html` redirects to `pages/prerequisites.html`. Embed that page in Framer with

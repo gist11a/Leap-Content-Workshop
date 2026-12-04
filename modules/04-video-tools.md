@@ -3,15 +3,17 @@
 **They get:** working video tools on their own laptop, a 5-second brand sting (their logo or name, colours and
 tagline) made and checked the way every video today is made, and the habit "preview first, then make".
 **Files touched:** `videos/_brand-sting/` (new: `work/`, `preview/`, the MP4 and a demo frame), `setup-check.json`
-(only if a fix is needed), `brand/brand.json` (`music_beds`, only with the optional music step), `progress.json`,
-`<HQ>/CLAUDE.md`.
+(only if a fix is needed), `brand/brand.json` (`elevenlabs`; `music_beds` only with the optional music step),
+`brand/voice-sample.mp3`, `progress.json`, `<HQ>/CLAUDE.md`.
+**Recipe:** `<HQ>/automations/voice-and-sound.md` §1 (rules: `<HQ>/knowledge/elevenlabs.md`). Read both now.
 **Helpers and Opus calls:** runner (Haiku) for the tool check and the FFmpeg demo; worker (Sonnet) for the sting and
-the optional music search. **No director call in this module.**
+the optional music search; ElevenLabs tools you call yourself, in this chat. **No director call in this module.**
 **Gate at the end:** lunch (they film), then `module5`.
 
 Follow START.md's rules all the way through: short messages, lettered menus, one question at a time, no tech words.
-This module sits right before lunch (12:10 to 12:35). Keep it moving: the sting is the hands-on bit, everything else
-is short. If the clock is tight, skip Step 5 (music) and say it can happen after lunch.
+This module sits right before lunch (12:10 to 12:35). Keep it moving: the sting is the hands-on bit, and the voice
+step happens while it builds. If the clock is tight, skip the whoosh (Step 6) and the music (Step 7) and say they can
+happen after lunch.
 
 ---
 
@@ -39,7 +41,9 @@ Start ONE runner job (`helpers/runner.md` + this job):
 >    **FFmpeg**, **FFprobe** and **Chrome** matter today. Docker and voice tools may fail: ignore them.
 > 3. Chrome missing → `npx hyperframes browser ensure`, then doctor again. FFmpeg missing → stop and say so (installing
 >    needs the owner; SETUP.md §2).
-> 4. Reply: each of the four checks ok / not ok, and what you fixed.
+> 4. Run `ffmpeg -hide_banner -encoders | grep libvpx-vp9`: a line back = FFmpeg can make see-through video (the
+>    green-screen video needs it).
+> 5. Reply: each of the five checks ok / not ok, and what you fixed.
 
 While it runs, explain the three tools in plain words (one message):
 ```
@@ -48,12 +52,15 @@ YOUR VIDEO STUDIO
 FFmpeg       the cutting table: trims clips, pulls out still photos, checks every file
 HyperFrames  builds each video like a web page, shows still pictures first, then makes the MP4
 Openverse    a free library of music and images that brands are allowed to use
+ElevenLabs   AI voices and sound effects, on your own free account (10,000 credits a month)
 ```
 - "Openverse is free, but only some of it is allowed for a business. I only take music marked free for business
   use, and I write the artist's name in your caption when the licence asks for it."
 
 When the runner replies:
-- All four ok → "Your studio works." Go to Step 3.
+- All five ok → "Your studio works." Go to Step 3.
+- See-through video not ok → note it in `setup-check.json` and wave a trainer over before lunch: the green-screen
+  video needs it in Module 5.
 - FFmpeg missing → run SETUP.md §2 for FFmpeg with them (they press the installer buttons), or "Let's wave a trainer
   over" and still do Step 3's questions meanwhile.
 - If anything was fixed, update `setup-check.json` (`hyperframes_doctor_ok` true, a line in `notes`).
@@ -79,11 +86,12 @@ Read `brand/brand.json` (`brand_name`, `colours`, `fonts`, `logo`, `positioning`
    ```
    A → when it appears, copy it (yourself, one file) to `brand/logo.<ext>` and set `logo`.
 
-## Step 4 · Make the sting: preview first, then the video (worker)
+## Step 4 · Make the sting: preview first (worker, in the background)
 
-Say: "My helper is building it now. First you'll see four still pictures. About 3 minutes."
+Say: "My helper is building it now. First you'll see four still pictures. About 3 minutes. Meanwhile, let's pick
+your brand voice."
 
-Start ONE worker job (`helpers/worker.md` + this job, using the `/hyperframes` skills):
+Start ONE worker job, in the background (`helpers/worker.md` + this job, using the `/hyperframes` skills):
 > Make a 5-second brand sting in `<HQ>/videos/_brand-sting/work/`.
 > 1. `npx hyperframes init "<HQ>/videos/_brand-sting/work" --skip-skills --resolution portrait --non-interactive`
 >    (1080×1920, 30 fps, 5 s).
@@ -96,7 +104,38 @@ Start ONE worker job (`helpers/worker.md` + this job, using the `/hyperframes` s
 >    text readable, colours right, nothing cut off. Fix and snapshot again if not.
 > 5. Stop and reply with the four PNG paths. **Do not make the MP4 yet.**
 
-When it replies, open the four stills for them (Mac `open "<png>"`; Windows Git Bash
+Go straight to Step 5. When the worker replies, finish the voice question you're on, then Step 6.
+
+## Step 5 · Your brand voice (ElevenLabs, while the sting builds)
+
+Follow `automations/voice-and-sound.md` §1. You call the ElevenLabs tools yourself; every generation is priced first
+(`estimate_only`) and needs their YES.
+1. **Connected?** `account_get_usage` (free). It works → save plan, credits and reset date to `brand.json` →
+   `elevenlabs` (`connected` true). Say: "Your ElevenLabs is connected: <left> of 10,000 credits this month."
+   Not there → "ElevenLabs isn't in this chat yet. To add it: Settings → Connectors → Browse → ElevenLabs → Connect,
+   then start a new session. Guide: https://gist11a.github.io/Leap-Content-Workshop/pages/elevenlabs.html"
+   ```
+   A) Skip it for today ★
+   B) I'll connect it at lunch
+   C) Something else — tell me
+   ```
+   Then go to Step 6. Never ask for an API key.
+2. **Versions:** "How many versions of each voice line should I make? More versions, more credits."
+   `A) One ★` · `B) Two` · `C) Something else — tell me`. Save as `elevenlabs.takes`.
+3. **Pick a voice:** `creative_list_voices` with their `languages` and 2–3 words from `tone`. Show 3 as a lettered
+   menu (name + one plain line each), last option `Something else — tell me`.
+4. **One sample:** price their tagline on `eleven_flash_v2_5` with that voice (about 30–60 credits): "One sample of
+   your tagline: about <n> of your <left> credits. OK?" On YES, make it and save it **right away** (the link expires)
+   with curl to `brand/voice-sample.mp3`; open it for them. They like it → save `voice_id` / `voice_name`. Not →
+   the next voice, another ~50 credits (say so). Two samples at most today.
+5. **The licence, in three lines:**
+   - "One rule: on the free plan, ElevenLabs is for practice, drafts and guide tracks, not shop posts."
+   - "For posts: your own voice, words on screen, or a paid ElevenLabs plan later (your choice, on their site)."
+   - "Don't worry about remembering: I'll remind you before anything is scheduled."
+
+## Step 6 · Check the stills, then make the video
+
+Open the four stills for them (Mac `open "<png>"`; Windows Git Bash
 `explorer.exe "$(cygpath -w "<png>")"`) and say:
 - "These are four moments from your sting, before the video is made. This is the preview habit: we check stills
   first, because they're quick, and only then make the real video."
@@ -107,12 +146,18 @@ When it replies, open the four stills for them (Mac `open "<png>"`; Windows Git 
   ```
 - B → send the change to the same worker (continue it, don't start a new one), new snapshots, ask again. Two rounds
   at most; then "Good enough for a test. We can polish it any time."
-- A → the worker runs `npx hyperframes render --quality draft -o "<HQ>/videos/_brand-sting/brand-sting_draft.mp4"`
+- A, and ElevenLabs is connected and the clock is before 12:25 → offer one sound (optional):
+  price a 1-second whoosh (`duration_seconds` 1, about 40 credits), then
+  "A whoosh as your name lands? About 40 of your credits." `A) Yes ★` · `B) No sound` · `C) Something else — tell me`.
+  YES → make it (`automations/voice-and-sound.md` §3), save it right away with curl to
+  `videos/_brand-sting/sfx-whoosh.mp3`, and the worker adds it at 0 s.
+  Say: "That's free-plan sound: fine for practice. Before the sting goes into a post, we swap it."
+- Then the worker runs `npx hyperframes render --quality draft -o "<HQ>/videos/_brand-sting/brand-sting_draft.mp4"`
   and checks the file isn't empty. Then open the MP4 in their normal video player (same open command).
 - Say: "That's your first video, made on your own laptop. 'Draft' means quick quality, for checking. The real
   videos after lunch get the full quality."
 
-## Step 5 · The checking demo, and a music bed (optional)
+## Step 7 · The checking demo, and a music bed (optional)
 
 1. **FFmpeg demo (runner, 1 minute).** Runner job: `ffprobe` the draft MP4 (length, width, height) and
    `ffmpeg -ss 2.5 -i "<HQ>/videos/_brand-sting/brand-sting_draft.mp4" -frames:v 1 -vf "scale=720:-2"
@@ -138,17 +183,19 @@ When it replies, open the four stills for them (Mac `open "<png>"`; Windows Git 
    Say: "Saved. When a video uses it, I put the credit line in the caption, as the licence asks."
 3. **Extras for later (say it, don't install anything):**
    - "Three extras exist for after today. Honest costs:"
-   - "**Full paper-cut explainer** (Mac only): beautiful, but heavy on the laptop and on your Claude allowance."
+   - "**Paper-cut explainer** (the optional papercut-explainer extra, Mac only): animated cut-paper videos.
+     Beautiful, but heavy on the laptop and on your Claude allowance."
    - "**Collage B-roll**: needs a paid Gemini developer account and another AI tool (Codex). Extra monthly cost."
    - "**ReelMimic**: copies a reference's pacing into a new video, but takes 1 to 3.5 hours per video."
    - "Today's tools already make all three of your videos. Ask your trainer if you want one later."
 
-## Step 6 · Close the module (and lunch)
+## Step 8 · Close the module (and lunch)
 
 1. `progress.json`: `done["4"] = "<now>"`. Run the refresh step (`bash "<HQ>/tools/refresh-dashboard.sh" "<HQ>"`,
    quietly, via the runner or yourself).
 2. Update `<HQ>/CLAUDE.md`: "Where we are: Module 4 done · next: lunch (filming), then module5". Under "The brand":
-   "Brand sting: videos/_brand-sting (tagline '<tagline>')" and the music bed if saved.
+   "Brand sting: videos/_brand-sting (tagline '<tagline>'; whoosh = ElevenLabs free plan, practice only)", the
+   brand voice if picked, "<voice_name> (ElevenLabs free plan: practice and guide tracks)", and the music bed if saved.
 3. Say:
    - "Done: your video studio works, and you made your first video on it."
    - Value line: "A brand sting is usually a paid job for a designer. Yours took five minutes."
@@ -163,6 +210,7 @@ When it replies, open the four stills for them (Mac `open "<png>"`; Windows Git 
      - "Now lunch, and filming. Open your filming guide from this morning on your phone, or look at it on the
        dashboard."
      - "Film every take on the list: vertical, wipe the lens, window light, quiet room, three tries of the hook line."
+     - "Go to the green screen at your slot (slot <n>, on your name card). The station lead can film it for you."
      - "Then drag every file from your phone into **DROP FOOTAGE HERE** in your Content HQ. Any names are fine."
      - "Phone to laptop: AirDrop (iPhone to Mac), or a cable, or Google Drive / WhatsApp to yourself. Ask a trainer
        if it's slow."
@@ -181,5 +229,9 @@ When it replies, open the four stills for them (Mac `open "<png>"`; Windows Git 
 - **Windows: "npx is not recognised":** Node isn't found by the app. Close and reopen Claude; if still missing, run
   SETUP.md §2 for Node or wave a trainer over.
 - **Openverse finds nothing good or is busy:** skip it. "We'll find music later, or use the sound from your own clips."
-- **They want the full paper-cut explainer now:** "It's a great one for this week. Today it would use most of your
+- **ElevenLabs is connected but its tools aren't in this chat:** ask them to check **+ → Connectors** in the chat box
+  and switch ElevenLabs on, or start a new session. Still not → skip; their own voice or words on screen do the job.
+- **They want the AI voice in a shop post:** "On the free plan it isn't licensed for shop posts. Record the line
+  yourself after hearing it, or upgrade on their site later. Your choice." (`knowledge/elevenlabs.md` §5)
+- **They want the papercut-explainer extra now:** "It's a great one for after today. Now it would use most of your
   allowance before your three videos are made."

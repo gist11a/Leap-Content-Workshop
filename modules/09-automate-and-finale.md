@@ -42,6 +42,8 @@ Say, short:
 - "**Kalodata has limits.** On Mondays I only read a few pages, slowly, so your account stays safe."
 - "**It never posts.** Booking posts needs you at the laptop: when videos are ready, the summary says 'say **schedule
   my posts**'."
+- "**It never spends your ElevenLabs credits** (or your ChatGPT pictures). It gets things ready and asks you, like
+  today. Your green-screen takes it spots by the green and files them for you."
 - "Reply YES and we'll pick the time."
 
 ## Step 3 · When (two menus)
@@ -87,6 +89,8 @@ Say, short:
    "automations/daily-routine.md", "last_run": null, "last_result": null}`.
 3. **If today is a Monday:** add under "How the owner likes things" in `<HQ>/CLAUDE.md`: "Weekly plan: the first one
    runs next Monday (the workshop made this week's)." So the first run doesn't plan a week that's already planned.
+   **If ElevenLabs is connected** (`brand.json` → `elevenlabs.connected`), also add: "Monday summary: one line with
+   ElevenLabs credits left (the free usage check). Routines never generate with ElevenLabs: they prepare and ask."
 4. Say: "It's set. Every morning at <time>, your routine runs by itself."
 
 ## Step 6 · Watch it run once (the first run asks permission)
@@ -131,10 +135,16 @@ Say, short:
    F) Friday: "check my results" ★
    ```
    They pick letters (★ = recommended). D → ask which day (A Tuesday ★ B Wednesday C Saturday D another day).
+   Then two take-home lines:
+   - "No workshop green screen at home? A cheap green cloth works: well lit, no wrinkles, 1–1.5 steps behind you.
+     Or film in front of a plain wall and I use the slower AI cut-out."
+   - "Voices: on the free ElevenLabs plan, AI voices are for practice. For posting with AI voices every week, you'd
+     need a paid ElevenLabs plan, your choice on their site. Otherwise your own voice is best, and buyers trust it."
 2. Write `<HQ>/MY-ROUTINE.md`: a short, friendly page with their picks as a checklist, the routine's time, the magic
-   phrases, and who to ask for help:
+   phrases, the two take-home lines above, and who to ask for help:
    - **what needs my YES?** · **file my footage** · **schedule my posts** · **check my results** · **make next week's
-     plan** · **refresh my dashboard** · **pause my automations** / **resume my automations**
+     plan** · **refresh my dashboard** · **how many ElevenLabs credits do I have?** · **pause my automations** /
+     **resume my automations**
    - "Laptop on, Claude open, my browser signed in."
    - Help: "Your Leap trainer, or scale@leapecommerce.com".
 3. "It's saved as **MY-ROUTINE** in your Content HQ folder. Pin it, print it, or just ask me."

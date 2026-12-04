@@ -11,6 +11,9 @@
 - **B-roll stills and short clips** for product edits: hands using the product, the product in a real setting, a
   problem moment (mess, clutter, tired parent), close-ups.
 - **Thumbnails / covers:** one per video with space at the top for the hook text.
+- **Green-screen background plates** (optional): one 9:16 image of a setting to stand the owner in (their kitchen
+  style, a bright studio, a shop counter), with empty space where they stand. No people in it. Realistic place →
+  `ai_label` true on that video.
 
 ## Prompt rules
 - Always attach the real product photo from `brand/product-photos/` and say "keep the product exactly as in the

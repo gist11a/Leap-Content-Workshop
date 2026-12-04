@@ -22,6 +22,9 @@ Details live in `brand/`, `research/`, `calendar/` and `videos/`.
   codes, never does a puzzle check, never copies someone else's video, audio or words.
 - **Truth on screen:** prices, ratings and claims only from `brand/products.json` or the owner. An AI-made person never
   poses as a real customer; realistic AI scenes get the platform's AI label (`knowledge/platforms.md`).
+- **ElevenLabs** (voice, sound effects, clean-up) runs on the owner's free credits: price first, YES, never retry a
+  running generation, save files at once. Free-plan audio is for practice and guide tracks, not shop posts
+  (`knowledge/elevenlabs.md`).
 - Simple English, no tech words, money in RM (S$ for Singapore). Never invent a number.
 
 ## Folder map
@@ -30,11 +33,13 @@ Details live in `brand/`, `research/`, `calendar/` and `videos/`.
 - `research/references.json` — the reference library (one entry per video studied). `research/kalodata/<date>.json`.
 - `calendar/calendar.json` — planned posts by date. `calendar/ideas.json` — ideas not scheduled yet.
 - `videos/<YYYY-MM-DD>_<type>_<product>/` — one folder per video: `video.json` (the card), `script.md`,
-  `storyboard/` (preview frames), `footage/`, `work/` (HyperFrames project), `ai/` (generated images and B-roll +
-  `prompts.json`), `exports/` (finished files + `captions.txt`).
+  `storyboard/` (preview frames), `footage/`, `work/` (HyperFrames project; green-screen cut-outs), `audio/`
+  (voiceovers and sound effects), `ai/` (generated images and B-roll + `prompts.json`), `exports/` (finished files +
+  `captions.txt`). Video types: `real-footage`, `product-edit`, `green-screen`.
 - `posts/schedule.json` — posts prepared and scheduled. `posts/posted.json` — what went live, with links.
 - `analytics/<YYYY-MM-DD>.json` — numbers read that day. `analytics/learnings.md` — what works, in plain words.
 - `automations/` recipes · `automations.json` · `approvals.json` · `alerts.json` · `progress.json`.
+- `knowledge/elevenlabs.md` — ElevenLabs tools, credits and the licence rule.
 - `knowledge/platforms.md` — platform specs and rules (TikTok, Instagram, YouTube, Shopee Video). Read only the section needed.
 - `dashboard/index.html` — the dashboard. `dashboard/storyboard.html#<video-id>` — a video's storyboard preview.
   `dashboard/data.js` is rebuilt by the refresh step. Never edit the HTML pages.
@@ -56,6 +61,8 @@ Shape: `tools/video.template.json`. `status` moves only forward:
 - **"make next week's plan"** → `automations/weekly-plan.md`.
 - **"check my results"** → `automations/analytics-check.md`.
 - **"schedule my posts"** → `automations/schedule-posts.md` (the owner at the laptop: they pick files and press Schedule).
+- **"make a voiceover for <video>"** / **"add sound effects"** / **"clean up the sound"** → `automations/voice-and-sound.md`.
+- **"how many ElevenLabs credits do I have?"** → the connector's usage check, one line.
 - **"render my hook variants"** → `automations/make-video.md` step 3 for videos that have only hook A.
 - **"pause my automations"** / **"resume my automations"** → see "How to schedule an automation".
 - A module word (`module5`…) → read `course/START.md`, then run that module from `course/modules/`.
