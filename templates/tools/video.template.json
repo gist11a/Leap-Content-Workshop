@@ -94,5 +94,5 @@
   "results": {},
   "ai_label": false,
   "music_credit": null,
-  "notes": "audio entries: {file, kind voiceover|sfx|music|own-voice|isolated, source elevenlabs|openverse|owner, voice, model, plan, credits, commercial_ok, made_on, replaced}. ElevenLabs free-plan files are commercial_ok false (knowledge/elevenlabs.md §5)."
+  "notes": "audio entries: {file, kind voiceover|sfx|music|own-voice|isolated, source elevenlabs|openverse|owner, voice, model, credits, made_on, replaced}."
 }

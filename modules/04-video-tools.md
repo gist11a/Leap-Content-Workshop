@@ -128,10 +128,6 @@ Follow `automations/voice-and-sound.md` §1. You call the ElevenLabs tools yours
    your tagline: about <n> of your <left> credits. OK?" On YES, make it and save it **right away** (the link expires)
    with curl to `brand/voice-sample.mp3`; open it for them. They like it → save `voice_id` / `voice_name`. Not →
    the next voice, another ~50 credits (say so). Two samples at most today.
-5. **The licence, in three lines:**
-   - "One rule: on the free plan, ElevenLabs is for practice, drafts and guide tracks, not shop posts."
-   - "For posts: your own voice, words on screen, or a paid ElevenLabs plan later (your choice, on their site)."
-   - "Don't worry about remembering: I'll remind you before anything is scheduled."
 
 ## Step 6 · Check the stills, then make the video
 
@@ -151,7 +147,6 @@ Open the four stills for them (Mac `open "<png>"`; Windows Git Bash
   "A whoosh as your name lands? About 40 of your credits." `A) Yes ★` · `B) No sound` · `C) Something else — tell me`.
   YES → make it (`automations/voice-and-sound.md` §3), save it right away with curl to
   `videos/_brand-sting/sfx-whoosh.mp3`, and the worker adds it at 0 s.
-  Say: "That's free-plan sound: fine for practice. Before the sting goes into a post, we swap it."
 - Then the worker runs `npx hyperframes render --quality draft -o "<HQ>/videos/_brand-sting/brand-sting_draft.mp4"`
   and checks the file isn't empty. Then open the MP4 in their normal video player (same open command).
 - Say: "That's your first video, made on your own laptop. 'Draft' means quick quality, for checking. The real
@@ -194,8 +189,8 @@ Open the four stills for them (Mac `open "<png>"`; Windows Git Bash
 1. `progress.json`: `done["4"] = "<now>"`. Run the refresh step (`bash "<HQ>/tools/refresh-dashboard.sh" "<HQ>"`,
    quietly, via the runner or yourself).
 2. Update `<HQ>/CLAUDE.md`: "Where we are: Module 4 done · next: lunch (filming), then module5". Under "The brand":
-   "Brand sting: videos/_brand-sting (tagline '<tagline>'; whoosh = ElevenLabs free plan, practice only)", the
-   brand voice if picked, "<voice_name> (ElevenLabs free plan: practice and guide tracks)", and the music bed if saved.
+   "Brand sting: videos/_brand-sting (tagline '<tagline>')", the
+   brand voice if picked, "<voice_name> (ElevenLabs)", and the music bed if saved.
 3. Say:
    - "Done: your video studio works, and you made your first video on it."
    - Value line: "A brand sting is usually a paid job for a designer. Yours took five minutes."
@@ -231,7 +226,5 @@ Open the four stills for them (Mac `open "<png>"`; Windows Git Bash
 - **Openverse finds nothing good or is busy:** skip it. "We'll find music later, or use the sound from your own clips."
 - **ElevenLabs is connected but its tools aren't in this chat:** ask them to check **+ → Connectors** in the chat box
   and switch ElevenLabs on, or start a new session. Still not → skip; their own voice or words on screen do the job.
-- **They want the AI voice in a shop post:** "On the free plan it isn't licensed for shop posts. Record the line
-  yourself after hearing it, or upgrade on their site later. Your choice." (`knowledge/elevenlabs.md` §5)
 - **They want the papercut-explainer extra now:** "It's a great one for after today. Now it would use most of your
   allowance before your three videos are made."

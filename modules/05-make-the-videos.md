@@ -17,8 +17,7 @@ Follow START.md's rules all the way through: short messages, lettered menus, one
 This is the longest module of the day (1:35 to 2:50). Order: file → real-footage → green-screen → product-edit
 first version → hook variants. **Never two renders at once** (the laptop gets slow); one worker builds at a time.
 Runner jobs that don't render (filing, keying, transcripts) may run alongside. Never show raw output: describe it.
-**Every ElevenLabs generation is priced first and needs a YES** (`knowledge/elevenlabs.md` §3); on the free plan its
-audio is practice only (START §6b), so say so whenever you offer it.
+**Every ElevenLabs generation is priced first and needs a YES** (`knowledge/elevenlabs.md` §3).
 
 ---
 
@@ -140,9 +139,7 @@ away."
    B → you run it; the runner saves `footage/take-<NN>-clean.mp3` at once and adds it to `audio` (`kind` "isolated").
 5. **Sound effects** (only if ElevenLabs is connected): 2–4 from the storyboard (whoosh as the big word lands, pop for
    the price, ding for the ticks), each with a set length (`voice-and-sound.md` §3). "A few sound effects make it feel
-   finished: 4 sounds, about 160 of your <left> credits." Free plan, add: "They're for practice: before posting I'll
-   swap them for free ones." (A) Make the pack ★ B) No sound effects C) Something else — tell me; ★ on B if their
-   plan is free.) A → you make them in the video's flow; the runner saves each at once (`audio/sfx-<name>.mp3`) and
+   finished: 4 sounds, about 160 of your <left> credits." (A) Make the pack ★ B) No sound effects C) Something else — tell me) A → you make them in the video's flow; the runner saves each at once (`audio/sfx-<name>.mp3`) and
    adds it to `audio` (`kind` "sfx"). Never generate again to "retry": check the status.
 6. **Worker job** (`helpers/worker.md` + `/hyperframes` skills), one batch:
    > Build the green-screen video `<id>` in `videos/<id>/work/` per `automations/green-screen.md` §4: the layers in
@@ -157,7 +154,7 @@ away."
 7. Refresh. "Press Cmd+R / Ctrl+R on your storyboard page and pick the green-screen video. That's really you in
    there now, not a sketch. Make it?" (A) YES, make it ★ B) Change shot <n>: … — tell me)
 8. On YES: `status` "edited"; continue the worker: render hook A to `exports/<id>_A.mp4`, then `captions.txt`
-   (make-video step 5; "Voice: ElevenLabs" only for files with `commercial_ok` true).
+   (make-video step 5).
 
 ## Step 6 · A first version of the product-edit (worker)
 
@@ -166,17 +163,16 @@ Say: "Your product video gets AI pictures in the next module. Let's build what w
 First its voice (skip if the storyboard has no `say` lines): "Who should read the words in your product video?"
 ```
 A) Your own voice: record the line as a voice note now (1 minute) ★
-B) An ElevenLabs voice: great for practice; on the free plan it can't go on your shop, so we'll swap it before posting
+B) An ElevenLabs voice: your brand voice from this morning
 C) Words on screen only
 D) Something else — tell me
 ```
-(Show B only if ElevenLabs is connected; on a paid plan drop the "free plan" part.)
+(Show B only if ElevenLabs is connected.)
 - **A** → show the `say` lines from `script.md`: "Read this slowly into your phone's voice recorder and drop it in
   DROP FOOTAGE HERE." Runner files it to this video's `footage/`, transcribes it, adds it to `audio` (`kind`
-  "own-voice", `source` "owner", `commercial_ok` true).
-- **B** → `voice-and-sound.md` §2 with their brand voice from Module 4: price it (free plan: a guide track, so the
-  cheaper draft voice), "That's about <n> of your <left> ElevenLabs credits. OK?", YES, make it, the runner saves it
-  at once, `audio` entry with `plan` and `commercial_ok`. Free plan: say the §2 step 5 line.
+  "own-voice", `source` "owner").
+- **B** → `voice-and-sound.md` §2 with their brand voice from Module 4: price it, "That's about <n> of your <left> ElevenLabs credits. OK?", YES, make it, the runner saves it
+  at once, `audio` entry as in §2.
 - **C** → words on screen only; nothing to file.
 
 Worker job, one batch:
@@ -212,8 +208,8 @@ B) Past 70% — skip them for now
 1. Runner job, all exports at once (make-video step 4): 9:16, 1080×1920, sound present (unless on-screen text only),
    length matches the storyboard ±2 s, under 500 MB. Problems → one worker fix round, then check again.
 2. Update each `video.json`: `exports` (`variant`, `file`, `seconds`), `status` "rendered", `music_credit` if music was
-   used; check every ElevenLabs file is in `audio` with its `plan` and `commercial_ok`. Add a line to `runs.json`.
-   Refresh. If ElevenLabs was used: `voice-and-sound.md` §6 (usage check, one line: "Used about <n> credits. About
+   used; check every ElevenLabs file is in `audio`. Add a line to `runs.json`.
+   Refresh. If ElevenLabs was used: `voice-and-sound.md` §5 (usage check, one line: "Used about <n> credits. About
    <left> left this month.").
 3. Open each finished `_A.mp4` in their normal video player (Mac `open`; Windows `explorer.exe` with the Windows path).
    Say: "Have a watch. These are yours: finished, on your laptop, ready to post."

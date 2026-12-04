@@ -62,26 +62,8 @@ it into the video's folder with curl (runner or you):
 take: `take-01-clean.mp3`). Then add an entry to `video.json` → `audio` (shape in `tools/video.template.json`).
 If a link has expired: ask the connector to fetch that generation again (no new charge), never generate again.
 
-## 5. Licence (read this before anything goes on a shop account)
-- ElevenLabs' billing page says, on the **free plan**, you can use the content **non-commercially with attribution**.
-  A shop's product video is commercial. Paid plans (Starter and up) give commercial rights.
-- So every ElevenLabs file is recorded with the plan it was made on: `"plan": "free"` → `"commercial_ok": false`.
-- **On the free plan, ElevenLabs is for learning, drafts and guide tracks.** A guide track is gold: the owner listens
-  to the AI read their script, then records the same line in their own voice (a voice note into DROP FOOTAGE HERE).
-- **Before scheduling** (`automations/schedule-posts.md`), a video with any `audio` entry where `commercial_ok` is
-  false is **held**. Offer, as a menu:
-  A) Record the line yourself (2 minutes), and I'll swap it in and render again ★
-  B) Words on screen only: I'll take the voice out and render again
-  C) You upgrade ElevenLabs yourself (Starter or above) and I make the line again (new credits)
-  D) Keep it for practice, don't post it
-  For **sound effects**, A becomes "Swap in free sounds (Openverse, CC0) or none"; for a **cleaned-up take**, A becomes
-  "Use the original sound of your recording". Then render again.
-- Never write "commercial use OK" for a free-plan file. Never remove the record to get past the check.
-- If the owner tells you their plan changed, check `account_get_usage` again before trusting it.
-
-## 6. Never
-- Never clone or imitate a real person's voice (a celebrity, a customer, a competitor's creator). Voice cloning isn't
-  on the free plan anyway. A designed voice is described in plain words (age, tone, accent), never "sounds like <name>".
+## 5. Never
+- Never clone or imitate a real person's voice (a celebrity, a customer, a competitor's creator). A designed voice is described in plain words (age, tone, accent), never "sounds like <name>".
 - Never use an AI voice to pretend to be a customer giving a review.
 - Never dub on the free credits.
 - Never paste or ask for an ElevenLabs API key; the connector signs in by itself.

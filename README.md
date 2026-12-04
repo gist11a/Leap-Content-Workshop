@@ -65,10 +65,7 @@ Attendees never read the module files. They paste one line into Claude, and Clau
   HyperFrames builds the scene around the cut-out. Fallback: `npx hyperframes remove-background` (slow, ~2 fps).
 - **ElevenLabs:** attendees' own free accounts (10,000 credits/month) through Claude's connector (OAuth, no keys).
   Used for a brand voice, voiceovers, short sound effects and cleaning noisy takes; every generation priced first and
-  approved. **ElevenLabs' billing terms allow free-plan content only non-commercially with attribution**, so the
-  course treats free-plan audio as practice and guide tracks and holds any video containing it at scheduling (own
-  voice, words on screen, or the owner upgrades). One switch if Leap arranges other terms: START.md safety 6b and
-  `templates/knowledge/elevenlabs.md` §5.
+  approved.
 
 ## Tools (and what they cost)
 | Tool | Role | Cost / limits |
@@ -78,7 +75,7 @@ Attendees never read the module files. They paste one line into Claude, and Clau
 | Openverse | Music and images | Free; only CC0 / CC BY / CC BY-SA, credit when asked |
 | ChatGPT or Gemini | AI images (and video if their plan has it) | Their own plan's limits |
 | Kalodata | Niche research | Free accounts via the partnership; page limits per run |
-| ElevenLabs (connector) | Brand voice, voiceovers, sound effects, voice clean-up | Free: 10,000 credits/month, non-commercial with attribution; Starter (~$6/month) adds commercial use. Day uses ~2,000 |
+| ElevenLabs (connector) | Brand voice, voiceovers, sound effects, voice clean-up | Free: 10,000 credits/month. Day uses ~1,200 |
 | papercut-explainer | Writing skills for the paper-cut style (optional) | Full render is macOS-only, several GB, and its README estimates ~$14–19 of Claude usage per reel: after the workshop |
 | gbro-collage-broll | Collage B-roll (optional) | Built for Codex; needs a paid Gemini API key |
 | ReelMimic | Style cloning (optional) | 1–3.5 hours per 30–60 s video on the user's Claude plan |

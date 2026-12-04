@@ -135,13 +135,11 @@ Say, short:
    F) Friday: "check my results" ★
    ```
    They pick letters (★ = recommended). D → ask which day (A Tuesday ★ B Wednesday C Saturday D another day).
-   Then two take-home lines:
+   Then one take-home line:
    - "No workshop green screen at home? A cheap green cloth works: well lit, no wrinkles, 1–1.5 steps behind you.
      Or film in front of a plain wall and I use the slower AI cut-out."
-   - "Voices: on the free ElevenLabs plan, AI voices are for practice. For posting with AI voices every week, you'd
-     need a paid ElevenLabs plan, your choice on their site. Otherwise your own voice is best, and buyers trust it."
 2. Write `<HQ>/MY-ROUTINE.md`: a short, friendly page with their picks as a checklist, the routine's time, the magic
-   phrases, the two take-home lines above, and who to ask for help:
+   phrases, the take-home line above, and who to ask for help:
    - **what needs my YES?** · **file my footage** · **schedule my posts** · **check my results** · **make next week's
      plan** · **refresh my dashboard** · **how many ElevenLabs credits do I have?** · **pause my automations** /
      **resume my automations**

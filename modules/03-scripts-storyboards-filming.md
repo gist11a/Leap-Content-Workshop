@@ -141,7 +141,7 @@ Stand on your left side · 2 seconds of quiet before and after each take
 Say: "No green clothes: green disappears on screen. Wipe the lens first. The station lead at the green screen can
 film it on your phone for you."
 For the product-edit: only the B-roll list (any clips they can get; photos already done). Say: "The voice for this
-one we choose after lunch: a voice note of your own, a practice AI voice, or words on screen. If you like, record a
+one we choose after lunch: a voice note of your own, an ElevenLabs voice, or words on screen. If you like, record a
 voice note of the line at lunch too."
 
 Then the phone settings, once:

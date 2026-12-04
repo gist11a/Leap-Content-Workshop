@@ -3,10 +3,9 @@
 **They get:** today's videos scheduled on their own TikTok, Instagram and YouTube, each platform with a different
 hook, and a Shopee Video file and caption ready for their phone.
 **Files touched:** `posts/schedule.json`, `posts/posted.json`, `videos/<id>/video.json` (`status`, `posts`, `audio`),
-`brand/brand.json` (`branded_content`), `progress.json`, `<HQ>/CLAUDE.md`; for a held video, its `footage/`, `work/`
-and `exports/`.
-**Helpers and Opus calls:** worker (Sonnet, `helpers/worker.md`) fills one scheduler at a time in Claude's browser,
-and re-renders a held video after a voice swap; runner (Haiku, `helpers/runner.md`) checks the files, files voice
+`brand/brand.json` (`branded_content`), `progress.json`, `<HQ>/CLAUDE.md`.
+**Helpers and Opus calls:** worker (Sonnet, `helpers/worker.md`) fills one scheduler at a time in Claude's browser;
+runner (Haiku, `helpers/runner.md`) checks the files, files voice
 notes and does the updates and refresh. **No director (Opus) calls.**
 **Gate at the end:** `module8`.
 
@@ -45,33 +44,6 @@ Runner job: for every video with `status` "rendered", list the files in `videos/
   my posts** once it's made."
 - No captions file: give the worker a small job to write it (`automations/make-video.md` step 5), then go on.
 
-**Then the licence check (you, the recipe's §0), before any planning.** A video with an ElevenLabs file made on the
-free plan (`audio` entry `"source": "elevenlabs"`, `"commercial_ok": false`, not `replaced`) is **held**: it stays out
-of the plan. Expect this if they're on the free plan and picked the ElevenLabs voice (or sounds, or the clean-up) in
-Module 5. Say it in two plain lines, EXAMPLE: "Clean MAX in 30s has an ElevenLabs voice from the free plan. The free
-plan isn't licensed for shop posts, so that one waits until we swap the voice." Then the menu from
-`knowledge/elevenlabs.md` §5:
-```
-A) Record the line yourself (2 minutes), and I'll swap it in and render again ★
-B) Words on screen only: I'll take the voice out and render again
-C) You upgrade ElevenLabs yourself (Starter or above) and I make the line again (new credits)
-D) Keep it for practice, don't post it
-E) Something else — tell me
-```
-- **A** → show the line from `script.md`: "Read it into your phone's voice recorder and drop it in DROP FOOTAGE
-  HERE." Runner files it to that video's `footage/`, transcribes it, adds an `audio` entry (`kind` "own-voice",
-  `source` "owner", `commercial_ok` true). Worker swaps it in for the ElevenLabs voice, fixes the captions, re-renders
-  the variants going out today (one at a time) and drops "Voice: ElevenLabs" from `captions.txt`. Runner checks the
-  files. Mark the old entry `"replaced": true`; `status` back to "rendered". Then schedule it with the others.
-- **B** → same, without a voice: words on screen carry the line.
-- **C** → they upgrade on elevenlabs.io themselves; never do it for them. Check `account_get_usage` again; only a paid
-  plan counts. Then `voice-and-sound.md` §2 (price, YES), re-render, old entry `replaced`. Too long for today → "Say
-  **schedule my posts** once it's made."
-- **D** → leave it out; note "practice only" in its `notes`.
-- Held only for **sound effects or a cleaned take**: offer the swap instead (★: their original take's sound, and free
-  CC0 sounds or none), then re-render as in A.
-While a held video re-renders, start the plan and the schedulers with the others (the render doesn't use the browser).
-
 ## Step 3 · Two quick questions
 
 1. "Where should these go?" (pre-tick from `brand/brand.json` → `platforms`; only show the ones they have.)
@@ -95,8 +67,7 @@ While a held video re-renders, start the plan and the schedulers with the others
 Follow the recipe's step 1. Times from `calendar/calendar.json` (or `brand.json` → `best_times`), one video per
 calendar day, all its platforms that day. At most 2–3 posts a day per account. Write every slot to
 `posts/schedule.json` with `status` "ready". The caption for each post is that platform's caption from
-`exports/captions.txt`; make sure its first line matches the hook variant going there. The credit "Voice: ElevenLabs"
-appears only when that video's ElevenLabs file has `commercial_ok` true (make-video step 5).
+`exports/captions.txt`; make sure its first line matches the hook variant going there.
 
 Show the plan as one card (EXAMPLE):
 ```
@@ -211,6 +182,3 @@ ready."
 - **Running out of time:** finish the platform you're on, set the rest to `ready`, and say "Say **schedule my posts**
   tomorrow and we'll finish them in ten minutes."
 - **A platform asks to confirm it's you, or for a code:** the owner does it. Never type a code.
-- **"Just post the ElevenLabs version":** say once, kindly, that the free plan only allows non-shop use with credit,
-  and give the menu again. Never mark a free-plan file as OK or remove its record (`knowledge/elevenlabs.md` §5).
-- **The voice note sounds noisy or is cut off:** one more recording (2 minutes); or words on screen (B).

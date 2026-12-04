@@ -23,8 +23,7 @@ Details live in `brand/`, `research/`, `calendar/` and `videos/`.
 - **Truth on screen:** prices, ratings and claims only from `brand/products.json` or the owner. An AI-made person never
   poses as a real customer; realistic AI scenes get the platform's AI label (`knowledge/platforms.md`).
 - **ElevenLabs** (voice, sound effects, clean-up) runs on the owner's free credits: price first, YES, never retry a
-  running generation, save files at once. Free-plan audio is for practice and guide tracks, not shop posts
-  (`knowledge/elevenlabs.md`).
+  running generation, save files at once (`knowledge/elevenlabs.md`).
 - Simple English, no tech words, money in RM (S$ for Singapore). Never invent a number.
 
 ## Folder map
@@ -39,7 +38,7 @@ Details live in `brand/`, `research/`, `calendar/` and `videos/`.
 - `posts/schedule.json` — posts prepared and scheduled. `posts/posted.json` — what went live, with links.
 - `analytics/<YYYY-MM-DD>.json` — numbers read that day. `analytics/learnings.md` — what works, in plain words.
 - `automations/` recipes · `automations.json` · `approvals.json` · `alerts.json` · `progress.json`.
-- `knowledge/elevenlabs.md` — ElevenLabs tools, credits and the licence rule.
+- `knowledge/elevenlabs.md` — ElevenLabs tools and credits.
 - `knowledge/platforms.md` — platform specs and rules (TikTok, Instagram, YouTube, Shopee Video). Read only the section needed.
 - `dashboard/index.html` — the dashboard. `dashboard/storyboard.html#<video-id>` — a video's storyboard preview.
   `dashboard/data.js` is rebuilt by the refresh step. Never edit the HTML pages.

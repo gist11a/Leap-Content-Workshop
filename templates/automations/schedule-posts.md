@@ -3,9 +3,7 @@
 - **helper:** worker (Sonnet), in Claude's browser, signed in by the owner. **The owner presses Schedule.**
 - Reads `posts/schedule.json` items with status `ready`; rules in `knowledge/platforms.md` §2–4.
 
-## 0. Licence check (you, before anything else)
-For each rendered video: any `video.json` → `audio` entry with `"source": "elevenlabs"` and `"commercial_ok": false`
-(not `replaced`) → **held**: don't plan it. Tell the owner and give the menu in `knowledge/elevenlabs.md` §5.
+## 0. Music check (you, before anything else)
 Music from Openverse: the licence and credit must be in `music_credit`.
 
 ## 1. Plan the slots (you, the chat)

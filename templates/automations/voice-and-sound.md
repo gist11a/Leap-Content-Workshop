@@ -3,7 +3,7 @@
 - **id:** `voice-and-sound` · **who:** you, the chat (connector tools aren't always available to helpers); the runner
   (Haiku) saves the files with curl and converts them with FFmpeg · **changes:** `videos/<id>/audio/`, `video.json`
   → `audio`, `brand/brand.json` → `elevenlabs`.
-- Rules, credits and the licence: `knowledge/elevenlabs.md`. Read it first. Every generation: price → YES → make.
+- Rules and credits: `knowledge/elevenlabs.md`. Read it first. Every generation: price → YES → make.
 - No ElevenLabs connected? Every job below has a free fallback: their own voice (a voice note in the drop folder),
   sound effects from Openverse (CC0 only), or words on screen.
 
@@ -27,10 +27,7 @@
 3. Takes > 1: they pick one. Save it **right away** (links expire in ~2 h):
    `curl -fsSL -o "videos/<id>/audio/vo-01.mp3" "<link>"`.
 4. Add to `video.json` → `audio`: `{"file": "audio/vo-01.mp3", "kind": "voiceover", "source": "elevenlabs",
-   "voice": "<voice_name>", "model": "<model>", "plan": "<plan>", "credits": <n>, "commercial_ok": <plan != free>,
-   "made_on": "<date>"}`.
-5. On the free plan, say: "This voice is perfect to practise with and as a guide. For a shop post, the free plan
-   isn't licensed, so before we schedule I'll ask you to record the line yourself or pick another option."
+   "voice": "<voice_name>", "model": "<model>", "credits": <n>, "made_on": "<date>"}`.
 
 ## 3. Sound effects (a small pack per video)
 - Plan 2–4 sounds from the storyboard: a whoosh for the hook word, a pop for the price tag, a soft ding for the
@@ -43,13 +40,8 @@
 For a take with fan, aircon or crowd noise (the venue!): price it (1,000 credits a minute; a 30-second take ≈ 500),
 YES, run the isolator on the take's audio, save `footage/take-<NN>-clean.mp3`, and in the composition use the clean
 audio with the original picture. Record it in `audio` (`"kind": "isolated"`). It changes only the sound, not the
-words, but it still counts as ElevenLabs output for the licence check.
+words.
 
-## 5. Before scheduling: the licence check
-For each video: if any `audio` entry has `"source": "elevenlabs"` and `"commercial_ok": false` → held. Use the
-menu in `knowledge/elevenlabs.md` §5. After a swap (their own voice, or words on screen), render again, mark the old
-entry `"replaced": true`, and the video goes back to "rendered".
-
-## 6. Finish
+## 5. Finish
 Re-check `account_get_usage` after a batch; update `brand.json` → `elevenlabs.credits_used`. Tell them in one line:
 "Used about 520 credits. About 9,100 left this month, resets <date>." Add a line to `runs.json`.
