@@ -1,0 +1,84 @@
+{
+  "id": "YYYY-MM-DD_type_product",
+  "title": null,
+  "status": "idea",
+  "video_type": "real-footage|product-edit|paper-cut",
+  "product": null,
+  "platforms": [
+    "tiktok",
+    "instagram",
+    "youtube"
+  ],
+  "reference_ids": [],
+  "angle": null,
+  "goal": null,
+  "seconds": 30,
+  "hook_variants": [
+    {
+      "id": "A",
+      "first_words": null,
+      "on_screen": null
+    },
+    {
+      "id": "B",
+      "first_words": null,
+      "on_screen": null
+    },
+    {
+      "id": "C",
+      "first_words": null,
+      "on_screen": null
+    }
+  ],
+  "script": "script.md",
+  "storyboard": {
+    "approved": false,
+    "approved_at": null,
+    "frames_from": "ai|footage|snapshot|photos",
+    "shots": [
+      {
+        "n": 1,
+        "duration": 3,
+        "framing": "selfie MCU",
+        "camera": "phone front camera, handheld",
+        "action": null,
+        "say": null,
+        "on_screen": null,
+        "frame_prompt": null,
+        "frame": "storyboard/frame-01.jpg"
+      }
+    ],
+    "character": {
+      "name": null,
+      "note": "Who appears. If an AI-made person is used as a guide, a real person films it.",
+      "refs": []
+    },
+    "product_refs": [],
+    "creator_profile": {
+      "persona": null,
+      "notes": []
+    },
+    "metadata": {
+      "palette": [],
+      "tags": [],
+      "platform": "TikTok / Reels / Shorts",
+      "format": "vertical 9:16",
+      "capture_device": null,
+      "lighting": null,
+      "typography": null,
+      "tone": null,
+      "creator": null,
+      "location": null,
+      "aspect_ratio": "9:16",
+      "time_of_day": null
+    }
+  },
+  "footage": [],
+  "ai_assets": [],
+  "exports": [],
+  "posts": [],
+  "results": {},
+  "ai_label": false,
+  "music_credit": null,
+  "notes": null
+}

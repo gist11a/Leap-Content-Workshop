@@ -1,0 +1,8 @@
+{
+  "name": null,
+  "brand": null,
+  "current": 1,
+  "done": {},
+  "bonus": [],
+  "notes": "done = {\"<module>\": \"<YYYY-MM-DD HH:MM>\"}; bonus can hold \"first-post\", \"hook-lab\", \"extra\"."
+}

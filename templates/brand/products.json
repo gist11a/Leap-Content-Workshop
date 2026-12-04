@@ -1,0 +1,4 @@
+{
+  "products": [],
+  "notes": "Each: {\"name\", \"short_name\", \"price\", \"price_note\", \"rating\", \"reviews\", \"link\", \"what_it_is\", \"key_benefits\": [], \"facts\": [], \"photos\": [], \"source\": \"shop page\" | \"owner\", \"checked_on\", \"main\": true|false}. Prices and ratings only from the shop page or the owner."
+}

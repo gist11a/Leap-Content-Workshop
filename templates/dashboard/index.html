@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content HQ</title>
+<!-- Your content dashboard. Don't edit: ask Claude to "refresh my dashboard". -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#071718; --teal:#0F454B; --teal-soft:#B0C2C4; --ink:#12161F; --ink2:#535864; --ink3:#8A8F98;
+  --cream:#F4F2EC; --cream2:#ECE8DF; --line:#E2DED5; --card:#FFFFFF;
+  --yellow:#F9C600; --yellow-chip:#FBEFC4; --olive:#6B5A00; --mint-chip:#DDEBEA; --mint-ink:#0F454B;
+  --peach:#FCEBE3; --peach-ink:#8A3A1C; --red-chip:#FBE4E1; --red-ink:#9B1C10;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{font:15px/1.5 var(--sans);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media (max-width:520px){.wrap{padding:0 14px}}
+.dot{color:var(--yellow)}
+.label{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+
+.hero{background:radial-gradient(900px 460px at 80% 0,rgba(15,69,75,.55),transparent 62%),var(--night);color:#fff;padding:0 0 76px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0;border-bottom:1px solid rgba(249,198,0,.16);flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid rgba(255,255,255,.16);border-radius:999px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8);text-decoration:none;white-space:nowrap}
+a.pill:hover{background:rgba(255,255,255,.08)}
+.pill i{width:6px;height:6px;border-radius:50%;background:#30B566}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.035em;margin:30px 0 8px}
+.hello{color:rgba(255,255,255,.75);font-size:16.5px;margin:0;max-width:680px}
+.hello b{color:#fff;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:5px}
+
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:-52px;position:relative}
+@media (max-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:0 18px 36px -28px rgba(18,22,31,.4)}
+.tile .k{font:500 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);min-height:28px}
+.tile .v{font-weight:800;font-size:28px;letter-spacing:-.03em;line-height:1.15}
+.tile .s{font-size:12.5px;color:var(--ink2)}
+
+main{padding:20px 0 110px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-top:16px;padding:20px;scroll-margin-top:12px}
+@media (max-width:520px){.sec{padding:16px 14px;border-radius:16px}}
+.sh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h2{margin:0;font-size:clamp(21px,3vw,26px);letter-spacing:-.025em;line-height:1.15}
+.about{margin:4px 0 0;color:var(--ink2);font-size:14px;max-width:640px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:7px;font:600 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.c-y{background:var(--yellow-chip);color:var(--olive)} .c-m{background:var(--mint-chip);color:var(--mint-ink)}
+.c-g{background:var(--cream2);color:var(--ink2)} .c-p{background:var(--peach);color:var(--peach-ink)} .c-r{background:var(--red-chip);color:var(--red-ink)}
+.c-d{background:var(--night);color:#fff}
+.empty{background:var(--cream);border-radius:12px;padding:14px 16px;color:var(--ink2);font-size:14px}
+.empty b{display:block;color:var(--ink)}
+.rows{display:grid;gap:8px}
+.row{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;background:var(--cream);border-radius:12px;padding:11px 13px;flex-wrap:wrap}
+.row .m{flex:1 1 260px;min-width:0}
+.row b{display:block;font-size:14.5px}
+.meta{font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-top:2px}
+
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.board{grid-template-columns:1fr}}
+.col{background:var(--cream);border-radius:14px;padding:10px}
+.col h3{margin:2px 4px 10px;font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);display:flex;justify-content:space-between}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;text-decoration:none}
+a.card:hover{border-color:var(--ink3)}
+.card b{display:block;font-size:14px;line-height:1.35}
+.card p{margin:4px 0 0;font-size:13px;color:var(--ink2)}
+.card .meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:6px}
+
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media (max-width:860px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.day{background:var(--cream);border-radius:12px;padding:9px;min-height:110px}
+.day.today{background:var(--yellow-chip)}
+.day .d{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.post{background:var(--card);border-radius:9px;padding:6px 8px;margin-bottom:6px;font-size:12.5px;line-height:1.35}
+.post small{display:block;color:var(--ink3);font:500 10.5px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.f{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.f[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+th{text-align:left;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:var(--cream);padding:9px 12px;white-space:nowrap}
+td{border-top:1px solid var(--line);padding:9px 12px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td a{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:3px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:13.5px}
+.bar .t{height:12px;border-radius:999px;background:var(--cream2);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media (max-width:520px){.bar{grid-template-columns:100px minmax(0,1fr) 56px}}
+pre.learn{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0;background:var(--cream);border-radius:12px;padding:12px 14px}
+.foot{color:var(--ink3);font-size:13px;text-align:center;margin-top:26px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="nav"><div class="logo">Content HQ<span class="dot">.</span></div>
+    <div class="pills"><a class="pill" href="storyboard.html">Storyboards</a><a class="pill" href="progress.html" id="wlink">Workshop</a><span class="pill"><i></i><span id="upd">Not refreshed yet</span></span></div></div>
+  <h1 id="brand">Your content<span class="dot">.</span></h1>
+  <p class="hello" id="hello">Ask Claude to <b>refresh my dashboard</b> and this page fills in.</p>
+</div></header>
+<div class="wrap">
+  <div class="tiles" id="tiles"></div>
+  <main id="main"></main>
+  <div class="foot">Made with Claude at the Leap E-commerce workshop · Everything stays on this laptop.</div>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+  var RAW = window.CONTENT_HQ_RAW, BROKEN = [];
+  function parse(t, name){ if (t == null) return null; if (typeof t !== "string") return t; try { return JSON.parse(t); } catch(e){ BROKEN.push(name); return null; } }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function arr(x, k){ return Array.isArray(x) ? x : (x && Array.isArray(x[k]) ? x[k] : []); }
+  function num(n){ return typeof n === "number" && isFinite(n) ? (Math.abs(n) >= 10000 ? (n/1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, "") + "K" : n.toLocaleString("en-MY")) : "—"; }
+  var main = document.getElementById("main");
+  if (!RAW) { main.innerHTML = '<div class="sec"><div class="empty"><b>No data yet</b>Ask Claude: “refresh my dashboard”, then press Cmd+R (Mac) or Ctrl+R (Windows).</div></div>'; return; }
+  var brand = parse(RAW.brand, "brand/brand.json") || {}, refs = arr(parse(RAW.references, "research/references.json"), "references");
+  var cal = arr(parse(RAW.calendar, "calendar/calendar.json"), "weeks"), sched = arr(parse(RAW.schedule, "posts/schedule.json"), "posts");
+  var posted = arr(parse(RAW.posted, "posts/posted.json"), "posts"), autos = arr(parse(RAW.automations, "automations.json"));
+  var appr = arr(parse(RAW.approvals, "approvals.json")), alerts = arr(parse(RAW.alerts, "alerts.json"));
+  var prog = parse(RAW.progress, "progress.json");
+  var vids = []; Object.keys(RAW.videos || {}).forEach(function(k){ var v = parse(RAW.videos[k], "videos/" + k + "/video.json"); if (v) { v.__id = k; vids.push(v); } });
+  var an = []; Object.keys(RAW.analytics || {}).filter(function(k){ return /^\d{4}-\d{2}-\d{2}$/.test(k); }).sort().forEach(function(d){ var a = parse(RAW.analytics[d], "analytics/" + d + ".json"); if (a) arr(a, "posts").forEach(function(p){ p.__date = d; an.push(p); }); });
+  var latest = {}; an.forEach(function(p){ latest[p.video_id ? [p.video_id, p.variant, p.platform].join("|") : (p.link || [p.platform, p.posted_at, p.__date].join("|"))] = p; }); var res = Object.keys(latest).map(function(k){ return latest[k]; });
+  var drop = RAW.drop || [];
+  var cur = brand.currency || "RM";
+
+  document.getElementById("upd").textContent = "Updated " + (RAW.generated || "").slice(5).replace(" ", " · ");
+  if (brand.brand_name) { document.getElementById("brand").innerHTML = esc(brand.brand_name) + '<span class="dot">.</span>'; document.title = brand.brand_name + " · Content HQ"; }
+  var waiting = appr.filter(function(a){ return a.status === "waiting"; });
+  document.getElementById("hello").innerHTML = (brand.owner_name ? "Hi " + esc(brand.owner_name) + ". " : "") +
+    (waiting.length ? "<b>" + waiting.length + (waiting.length === 1 ? " thing waits" : " things wait") + " for your YES</b>." : "Nothing waits for your YES right now.");
+  if (prog && prog.done && Object.keys(prog.done).length >= 9) document.getElementById("wlink").remove();
+  else if (prog) document.getElementById("wlink").textContent = "Workshop " + Object.keys(prog.done || {}).length + " of 9 →";
+
+  var ST = ["idea","scripted","storyboard","approved","recorded","edited","rendered","scheduled","posted","measured"];
+  var GROUPS = [["Plan", ["idea","scripted","storyboard"]], ["Make", ["approved","recorded","edited","rendered"]], ["Out", ["scheduled","posted","measured"]]];
+  function today(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+  var T = today(), wkAgo = new Date(Date.now() - 7*864e5).toISOString().slice(0,10);
+  var calPosts = []; cal.forEach(function(w){ arr(w, "posts").forEach(function(p){ calPosts.push(p); }); });
+  var upcoming = sched.filter(function(p){ return p.status === "scheduled" && String(p.when || "") >= T; });
+  var best = res.slice().sort(function(a, b){ return (b.views || 0) - (a.views || 0); })[0];
+  var tiles = [
+    ["In the pipeline", vids.filter(function(v){ return ST.indexOf(v.status) < 7; }).length, "videos being planned or made"],
+    ["Scheduled", upcoming.length, "posts coming up"],
+    ["Posted, 7 days", posted.filter(function(p){ return String(p.posted_at || "") >= wkAgo; }).length, "posts"],
+    ["Best views", best ? num(best.views) : "—", best ? (best.platform || "") + " · " + (best.video_id || "") : "after your first posts"],
+    ["References", refs.length, "videos studied"],
+    ["Footage waiting", drop.length, drop.length ? "say “file my footage”" : "drop folder is empty"]
+  ];
+  document.getElementById("tiles").innerHTML = tiles.map(function(t){ return '<div class="tile"><div class="k">' + esc(t[0]) + '</div><div class="v">' + esc(t[1]) + '</div><div class="s">' + esc(t[2]) + "</div></div>"; }).join("");
+
+  function sec(id, label, title, about, body, side){ return '<section class="sec" id="' + id + '"><div class="sh"><div><span class="label">' + esc(label) + "</span><h2>" + esc(title) + '<span class="dot">.</span></h2>' + (about ? '<p class="about">' + about + "</p>" : "") + "</div>" + (side || "") + "</div>" + body + "</section>"; }
+  var out = "";
+
+  /* needs you */
+  var nb = "";
+  if (BROKEN.length) nb += '<div class="row"><div class="m"><b>' + BROKEN.length + ' file(s) can\'t be read</b><div class="meta">' + esc(BROKEN.join(" · ")) + '</div></div><span class="chip c-p">Ask Claude to fix</span></div>';
+  if (drop.length) nb += '<div class="row"><div class="m"><b>' + drop.length + ' new recording(s) in the drop folder</b><div class="meta">' + esc(drop.slice(0, 4).join(" · ")) + '</div></div><span class="chip c-y">Say “file my footage”</span></div>';
+  waiting.forEach(function(a){ nb += '<div class="row"><div class="m"><b>' + esc(a.what || "A decision") + '</b><div class="meta">' + esc([a.id, a.topic, a.created].filter(Boolean).join(" · ")) + '</div></div><span class="chip c-y">Waiting for YES</span></div>'; });
+  alerts.slice(0, 6).forEach(function(a){ nb += '<div class="row"><div class="m"><b>' + esc(a.text) + '</b><div class="meta">' + esc([a.topic, a.date].filter(Boolean).join(" · ")) + '</div></div><span class="chip ' + (a.level === "urgent" ? "c-r" : a.level === "watch" ? "c-p" : "c-g") + '">' + esc(a.level || "info") + "</span></div>"; });
+  out += sec("needs", "Needs you", "Needs you", "To approve, tell Claude <b>YES</b> with the number. Nothing is posted until you do.", nb ? '<div class="rows">' + nb + "</div>" : '<div class="empty"><b>All clear</b>New recordings, storyboards to approve and posts to schedule show up here.</div>');
+
+  /* pipeline */
+  var pb = '<div class="board">' + GROUPS.map(function(g){
+    var vs = vids.filter(function(v){ return g[1].indexOf(v.status) >= 0; }).sort(function(a, b){ return ST.indexOf(a.status) - ST.indexOf(b.status); });
+    return '<div class="col"><h3>' + g[0] + "<span>" + vs.length + "</span></h3>" + (vs.map(function(v){
+      var hk = (v.hook_variants || [])[0] || {};
+      return '<a class="card" href="storyboard.html#' + encodeURIComponent(v.__id) + '"><b>' + esc(v.title || v.__id) + "</b>" + (hk.first_words ? "<p>“" + esc(hk.first_words) + "”</p>" : "") +
+        '<div class="meta"><span>' + esc(v.video_type || "") + '</span><span class="chip ' + (v.status === "storyboard" ? "c-y" : ST.indexOf(v.status) >= 7 ? "c-m" : "c-g") + '">' + esc(v.status === "storyboard" ? "preview ready" : v.status) + "</span></div></a>"; }).join("") || '<p class="about" style="margin:4px">Nothing here yet.</p>') + "</div>"; }).join("") + "</div>";
+  out += sec("pipeline", "Videos", "Pipeline", "Tap a video to see its storyboard preview. A video is made in full only after you approve its preview.", pb);
+
+  /* calendar: next 14 days */
+  var start = new Date(); var days = []; for (var i = 0; i < 14; i++){ var d = new Date(start.getTime() + i*864e5); days.push(d); }
+  var DN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var cb = '<div class="days">' + days.map(function(d){ var k = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    var ps = calPosts.filter(function(p){ return p.date === k; }).concat(sched.filter(function(p){ return String(p.when || "").slice(0, 10) === k && !calPosts.some(function(c){ return c.video_id && c.video_id === p.video_id && c.date === k; }); }));
+    return '<div class="day' + (k === T ? " today" : "") + '"><div class="d">' + DN[d.getDay()] + " " + d.getDate() + " " + MN[d.getMonth()] + "</div>" + ps.map(function(p){
+      return '<div class="post">' + esc(p.angle || p.hook_idea || p.caption || p.video_id || "Post") + "<small>" + esc([p.time || String(p.when || "").slice(11, 16), (p.platforms || [p.platform]).filter(Boolean).join(" · "), p.video_type || p.status].filter(Boolean).join(" · ")) + "</small></div>"; }).join("") + "</div>"; }).join("") + "</div>";
+  out += sec("calendar", "Content calendar", "Next two weeks", "Planned posts from your calendar, plus anything already scheduled.", cb);
+
+  /* references */
+  var types = []; refs.forEach(function(r){ if (r.video_type && types.indexOf(r.video_type) < 0) types.push(r.video_type); });
+  var rb = refs.length ? '<div class="filters" id="rf"><button class="f" aria-pressed="true" data-t="">All ' + refs.length + "</button>" + types.map(function(t){ return '<button class="f" aria-pressed="false" data-t="' + esc(t) + '">' + esc(t) + "</button>"; }).join("") + "</div>" +
+    '<div class="tbl"><table><thead><tr><th>Type</th><th>Hook</th><th>Angle</th><th>Where</th><th class="n">Views</th><th class="n">Recreate</th></tr></thead><tbody id="rt">' +
+    refs.slice().sort(function(a, b){ return (b.recreate_score || 0) - (a.recreate_score || 0) || (b.views || 0) - (a.views || 0); }).map(function(r){ var hk = r.hook || {};
+      return '<tr data-t="' + esc(r.video_type || "") + '"><td>' + esc(r.video_type || "—") + "</td><td>" + esc(hk.first_words || hk.on_screen_text || "—") + "</td><td>" + esc(r.angle || "—") + "</td><td>" + (r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.platform || "link") + "</a>" : esc(r.platform || "—")) + '</td><td class="n">' + num(r.views) + '</td><td class="n">' + (r.recreate_score ? "★".repeat(Math.min(5, r.recreate_score)) : "—") + "</td></tr>"; }).join("") + "</tbody></table></div>"
+    : '<div class="empty"><b>No references yet</b>Module 2 fills your library from Kalodata, TikTok, Instagram and YouTube.</div>';
+  out += sec("refs", "Reference library", "What works in your niche", "Studied for their structure only: type, hook, angle and pacing. Never reposted or copied.", rb);
+
+  /* results */
+  var rs = "";
+  if (res.length) {
+    var byType = {}; res.forEach(function(p){ var v = vids.filter(function(x){ return x.__id === p.video_id; })[0]; var t = p.video_type || (v && v.video_type) || "other"; (byType[t] = byType[t] || []).push(p.views || 0); });
+    var avg = Object.keys(byType).map(function(t){ var a = byType[t]; return [t, Math.round(a.reduce(function(x, y){ return x + y; }, 0) / a.length), a.length]; }).sort(function(a, b){ return b[1] - a[1]; });
+    var mx = Math.max.apply(null, avg.map(function(a){ return a[1]; }).concat([1]));
+    rs += '<span class="label">Average views by video type</span><div class="bars" style="margin-bottom:16px">' + avg.map(function(a){ return '<div class="bar"><span>' + esc(a[0]) + ' <span class="meta">(' + a[2] + ')</span></span><span class="t"><i style="width:' + Math.max(2, a[1] / mx * 100) + '%"></i></span><span class="n">' + num(a[1]) + "</span></div>"; }).join("") + "</div>";
+    rs += '<div class="tbl"><table><thead><tr><th>Video</th><th>Hook</th><th>Platform</th><th class="n">Views</th><th class="n">Watched full</th><th class="n">Likes</th><th class="n">Shares</th><th>Read</th></tr></thead><tbody>' +
+      res.sort(function(a, b){ return (b.views || 0) - (a.views || 0); }).map(function(p){ return "<tr><td>" + (p.link ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(p.video_id || (p.baseline ? "earlier post" : "post")) + "</a>" : esc(p.video_id || "post")) + "</td><td>" + esc(p.variant || "—") + "</td><td>" + esc(p.platform || "—") + '</td><td class="n">' + num(p.views) + '</td><td class="n">' + (typeof p.full_watch_pct === "number" ? p.full_watch_pct + "%" : "—") + '</td><td class="n">' + num(p.likes) + '</td><td class="n">' + num(p.shares) + "</td><td>" + esc(p.__date) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+  } else rs = '<div class="empty"><b>No results yet</b>From Module 8, Claude reads each post\'s numbers from TikTok Studio, Instagram and YouTube Studio.</div>';
+  out += sec("results", "Results", "What works", "Numbers settle 2–3 days after posting. Compare videos only after the same number of days.", rs);
+
+  /* automations */
+  var ab = autos.length ? '<div class="rows">' + autos.map(function(a){ return '<div class="row"><div class="m"><b>' + esc(a.name || a.id) + '</b><div class="meta">' + esc([a.when, a.last_run ? "last ran " + a.last_run : "not run yet"].filter(Boolean).join(" · ")) + "</div>" + (a.last_result ? '<p class="about">' + esc(a.last_result) + "</p>" : "") + '</div><span class="chip ' + (a.status === "on" ? "c-d" : "c-g") + '">' + esc(a.status === "on" ? "On" : "Paused") + "</span></div>"; }).join("") + "</div>"
+    : '<div class="empty"><b>No automations yet</b>Module 9 sets up your daily and weekly routines.</div>';
+  out += sec("autos", "Running by itself", "Automations", "To pause everything, tell Claude <b>pause my automations</b>.", ab);
+
+  main.innerHTML = out;
+  var rf = document.getElementById("rf");
+  if (rf) rf.addEventListener("click", function(e){ var b = e.target.closest(".f"); if (!b) return;
+    rf.querySelectorAll(".f").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    document.querySelectorAll("#rt tr").forEach(function(tr){ tr.style.display = !b.dataset.t || tr.dataset.t === b.dataset.t ? "" : "none"; }); });
+})();
+</script>
+</body>
+</html>

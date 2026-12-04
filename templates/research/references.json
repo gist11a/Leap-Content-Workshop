@@ -1,0 +1,4 @@
+{
+  "references": [],
+  "notes": "Each: {\"id\": \"R001\", \"platform\", \"link\", \"account\", \"found_via\": \"kalodata|tiktok|instagram|youtube\", \"read_at\", \"views\", \"likes\", \"comments\", \"shares\", \"posted\", \"seconds\", \"product_category\", \"video_type\": \"UGC review|problem-solution|demo|unboxing|before-after|tutorial|ASMR|street interview|skit|explainer|other\", \"hook\": {\"first_words\", \"first_frame\", \"on_screen_text\"}, \"angle\", \"direction\": {\"camera\", \"setting\", \"pacing\", \"cuts_per_10s\", \"captions\", \"music\"}, \"structure\": [\"beat 1\", ...], \"why_it_works\", \"recreate_score\": 1-5, \"recreate_notes\", \"status\": \"new|picked|used|skip\"}. Never the video file itself."
+}

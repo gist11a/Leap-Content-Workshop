@@ -1,0 +1,4 @@
+{
+  "posts": [],
+  "notes": "Each: {\"video_id\", \"variant\", \"platform\", \"posted_at\", \"link\", \"ai_label\": true|false}."
+}

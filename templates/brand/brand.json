@@ -1,0 +1,52 @@
+{
+  "brand_name": null,
+  "owner_name": null,
+  "market": "MY",
+  "currency": "RM",
+  "timezone": "Asia/Kuala_Lumpur",
+  "what_we_sell": null,
+  "shop_links": {
+    "shopee": null,
+    "tiktok_shop": null,
+    "website": null
+  },
+  "audience": {
+    "who": null,
+    "pains": [],
+    "wants": []
+  },
+  "positioning": null,
+  "tagline": null,
+  "tone": null,
+  "languages": [
+    "English",
+    "Malay"
+  ],
+  "colours": [],
+  "fonts": {
+    "headline": null,
+    "body": null
+  },
+  "logo": null,
+  "platforms": {
+    "tiktok": null,
+    "instagram": null,
+    "youtube": null,
+    "shopee_video": null
+  },
+  "on_camera": {
+    "who": null,
+    "face_ok": null,
+    "voice_ok": null
+  },
+  "claims_allowed": [],
+  "never_say": [],
+  "branded_content": false,
+  "goal": null,
+  "posts_per_week": 3,
+  "best_times": [],
+  "owner_email": null,
+  "morning_email": false,
+  "notes": "Filled in during Module 1. claims_allowed: only claims the owner can prove. platforms: their account handles. on_camera: who appears in videos. branded_content: true only for paid partnership posts (switches on the platform's branded-content setting). AI labels are decided per video (video.json ai_label). music_beds: [{file, title, by, licence, source, credit, mood, saved_on}] in brand/music/ (Module 4).",
+  "music_beds": []
+}
