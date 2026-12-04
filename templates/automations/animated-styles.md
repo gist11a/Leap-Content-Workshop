@@ -48,12 +48,12 @@ No plain cuts from one take to the next. Each beat gets motion, and every motion
 2. **Never copied:** their footage, voice, music, face, logo, words, characters or exact layout. The words come from
    this video's script; the look comes from `brand/brand.json`.
 3. **Materials:** product photos with the background removed (`npx hyperframes remove-background <photo>`, local and
-   fast on stills; save as `work/cutouts/<name>.png`), moving words, icons, simple charts, Openverse images, AI
+   fast on stills; save as `brand/product-photos/cutouts/<name>.png`), moving words, icons, simple charts, Openverse images, AI
    B-roll from Module 6 (only with the owner's YES), their real clips (§ mixes), a voice (their own, an ElevenLabs
    brand voice, or words only).
 4. **Build** with HyperFrames (free, local): the `/hyperframes` skills, "From a reference" (`references/look.md`):
    match the shot lengths and entrances from `mimic.grammar`, then the 7 beats and the edit checklist.
-   `npx hyperframes snapshot --at <t,…> ` and compare the rhythm with the reference's notes.
+   `npx hyperframes snapshot "videos/<id>/work" --no-end --at <t,…>` and compare the rhythm with the reference's notes.
    HyperFrames' own `reverse-any-video` and `style-sampling` are **Pro (paid) features**: never start them; only if
    the owner already pays for HyperFrames Pro and asks.
 
@@ -80,13 +80,13 @@ Storyboards are drawn from **real animated frames**, never from AI-made pictures
    screen, the motion layer, product photos and cut-outs, the brand colours. Where a person will be, a grey
    silhouette with "you here" (or the paper figure, for paper-cut); where footage will go, a grey box with the shot's
    `framing` in words. No full render, no voice yet.
-2. `npx hyperframes check --json` (fix errors), then `npx hyperframes snapshot --at <mid-point of each shot>` and copy
+2. `npx hyperframes check "videos/<id>/work" --json` (fix errors), then `npx hyperframes snapshot "videos/<id>/work" --no-end --at <mid-point of each shot>` and copy
    the PNGs to `videos/<id>/storyboard/frame-<NN>.png`; set each shot's `frame`, and `storyboard.frames_from`
-   "animatic".
+   "animatic". (Still `frame-00-at-…` is shot 01: `helpers/worker.md` → Running HyperFrames.)
 3. **Open it in the editor:** `automations/open-in-studio.md` §2 (quietly, no browser tab): save `video.json` →
    `studio`, so the storyboard page's **Edit in HyperFrames Studio** button opens this draft on the timeline.
-4. **Moving preview** (optional, if the laptop has time): `npx hyperframes render --quality draft -o
-   "videos/<id>/storyboard/preview.mp4"` and set `storyboard.preview` "storyboard/preview.mp4". The storyboard page
+4. **Moving preview** (optional, if the laptop has time): `npx hyperframes render "videos/<id>/work"
+   --sdr --quality draft -o "videos/<id>/storyboard/preview.mp4"` and set `storyboard.preview` "storyboard/preview.mp4". The storyboard page
    plays it, and tapping a shot jumps to it. It's a rough draft, not the video: no YES needed, nothing published.
 5. **After filming** (real-footage, green-screen): the real takes or cut-outs replace the silhouettes in the same
    draft; snapshot again (`frames_from` "footage"). Before that, footage stills alone are fine as frames
@@ -97,4 +97,4 @@ Storyboards are drawn from **real animated frames**, never from AI-made pictures
 - Every beat has motion; nothing sits still longer than about 2 seconds.
 - No product before the FIX shot; the last shot is the real proof, whole, with the call to action on it.
 - Text readable on a phone, inside the middle 80%; no copied words, music, logos or faces from the reference.
-- `npx hyperframes check --json` clean; snapshots compared with the storyboard frames and their beats.
+- `npx hyperframes check "videos/<id>/work" --json` clean; snapshots compared with the storyboard frames and their beats.

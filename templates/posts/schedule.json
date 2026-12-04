@@ -1,4 +1,4 @@
 {
   "posts": [],
-  "notes": "Each: {\"video_id\", \"variant\", \"platform\", \"when\", \"caption\", \"status\": \"ready|filled|scheduled|posted|failed\", \"filled_at\", \"scheduled_at\"}. Claude fills the scheduler; the owner presses Schedule."
+  "notes": "Dates as YYYY-MM-DD HH:MM. Each: {\"video_id\", \"variant\", \"platform\", \"when\", \"caption\", \"status\": \"ready|filled|scheduled|posted|failed\", \"filled_at\", \"scheduled_at\"}. Claude fills the scheduler; the owner presses Schedule."
 }

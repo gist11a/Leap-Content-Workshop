@@ -8,12 +8,12 @@
 > open its analytics (TikTok Studio → Analytics / Posts; Business Suite → Insights → Content; YouTube Studio →
 > Content → Shorts). For each of our posts (match by date and caption start), collect: `link`, `views`, `likes`,
 > `comments`, `shares`, `saves` (if shown), `avg_watch_s`, `full_watch_pct` (TikTok "watched full video", YouTube
-> "% viewed" or "stayed to watch"), `followers_gained`. Numbers as shown, `null` if missing.
+> "% viewed"), `followers_gained`. Numbers as shown, `null` if missing.
 > Save into `analytics/<today>.json` as `{"read_at", "source_pages", "posts": [{"video_id", "variant", "platform",
 > "posted_at", "link", "video_type", "hook_family", "angle_id", "angle_type", "direction", ...numbers}]}`.
 > **Label every row in the template's words** (`knowledge/hook-angle-direction.md`): for our own videos, copy them
 > from `videos/<id>/video.json` (`hook_family` = that variant's `family` in `hook_variants`; `angle_id` and
-> `angle_type` from `had`; `direction` = `video_type`). For posts without a `video_id`, label `hook_family` (§2),
+> `angle_type` from `had`; `video_type` from video.json; `direction` = the §4 format id it was made in, else `null`). For posts without a `video_id`, label `hook_family` (§2),
 > `angle_type` (§3) and `direction` (§4 format) from the cover, first words and caption where you can tell; `null`
 > where you can't. Never guess a number. **If today's file exists, add to it**: replace only rows with the
 > same `link` (or the same video_id + variant + platform), keep every other row (e.g. the Module 8 baseline).

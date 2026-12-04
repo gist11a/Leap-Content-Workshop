@@ -149,7 +149,7 @@ Say, short:
 2. Write `<HQ>/MY-ROUTINE.md`: a short, friendly page with their picks as a checklist, the routine's time, the magic
    phrases, the take-home lines above, a short "Multiply first" note (Monday's plan takes the winning idea and
    changes one thing: who talks, the reason, the way it's filmed, or the hooks), and who to ask for help:
-   - **what needs my YES?** · **file my footage** · **schedule my posts** · **check my results** · **multiply my
+   - **what needs my YES?** · **file my footage** · **make my videos** · **schedule my posts** · **check my results** · **multiply my
      best angle** · **make next week's plan** · **refresh my dashboard** · **how many ElevenLabs credits do I
      have?** · **pause my automations** / **resume my automations**
    - "Laptop on, Claude open, my browser signed in."

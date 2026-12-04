@@ -50,7 +50,7 @@ Details live in `brand/`, `research/`, `calendar/` and `videos/`.
 - `course/` — the workshop files. Don't edit.
 
 ## The video card (`videos/<id>/video.json`)
-Shape: `tools/video.template.json`. `status` moves only forward:
+Shape: `tools/video.template.json`. `status` moves only forward (except a storyboard NO, which goes back to idea):
 `idea → storyboard → approved → recorded → edited → rendered → scheduled → posted → measured`
 (the script is written from the approved storyboard; old cards may say "scripted": treat it like "storyboard").
 - **approved** = the owner said YES to the storyboard preview. Nothing is made in full before that.
@@ -77,6 +77,8 @@ Shape: `tools/video.template.json`. `status` moves only forward:
 - **"schedule my posts"** → `automations/schedule-posts.md` (the owner at the laptop: they pick files and press Schedule).
 - **"make a voiceover for <video>"** / **"add sound effects"** / **"clean up the sound"** → `automations/voice-and-sound.md`.
 - **"how many ElevenLabs credits do I have?"** → the connector's usage check, one line.
+- **"make my videos"** → `automations/make-video.md` for every video in `recorded` (and approved animated-mix or
+  paper-cut videos): preview stills and a YES per video before each render.
 - **"render my hook variants"** → `automations/make-video.md` step 3 for videos that have only hook A.
 - **"pause my automations"** / **"resume my automations"** → see "How to schedule an automation".
 - A module word (`module5`…) → read `course/START.md`, then run that module from `course/modules/`.
@@ -93,7 +95,7 @@ Shape: `tools/video.template.json`. `status` moves only forward:
    > 2. Never post, schedule, send or spend credits: prepare it and add it to <HQ>/approvals.json for the owner's YES.
    >    Never type a password or code, never touch a puzzle check, never run JavaScript in the browser.
    > 3. If a site is signed out or shows a puzzle check: add one urgent alert to <HQ>/alerts.json saying which site,
-   >    log the run as "skipped", refresh the dashboard, and stop.
+   >    skip only the part that needs that site, and carry on with the rest of the recipe.
    > 4. End with a summary of three short lines.
 2. In `automations.json`: `status` "on", `when` in plain words, `schedule_id` = the taskId.
 3. First run: `run_scheduled_task`, the owner chooses **Always allow** for reading and saving in Content HQ, the
@@ -103,6 +105,10 @@ Shape: `tools/video.template.json`. `status` moves only forward:
 
 ## Every job ends with these steps
 1. Add `{"time","automation","result","alerts","approvals"}` to `runs.json` (a list, newest last; keep 200).
+   Alerts (`alerts.json`): `{"id", "level": "urgent|watch|info", "topic", "text", "date": "YYYY-MM-DD", "resolved": false}`;
+   the daily summary replaces the previous `info` summary; set `resolved` true once the site works again.
+   Approvals (`approvals.json`): `{"id", "topic", "what", "status": "waiting|approved|declined", "created": "YYYY-MM-DD HH:MM"}`; new ones are
+   `waiting`, and only one of each kind waits at a time.
 2. Update that automation's `last_run` and `last_result` in `automations.json`.
 3. Refresh the dashboard.
 

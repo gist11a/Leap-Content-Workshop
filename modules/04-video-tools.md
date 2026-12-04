@@ -45,7 +45,7 @@ Start ONE runner job (`helpers/runner.md` + this job):
 >    green-screen video needs it).
 > 5. Reply: each of the five checks ok / not ok, and what you fixed.
 
-While it runs, explain the three tools in plain words (one message):
+While it runs, explain the four tools in plain words (one message):
 ```
 YOUR VIDEO STUDIO
 ──────────────────────────────────
@@ -59,7 +59,7 @@ ElevenLabs   AI voices and sound effects, on your own free account (10,000 credi
 
 When the runner replies:
 - All five ok → "Your studio works." Go to Step 3.
-- See-through video not ok → note it in `setup-check.json` and wave a trainer over before lunch: the green-screen
+- See-through video not ok → set `setup-check.json` → `vp9_ok` false and wave a trainer over before lunch: the green-screen
   video needs it in Module 5.
 - FFmpeg missing → run SETUP.md §2 for FFmpeg with them (they press the installer buttons), or "Let's wave a trainer
   over" and still do Step 3's questions meanwhile.
@@ -99,8 +99,9 @@ Start ONE worker job, in the background (`helpers/worker.md` + this job, using t
 >    font>`), the tagline "<tagline>" (or none), colours `<colours>`. One clear move: the name or logo arrives
 >    (0–1.5 s), the tagline follows (1.5–3 s), both hold still and readable (3–5 s). Everything inside the middle 80%.
 >    No music, no sound.
-> 3. `npx hyperframes lint`, then `npx hyperframes check --json`; fix every error.
-> 4. `npx hyperframes snapshot --at 0.5,1.5,3,4.5 --output "<HQ>/videos/_brand-sting/preview"`. Look at each PNG:
+> 3. `npx hyperframes lint "<HQ>/videos/_brand-sting/work"`, then `npx hyperframes check "<HQ>/videos/_brand-sting/work" --json`;
+>    fix every error.
+> 4. `npx hyperframes snapshot "<HQ>/videos/_brand-sting/work" --no-end --at 0.5,1.5,3,4.5 --output "<HQ>/videos/_brand-sting/preview"`. Look at each PNG:
 >    text readable, colours right, nothing cut off. Fix and snapshot again if not.
 > 5. Stop and reply with the four PNG paths. **Do not make the MP4 yet.**
 
@@ -122,9 +123,11 @@ Follow `automations/voice-and-sound.md` §1. You call the ElevenLabs tools yours
    Then go to Step 6. Never ask for an API key.
 2. **Versions:** "How many versions of each voice line should I make? More versions, more credits."
    `A) One ★` · `B) Two` · `C) Something else — tell me`. Save as `elevenlabs.takes`.
-3. **Pick a voice:** `creative_list_voices` with their `languages` and 2–3 words from `tone`. Show 3 as a lettered
+3. **Pick a voice:** `creative_list_voices` with their `languages`, 2–3 words from `tone` and `use_cases`
+   advertisement / social media (never the "famous" category). Show 3 as a lettered
    menu (name + one plain line each), last option `Something else — tell me`.
-4. **One sample:** price their tagline on `eleven_flash_v2_5` with that voice (about 30–60 credits): "One sample of
+4. **One sample:** price their tagline on `eleven_flash_v2_5` with that voice, `generations_count` 1 (about 30–60
+   credits). "One sample of
    your tagline: about <n> of your <left> credits. OK?" On YES, make it and save it **right away** (the link expires)
    with curl to `brand/voice-sample.mp3`; open it for them. They like it → save `voice_id` / `voice_name`. Not →
    the next voice, another ~50 credits (say so). Two samples at most today.
@@ -147,8 +150,8 @@ Open the four stills for them (Mac `open "<png>"`; Windows Git Bash
   "A whoosh as your name lands? About 40 of your credits." `A) Yes ★` · `B) No sound` · `C) Something else — tell me`.
   YES → make it (`automations/voice-and-sound.md` §3), save it right away with curl to
   `videos/_brand-sting/sfx-whoosh.mp3`, and the worker adds it at 0 s.
-- Then the worker runs `npx hyperframes render --quality draft -o "<HQ>/videos/_brand-sting/brand-sting_draft.mp4"`
-  and checks the file isn't empty. Then open the MP4 in their normal video player (same open command).
+- Then the worker runs `npx hyperframes render "<HQ>/videos/_brand-sting/work" --sdr --quality draft -o "<HQ>/videos/_brand-sting/brand-sting_draft.mp4"`,
+  checks the file isn't empty, and replies with its `ffprobe` length, width and height (for Step 7's check line). Then open the MP4 in their normal video player (same open command).
 - Say: "That's your first video, made on your own laptop. 'Draft' means quick quality, for checking. The real
   videos after lunch get the full quality."
 - **Your editor (2 minutes).** Runner: `automations/open-in-studio.md` §2 for `videos/_brand-sting/work` on port
@@ -164,7 +167,7 @@ Open the four stills for them (Mac `open "<png>"`; Windows Git Bash
 
 ## Step 7 · The checking demo, and a music bed (optional)
 
-1. **FFmpeg demo (runner, 1 minute).** Runner job: `ffprobe` the draft MP4 (length, width, height) and
+1. **FFmpeg demo (1 minute; skip past 12:25).** The render worker already replied with length, width and height. Runner job:
    `ffmpeg -ss 2.5 -i "<HQ>/videos/_brand-sting/brand-sting_draft.mp4" -frames:v 1 -vf "scale=720:-2"
    "<HQ>/videos/_brand-sting/frame-demo.jpg"`. Open the JPG for them. Say: "I just pulled one moment out as a photo,
    and checked the size: 1080 by 1920, phone-shaped, 5 seconds. I do this check on every video before it goes out."
@@ -175,9 +178,9 @@ Open the four stills for them (Mac `open "<png>"`; Windows Git Bash
    B) Not now
    ```
    A → worker job (no browser needed):
-   > Search Openverse's free audio catalogue for a music bed: `curl -s "https://api.openverse.org/v1/audio/?q=<2-3
-   > mood words from brand tone, e.g. calm acoustic>&license=cc0,by,by-sa&page_size=20"`. Keep only results whose
-   > `license` is cc0, by or by-sa (never nc or nd), 30–180 s long. Pick the best 3. Reply with title, artist,
+   > Search Openverse's free audio catalogue for a music bed: `curl -sG "https://api.openverse.org/v1/audio/" --data-urlencode
+   > "q=<2-3 mood words from brand tone, e.g. calm acoustic>" -d "license=cc0,by,by-sa" -d category=music -d page_size=20`. Keep only results whose
+   > `license` is cc0, by or by-sa (never nc or nd), 30–180 s long (`duration` is in milliseconds). Pick the best 3. Reply with title, artist,
    > licence, length, and each one's `foreign_landing_url`. Don't download anything yet.
 
    Show the three as a menu (A/B/C + "None of these"). "Open the link to listen; it plays on the Openverse page."
@@ -186,7 +189,7 @@ Open the four stills for them (Mac `open "<png>"`; Windows Git Bash
    `brand/brand.json` a new field `music_beds` (a list): `{"file", "title", "by", "licence", "source"
    (the landing page), "credit" (Openverse's `attribution` text), "mood", "saved_on"}`.
    Say: "Saved. When a video uses it, I put the credit line in the caption, as the licence asks."
-3. **Extras for later (say it, don't install anything):**
+3. **Extras for later (say it, don't install anything; skip past 12:30, it's in their trainer's notes):**
    - "Three extras exist for after today. Honest costs:"
    - "**Paper-cut explainer** (the papercut-explainer extra, Mac only): the heavy, film-like version of today's
      paper-cut mix. Beautiful, but heavy on the laptop and on your Claude allowance."

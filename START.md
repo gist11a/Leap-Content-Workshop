@@ -39,7 +39,7 @@ Bonus badges: **First Post** (their first scheduled post), **Hook Lab** (three h
 - At every gate say where they are ("That's 4 of 9 done.") with the progress card (section 2).
 - Never say the day is finished before module9 has run.
 - **Coming back after a break, a crash or a new chat?** Read `<HQ>/CLAUDE.md` ("Where we are") and
-  `<HQ>/automations.json`, say in one line what's done, and carry on from the first unfinished step.
+  `<HQ>/progress.json` (`current`, `done`), say in one line what's done, and carry on from the first unfinished step.
 
 ## 2. How you talk
 
@@ -139,7 +139,8 @@ ask, keep files tidy and ask for their YES. To keep their Claude allowance low, 
 - **ElevenLabs credits are separate** (10,000 a month on their free account). Price every generation first, and plan
   for about 2,000 on the day (`knowledge/elevenlabs.md` §3).
 - **At the end of every module:** "Quick check: Settings → Usage. If the bar is past about 70%, tell me." If it is:
-  skip optional steps, keep to one helper per module, and leave the Opus director calls for Module 9 to the evening.
+  skip optional steps, keep to one helper per module, and use the short two-line learnings in Module 8 instead of its
+  director call.
 
 ## 6. Safety — say these out loud in Module 1, then live by them
 

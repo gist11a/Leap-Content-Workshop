@@ -1,7 +1,8 @@
 # Recipe: Schedule posts (TikTok Studio, Meta Business Suite, YouTube Studio)
 
 - **helper:** worker (Sonnet), in Claude's browser, signed in by the owner. **The owner presses Schedule.**
-- Reads `posts/schedule.json` items with status `ready`; rules in `knowledge/platforms.md` §2–4.
+- Reads `posts/schedule.json` items with status `ready` (skip `shopee_video`: the owner posts those from their phone);
+  rules in `knowledge/platforms.md` §2–4.
 
 ## 0. Music check (you, before anything else)
 Music from Openverse: the licence and credit must be in `music_credit`.
@@ -19,11 +20,12 @@ which hook works). At most 2–3 posts a day per account. Write each as `{"video
 > 2. **The file:** stop at the page's upload / select-file button and reply `READY_FOR_FILE <platform>
 >    videos/<id>/exports/<id>_<variant>.mp4`. You can't pick files and you don't try to work around the file window.
 >    (The producer tells the owner which file to pick, then sends you, or a fresh worker, step 3.)
-> 3. Once the upload shows, fill the caption from `exports/captions.txt`, the cover (if the platform lets you upload a cover and
+> 3. Once the upload shows, fill that hook variant's caption from `exports/captions.txt`, the cover (if the platform lets you upload a cover and
 >    `exports/<id>_cover.png` exists, reply `READY_FOR_FILE` for it; otherwise pick the frame with the hook text), and the
 >    settings: AI-generated / Altered content **on** if the video's `ai_label` is true; branded content / paid
->    partnership only if `brand.json` → `branded_content` is true; comments on.
-> 4. Choose **Schedule** and set the date and time. **Stop there.** Reply "FILLED <platform> <video_id>" so the owner
+>    partnership only if the video's `video.json` → `branded_content` is true; TikTok Content disclosure → "Your brand";
+>    comments on.
+> 4. Choose **Schedule** and set the date and time. **Stop there.** Reply "FILLED <platform> <video_id> <variant> <date time>" so the owner
 >    can check the preview and press Schedule.
 > Never press Post, Publish or Schedule yourself. Never change account settings.
 

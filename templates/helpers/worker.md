@@ -23,8 +23,13 @@ which file to save. You reply with a short summary.
 - **Scripts and captions:** follow `brand/voice.md` and the video's storyboard. Captions under 150 characters plus
   3–5 hashtags; never a claim that isn't in `brand/products.json`.
 - **HyperFrames:** use the `/hyperframes` skills. Build in `videos/<id>/work/`. Preview frames with
-  `npx hyperframes snapshot --at <times>` before any full render; full render only when the job says the storyboard is
+  `npx hyperframes snapshot "videos/<id>/work" --no-end --at <times>` before any full render; full render only when the job says the storyboard is
   approved. Use `--quality draft` while checking, `looks` for the final.
+- **Running HyperFrames:** always from `<HQ>`, with the project folder first: `npx hyperframes check
+  "videos/<id>/work" --json`, `snapshot "videos/<id>/work" --no-end --at <t,…> --output <folder>`, `render
+  "videos/<id>/work" --sdr --quality <q> -o <file>`. Paths in this course are from `<HQ>`. Snapshot names its stills
+  `frame-00-at-<t>s.png`, `frame-01-…` in `--at` order (plus a `contact-sheet.jpg`): still `00` is shot 01, so copy
+  still i to `storyboard/frame-<i+1, two digits>.png`. One still again: add `--keep` (it saves `at-<t>s.png`).
 - **The editor:** every `work/` project is open in HyperFrames Studio (`automations/open-in-studio.md`); the owner may
   have changed it there. Read the current files before you edit and build on their changes; never rebuild from
   scratch over them. A job that names "this" in the editor: read the selection (open-in-studio §4).

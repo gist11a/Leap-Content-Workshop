@@ -3,7 +3,7 @@
 **They get:** today's videos scheduled on their own TikTok, Instagram and YouTube, each platform with a different
 hook, and a Shopee Video file and caption ready for their phone.
 **Files touched:** `posts/schedule.json`, `posts/posted.json`, `videos/<id>/video.json` (`status`, `posts`, `audio`),
-`brand/brand.json` (`branded_content`), `progress.json`, `<HQ>/CLAUDE.md`.
+`videos/<id>/video.json` (`branded_content`, only for a paid post), `progress.json`, `<HQ>/CLAUDE.md`.
 **Helpers and Opus calls:** worker (Sonnet, `helpers/worker.md`) fills one scheduler at a time in Claude's browser;
 runner (Haiku, `helpers/runner.md`) checks the files, files voice
 notes and does the updates and refresh. **No director (Opus) calls.**
@@ -58,7 +58,7 @@ Runner job: for every video with `status` "rendered", list the files in `videos/
    A) No, these are all our own products ★
    B) Yes — tell me which video
    ```
-   Save `branded_content` (false / true, and which video in `notes`) in `brand/brand.json`. Say: "Then I'll leave the
+   B → set `branded_content` true in **that video's** `video.json` (leave `brand.json` → `branded_content` false). Say: "Then I'll leave the
    'paid partnership' switch off. On TikTok I'll mark it as **your brand**, which is the honest label for your own
    products." (B → the paid-partnership switch goes on for that video on every platform.)
 
@@ -66,7 +66,7 @@ Runner job: for every video with `status` "rendered", list the files in `videos/
 
 Follow the recipe's step 1. Times from `calendar/calendar.json` (or `brand.json` → `best_times`), one video per
 calendar day, all its platforms that day. At most 2–3 posts a day per account. Write every slot to
-`posts/schedule.json` with `status` "ready". The caption for each post is that platform's caption from
+`posts/schedule.json` with `status` "ready". The caption for each post is that hook variant's caption from
 `exports/captions.txt`; make sure its first line matches the hook variant going there.
 
 Show the plan as one card (EXAMPLE):
@@ -82,10 +82,10 @@ AI label: on for "Clean MAX in 30s" (it has AI-made scenes)
 
 Then ask how much to do now (it's the end of the day and every upload takes a few minutes):
 ```
-A) All of them now, about 25 minutes ★
-B) Just the first video on every platform now; the rest later with "schedule my posts"
+A) Just the first video on every platform now; the rest later with "schedule my posts" ★
+B) All of them now (about 3 minutes each, plus your file picks)
 ```
-(If their Usage bar was past about 70% at Module 6, make B the ★.)
+(Past 4:20, or the Usage bar past about 70%: only A.)
 
 ## Step 5 · Fill the schedulers, one platform at a time
 
@@ -94,16 +94,16 @@ that platform's posts. Before it starts: "Show my browser: **Cmd+Shift+B** (Mac)
 can watch."
 
 The worker job = the recipe's step 2 for `<platform>`, plus:
-- **The file window:** when the page asks for the video, stop and reply `PICK_FILE <file>`. Don't try to get round the
+- **The file window:** when the page asks for the video, stop and reply `READY_FOR_FILE <platform> <file>`. Don't try to get round the
   file window.
-- **Labels:** AI-generated / AI info / Altered content **on** if the video's `ai_label` is true. TikTok Content disclosure → "Your brand"; paid partnership only if `branded_content`
-  says so for this video. Comments on.
+- **Labels:** AI-generated / AI info / Altered content **on** if the video's `ai_label` is true. TikTok Content disclosure → "Your brand"; paid partnership only if that video's
+  `branded_content` is true. Comments on.
 - YouTube: title = the hook line (under 100 characters), description = the YouTube caption.
 - If the date or time isn't accepted (too soon, too far ahead), pick the nearest one it allows and say so.
 - Stop on the Schedule screen with the date set. Reply `FILLED <platform> <video_id> <variant> <date time>`.
 
 **Handing over to the owner, each post:**
-1. On `PICK_FILE`: say "Your turn. Click **Select file** in my browser and open: **Content HQ → videos →
+1. On `READY_FOR_FILE`: say "Your turn. Click **Select file** in my browser and open: **Content HQ → videos →
    <folder> → exports → <file>**. Or drag that file onto the upload box. Reply DONE." Then continue the **same**
    worker (send it a message) so it fills the rest. If you can't continue it, start a fresh worker for the rest of
    that post (it costs a little more).

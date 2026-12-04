@@ -38,9 +38,13 @@ install what's missing (I'll ask first), and test it."
    then delete only the `leap-test` folder you made.
 4. Speech-to-text for captions: make a 3-second test clip with FFmpeg
    (`ffmpeg -f lavfi -i "sine=frequency=440:duration=3" -f lavfi -i color=c=black:s=320x568:d=3 -shortest test-voice.mp4`)
-   and run `npx hyperframes transcribe test-voice.mp4` (local engine, never `--engine heygen`). The first run downloads
+   and run `npx hyperframes transcribe test-voice.mp4 --model small` (local engine, never `--engine heygen`; `small` is
+   the model that hears Malay and Chinese too). The first run downloads
    a speech model; that's the point of doing it tonight. It's fine if the text comes back empty (it's a tone).
    Delete only the test files you made.
+4b. Cut-out check (product cut-outs for the storyboards): `ffmpeg -f lavfi -i "testsrc2=s=400x400" -frames:v 1 test-photo.png`,
+   then `npx hyperframes remove-background test-photo.png -o test-cut.png`. The first run downloads a model (about
+   170 MB): that's the point of doing it tonight, not on the venue Wi-Fi. Delete only the test files you made.
 5. Green-screen check (for the green-screen video): `ffmpeg -hide_banner -encoders | grep libvpx-vp9` must print a
    line (it removes the green and keeps the see-through part). Missing → the FFmpeg install is too small: install the
    full build (Windows `winget install Gyan.FFmpeg`; Mac `brew reinstall ffmpeg`) after asking.
@@ -67,16 +71,17 @@ Claude can't add a connector: they do it in Claude's settings, you guide them on
    no card. Never type their password or code.
 2. Connect it: Claude → **Settings → Connectors → Browse connectors** → search **ElevenLabs** → **Connect** → sign
    in → **Authorize**.
-3. They start a **new** Code session in Content HQ (connectors load when a session starts) and say "check ElevenLabs".
-   You call the usage tool once (free) and report: plan and credits left. Not visible → "+ → Connectors" in the chat
-   box, switch ElevenLabs on.
-4. Don't generate anything tonight: the credits are for the day. Save `"elevenlabs": {"connected", "plan",
-   "credits_left"}` in `setup-check.json`.
+3. Connectors load when a session starts, so first finish §6 here with `"elevenlabs": "pending"`. Then they start a
+   **new** Code session in Content HQ and paste: "Check my ElevenLabs connection for the Leap workshop: call the usage
+   tool once and save plan and credits_left into setup-check.json → elevenlabs." That session reports plan and
+   credits left. Not visible → "+ → Connectors" in the chat box, switch ElevenLabs on.
+4. Don't generate anything tonight: the credits are for the day. The saved shape: `"elevenlabs": {"connected",
+   "plan", "credits_left"}` in `setup-check.json`.
 Skipped or not working → fine: on the day their own voice and Openverse sounds do the job.
 
 ## 6. Finish
 1. Save `<HQ>/setup-check.json`: `{"checked_at", "os", "hq", "free_gb", "node", "ffmpeg", "hyperframes_doctor_ok",
-   "test_render_ok", "transcribe_ok", "vp9_ok", "signed_in": {...}, "elevenlabs": {...}, "notes"}`.
+   "test_render_ok", "studio_ok", "transcribe_ok", "remove_bg_ok", "vp9_ok", "signed_in": {...}, "elevenlabs": {...}, "notes"}`.
 2. Tell them in a short card:
    ```
    READY FOR THE WORKSHOP

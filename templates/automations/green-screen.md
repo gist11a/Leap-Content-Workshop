@@ -72,12 +72,14 @@ For each take in `videos/<id>/footage/`:
    - Holes in the person, hair or product → similarity down by 0.02 (min 0.06), key again.
    - Shadows on the screen stay grey-green → blend up to 0.1.
    At most 3 tries, then step 6.
-5. Not 1080×1920 or sideways? Add `transpose=1` (or `scale=1080:-2`) before `chromakey` and say so.
+5. Not 1080×1920 or sideways? Check the rotation tag first (`footage-inbox.md` step 3): a ±90 tag is already upright
+   for FFmpeg. Only a take with no tag and width > height gets `transpose=1`; then `scale=1080:-2` before `chromakey`.
 6. **Fallback, the AI cut-out** (no clean green, green product, or a take filmed elsewhere):
    `npx hyperframes remove-background "<take>" -o "videos/<id>/work/cutout-<NN>.webm"`. First run downloads about
    170 MB, and it's slow (about 2 frames a second): a 30-second take takes 5–8 minutes. Ask first; run it in the
    background. It can flicker on held products, so prefer the green key whenever it works.
-7. Transcript for captions: `npx hyperframes transcribe "<take>"` (local engine, never heygen).
+7. Transcript for captions: `npx hyperframes transcribe "<take>" --model small -d "videos/<id>/work"` (local engine,
+   never heygen); move `transcript.json` to `footage/take-<NN>.transcript.json` before the next take.
 8. Write `green_screen` in `video.json` (method, key colour, similarity, blend, cutouts) and set `status` "recorded" if
    it wasn't yet. Refresh.
 
@@ -87,7 +89,7 @@ One portrait composition (1080×1920, 30 fps) in `videos/<id>/work/`, in this la
 |---|---|---|
 | 0 | Background scene | Brand colours (`brand.json` → `colours`), slow drift, gradient or shapes. Or an AI background plate from Module 6 (then `ai_label` true if it looks like a real place). |
 | 1 | Big words behind them | The hook word, huge, half hidden by their head is fine (30–55% covered). |
-| 2 | **Them**: `<video class="clip" src="cutout-01.webm" data-has-audio="true" data-layout-allow-occlusion …>` | Their voice comes from this clip. Scale so the head sits 25–35% from the top. Move or punch in on beats by animating a wrapper `<div>`, never the clip's opacity. |
+| 2 | **Them**: `<video class="clip" src="cutout-02.webm" data-has-audio="true" data-layout-allow-occlusion …>` | Their voice comes from this clip. Scale so the head sits 25–35% from the top. Move or punch in on beats by animating a wrapper `<div>`, never the clip's opacity. |
 | 3 | Product cards, price tag, ticks | Product photos from `brand/product-photos/`; price only from `products.json` with `checked_on`. On the empty side. |
 | 4 | Captions | Word-by-word from the transcript, inside the safe zone: not in the bottom 20% or the right-hand 15% (the apps' buttons). |
 | 5 | Sound | Sound effects and a music bed if any (`video.json` → `audio`), music quiet under the voice. |

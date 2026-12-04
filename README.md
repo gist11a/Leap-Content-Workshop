@@ -127,8 +127,8 @@ Content HQ/
 
 ## Green-screen station (trainer notes)
 - One **station lead** from the floor team runs it all day. Slots of 5 minutes, numbered on name cards, from lunch
-  (12:35) to the end of Module 5; 20 attendees ≈ 100 minutes, so slots also run during Module 4's last minutes and
-  Module 5's filing step. Missed slot → the next free one, or a break.
+  (12:35) to the end of Module 5; 20 attendees ≈ 100 minutes, so slots also run during Module 5's filing step and
+  the 2:50 break. Missed slot → the next free one, or a break.
 - Kit: the green screen, two soft lights for the screen, one for the person, a tripod with a phone clamp, tape mark,
   a small table for the product, a "QUIET · FILMING" sign.
 - The card Claude gives each attendee says what to film (3 takes). The station lead can film on the attendee's phone.

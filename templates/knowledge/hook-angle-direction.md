@@ -42,23 +42,23 @@ hook-type lists such as *50 Hooks for Professional Content Creating* (Scribd), a
 Each is a fill-in formula. Fill it from the PROBLEM and ANGLE; say it in under 2 seconds; show the proof or the problem
 in the first frame; put the same words on screen.
 
-| # | Family (id: lower case, spaces as -) | Formula (fill the brackets) | What it does |
+| # | Family (id in brackets) | Formula (fill the brackets) | What it does |
 |---|---|---|---|
-| 1 | Call-out | "If your [thing] looks like this, [consequence]." | Picks out the viewer who has the problem |
-| 2 | Question | "Why does your [thing] still [problem] after [effort]?" | Opens a gap they want closed |
-| 3 | Shocking fact | "[Surprising truth about the problem]." | A belief broken in one line |
-| 4 | Intriguing | "Nobody tells you this about [topic]…" | Curiosity: the answer is held back |
-| 5 | Mistake | "Stop [common habit]. Here's why." | Fear of doing it wrong |
-| 6 | Myth-buster | "[Common belief]? Not true." | Corrects what they think they know |
-| 7 | Proof-first | Shows the result/test with no words, then "This is [problem] after [effort]." | Eyes before ears |
-| 8 | Before → after | "From [bad state] to [good state] in [time]." | A transformation they want |
-| 9 | Comparison | "[Usual way] vs [new way]: watch this." | Side by side, no thinking needed |
-| 10 | Number / list | "[3] signs your [thing] is [problem]." | Promises a short, finished list |
-| 11 | POV / relatable | "POV: you just [did the effort] and [problem] again." | "That's me" |
-| 12 | Story / confession | "I [did the wrong thing] for [time] until [moment]." | A person, a turn, a result |
-| 13 | Stakes | "If you can [notice it], [others] can too." | Makes ignoring it cost something |
-| 14 | Price / value | "This costs [less than X a day] and [result]." | Removes the money worry (price from `products.json`) |
-| 15 | Challenge / test | "Let's test it: [usual way] vs [product] for [time]." | A live experiment they watch to the end |
+| 1 | Call-out (`call-out`) | "If your [thing] looks like this, [consequence]." | Picks out the viewer who has the problem |
+| 2 | Question (`question`) | "Why does your [thing] still [problem] after [effort]?" | Opens a gap they want closed |
+| 3 | Shocking fact (`shocking-fact`) | "[Surprising truth about the problem]." | A belief broken in one line |
+| 4 | Intriguing (`intriguing`) | "Nobody tells you this about [topic]…" | Curiosity: the answer is held back |
+| 5 | Mistake (`mistake`) | "Stop [common habit]. Here's why." | Fear of doing it wrong |
+| 6 | Myth-buster (`myth-buster`) | "[Common belief]? Not true." | Corrects what they think they know |
+| 7 | Proof-first (`proof-first`) | Shows the result/test with no words, then "This is [problem] after [effort]." | Eyes before ears |
+| 8 | Before → after (`before-after`) | "From [bad state] to [good state] in [time]." | A transformation they want |
+| 9 | Comparison (`comparison`) | "[Usual way] vs [new way]: watch this." | Side by side, no thinking needed |
+| 10 | Number / list (`number`) | "[3] signs your [thing] is [problem]." | Promises a short, finished list |
+| 11 | POV / relatable (`pov`) | "POV: you just [did the effort] and [problem] again." | "That's me" |
+| 12 | Story / confession (`story`) | "I [did the wrong thing] for [time] until [moment]." | A person, a turn, a result |
+| 13 | Stakes (`stakes`) | "If you can [notice it], [others] can too." | Makes ignoring it cost something |
+| 14 | Price / value (`price`) | "This costs [less than X a day] and [result]." | Removes the money worry (price from `products.json`) |
+| 15 | Challenge / test (`challenge`) | "Let's test it: [usual way] vs [product] for [time]." | A live experiment they watch to the end |
 
 Never: fake urgency ("only today!") unless true, "No.1"/medical claims without proof, a hook the body doesn't pay off.
 

@@ -88,8 +88,8 @@ real-footage video, grab a still from its take at about one third of the take's 
 `ffmpeg -ss <t> -i "<take>" -frames:v 1 -vf "scale=720:-2" "videos/<id>/storyboard/frame-<NN>.jpg"`. Set
 `storyboard.frames_from` "footage" and each shot's `frame`. Then the refresh step.
 
-Open `dashboard/storyboard.html#<id>` for them (Mac `open`, Windows `explorer.exe "$(cygpath -w "<file>")"`; if it
-was open already: "Press Cmd+R / Ctrl+R"). Say: "Your real takes, shot by shot. Right takes?"
+Open `dashboard/storyboard.html` for them (Mac `open`, Windows `explorer.exe "$(cygpath -w "<file>")"`; if it
+was open already: "Press Cmd+R / Ctrl+R") and say "pick <title>". Then: "Your real takes, shot by shot. Right takes?"
 ```
 A) Yes, those are the right ones ★
 B) Shot <n> should use another take — tell me which
@@ -100,8 +100,10 @@ B → runner swaps the take and that one frame only.
 
 Follow `automations/make-video.md`, type 1. Say: "Now I write down every word you said, so the captions match your
 voice. Then my helper edits. About 10 minutes."
-1. **Runner:** `npx hyperframes transcribe "<take>"` for every take (local engine, never `--engine heygen`); save next
-   to each take.
+1. **Runner:** for every take, one at a time: `npx hyperframes transcribe "<take>" --model small -d "videos/<id>/work"`
+   (local engine, never `--engine heygen`; `small` hears Malay, Chinese and English, the default `.en` model only
+   English). It writes `transcript.json` into that folder: move it to `videos/<id>/footage/take-<NN>.transcript.json`
+   before the next take.
 2. **Worker job** (`helpers/worker.md` + `/hyperframes` skills), one batch:
    > Build the real-footage video `<id>` in `videos/<id>/work/` from its takes, transcripts, `script.md` and storyboard,
    > following `automations/make-video.md` (the beats and the edit checklist). Start from the Module 3 animatic in
@@ -116,7 +118,7 @@ voice. Then my helper edits. About 10 minutes."
    > the price (only from `brand/products.json`) on screen over it, in the brand sting's look
    > (`videos/_brand-sting/work/`); no pack shot or end card after it. Music: the first of `brand.json` →
    > `music_beds` if any, quiet under the voice; else none. Hook A from `hook_variants`.
-   > Then `npx hyperframes check --json` (fix every error) and `npx hyperframes snapshot --at <each shot's
+   > Then `npx hyperframes check "videos/<id>/work" --json` (fix every error) and `npx hyperframes snapshot "videos/<id>/work" --no-end --at <each shot's
    > mid-point> --output "videos/<id>/storyboard/check"`. Compare each still with the storyboard frame and its
    > `beat` (same framing, text inside the middle 80%, product clear, no product before FIX, the proof last). Fix and
    > snapshot again if needed. **Don't render.** Reply with the three stills that show the hook, the FIX and the proof
@@ -134,10 +136,10 @@ voice. Then my helper edits. About 10 minutes."
    B → continue the same worker with the change, new stills, ask again. They changed it in the editor → open-in-studio
    §4 (check, snapshot the changed shots) before the render.
 4. On YES: `status` "edited". Continue the same worker: render hook A (make-video step 2,
-   `npx hyperframes render --quality looks -o "videos/<id>/exports/<id>_A.mp4"`), then write `exports/captions.txt`
+   `npx hyperframes render "videos/<id>/work" --sdr --quality looks -o "videos/<id>/exports/<id>_A.mp4"`), then write `exports/captions.txt`
    (make-video step 5: one caption per platform, the music credit if the licence asks, the AI-label note if `ai_label`).
 5. While it renders (a few minutes), say: "Making the full video now. Meanwhile, let's look at your green-screen
-   takes." Do Step 5 items 1–3 (keying and checks need no worker); start the green-screen worker only after this
+   takes." Do Step 5 items 1–3 (keying and checks need no worker; skip any already started in Step 4); start the green-screen worker only after this
    render has finished.
 
 ## Step 5 · Make the green-screen video (runner, then worker)
@@ -145,7 +147,7 @@ voice. Then my helper edits. About 10 minutes."
 Follow `automations/green-screen.md` §3–4, then `automations/make-video.md` from step 1. Say: "Your green-screen
 video is the animated one: you, cut out, with your brand world moving behind you. First my helper takes the green
 away."
-1. **Runner job** (`helpers/runner.md` + green-screen §3 steps 1–3, 5, 7, 8), all takes in one batch: sample the
+1. **Runner job** (`helpers/runner.md` + green-screen §3 steps 5, 1–3, 7, 8: turn or scale first, then key), all takes in one batch: sample the
    green, key each take to a see-through video with its sound, make the magenta check frames, transcribe, write
    `green_screen` in `video.json`. Reply with the check-frame paths.
 2. **You look at the check frames** (green-screen §3 step 4): magenta all around, person and product whole. Fringe
@@ -157,8 +159,7 @@ away."
    (similarity down 0.02).
 4. **Noisy hall?** (The transcript missed many words, or they say it was loud at the station.) If ElevenLabs is
    connected, price the voice isolator (`voice-and-sound.md` §4, about 500 credits per 30 seconds): "ElevenLabs can
-   clean your voice: about <n> of your <left> credits." Free plan, add: "Cleaned sound counts as ElevenLabs sound, so
-   before posting we'd go back to your original sound."
+   clean your voice: about <n> of your <left> credits."
    (A) Keep my sound as it is ★ B) Clean it C) Something else — tell me; ★ on B if their plan is paid.)
    B → you run it; the runner saves `footage/take-<NN>-clean.mp3` at once and adds it to `audio` (`kind` "isolated").
 5. **Sound effects** (only if ElevenLabs is connected): 2–4 from the storyboard (whoosh as the big word lands, pop for
@@ -177,9 +178,9 @@ away."
    > a sound effect or sticker every few seconds. Hook A from take 1's cut-out. **End on the proof**: the proof take
    > (from the real-footage video's footage, whole, a timer if it's timed) on a big card beside them, or their live
    > test in take 2, with the call to action over it in the brand sting's look; no pack shot after it.
-   > `npx hyperframes check --json`, fix every error. Then `npx hyperframes snapshot --at <each shot's mid-point> --output "videos/<id>/storyboard/snap"`
+   > `npx hyperframes check "videos/<id>/work" --json`, fix every error. Then `npx hyperframes snapshot "videos/<id>/work" --no-end --at <each shot's mid-point> --output "videos/<id>/storyboard/snap"`
    > and copy each PNG to `videos/<id>/storyboard/frame-<NN>.png`; set each shot's `frame` to it and
-   > `storyboard.frames_from` "snapshot". Check each frame against its `beat`. **Don't render.** Reply with the
+   > `storyboard.frames_from` "footage". Check each frame against its `beat`. **Don't render.** Reply with the
    > frame list.
 7. Refresh. "Press Cmd+R / Ctrl+R on your storyboard page and pick the green-screen video. That's really you in
    there now, not a sketch. Press **Edit in HyperFrames Studio** to play it. Make it?" (A) YES, make it ★ B) Change
@@ -219,7 +220,7 @@ Worker job, one batch:
 > real-footage video's footage, whole and uncut, a timer if it's timed), with the call to action over it in the
 > brand sting's look; no pack shot after it. Never copy the mimicked reference's words, music, footage, logo or
 > faces. Shots where an AI B-roll picture would help (a problem scene, a setting): a brand-colour placeholder with
-> the shot's `on_screen` text and a code comment `AI-BROLL shot <n>`. `npx hyperframes check --json`, fix every
+> the shot's `on_screen` text and a code comment `AI-BROLL shot <n>`. `npx hyperframes check "videos/<id>/work" --json`, fix every
 > error. Snapshot every shot's mid-point into `storyboard/frame-<NN>.png`. **Don't render.** Reply with which shots
 > are done and which have an AI B-roll placeholder.
 
@@ -288,7 +289,7 @@ B) Past 70% — skip them for now
   the hook still and ask "Spelling right?". They name the word; one fix round.
 - **Transcribe fails or is very slow:** run `npx hyperframes doctor --json` (runner). Still failing → build the
   captions from `script.md` timed to the takes, and say so.
-- **A render fails or stops:** runner runs doctor; worker runs `npx hyperframes check --json` and renders again
+- **A render fails or stops:** runner runs doctor; worker runs `npx hyperframes check "videos/<id>/work" --json` and renders again
   with `--quality draft` to test. Two failures → wave a trainer over and carry on with the next video.
 - **The laptop is very slow:** never two renders at once; close other apps; render with `--quality draft` today and
   the full quality tonight ("render my videos in full quality").

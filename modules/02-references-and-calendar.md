@@ -115,7 +115,8 @@ texts from the recipe with `<market>`, `<words>`, `<platforms>` filled in. Add: 
 - Kalodata says "limit reached" or "upgrade" → stop Kalodata, keep what was read, carry on with the apps.
 - Running long (past 20 minutes) or the allowance bar past about 70% → tell the worker to stop at 6 videos a platform.
 
-Then do the recipe's step 4 (no duplicates, a line in `runs.json`, refresh). The angle bank is still empty, so
+Then the recipe's step 4 (runner, Haiku: the covers for the library) and step 5 (no duplicates, a line in
+`runs.json`, refresh). The angle bank is still empty, so
 there are no angle suggestions yet: the director writes the first angles in Step 9.
 
 ## Step 6 · What already wins, and the strongest references (card, then they pick)
@@ -149,6 +150,8 @@ Say, short:
 - "**Hook bank**: every opening we found, grouped by kind. **Angle bank**: your ideas, which fill up in a few minutes."
 - "See one you'd love to copy the rhythm of? Press **Mimic this** and paste it here: we'll make our own version,
   with your product, in that style."
+  (A "Mimic this" line pasted during this module only marks that reference as the pick for the third video in
+  Step 8. Don't start a new video now.)
 - "It grows every week by itself once we set up your routine in Module 9." (The main dashboard shows the best six.)
 
 ## Step 8 · Decide your angles and the third video's look (two or three menus)

@@ -24,3 +24,8 @@ judgement call, do what you can and say what's left.
 - **Refresh the dashboard:** `bash "<HQ>/tools/refresh-dashboard.sh" "<HQ>"`.
 
 Reply in under 6 lines: what you did, anything odd.
+- **Running HyperFrames** (cut-outs, transcripts, checks): always from `<HQ>`, with the project folder first: `npx hyperframes check
+  "videos/<id>/work" --json`, `snapshot "videos/<id>/work" --no-end --at <t,…> --output <folder>`, `render
+  "videos/<id>/work" --sdr --quality <q> -o <file>`. Paths in this course are from `<HQ>`. Snapshot names its stills
+  `frame-00-at-<t>s.png`, `frame-01-…` in `--at` order (plus a `contact-sheet.jpg`): still `00` is shot 01, so copy
+  still i to `storyboard/frame-<i+1, two digits>.png`. One still again: add `--keep` (it saves `at-<t>s.png`).

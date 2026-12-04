@@ -57,8 +57,8 @@ Read `brand/brand.json` (`what_we_sell`, `audience`, `market`, `platforms`) and 
 ## 4. Thumbnails (runner job, after the worker; no browser)
 > For each reference in `research/references.json` without a `thumb`, save its **cover image only** (never the video)
 > to `research/thumbs/<id>.jpg`, 360 px wide:
-> - TikTok: `curl -s "https://www.tiktok.com/oembed?url=<link>"` → `thumbnail_url`.
-> - YouTube: `curl -s "https://www.youtube.com/oembed?url=<link>&format=json"` → `thumbnail_url`.
+> - TikTok: `curl -sG "https://www.tiktok.com/oembed" --data-urlencode "url=<link>"` → `thumbnail_url`.
+> - YouTube: `curl -sG "https://www.youtube.com/oembed" --data-urlencode "url=<link>" -d format=json` → `thumbnail_url`.
 > - Instagram and others: the page's `og:image` if a plain `curl -sL "<link>"` shows one; else skip it.
 > Download with `curl -sL "<image url>" -o thumb.tmp`, then `ffmpeg -y -v error -i thumb.tmp -vf "scale=360:-2"
 > "research/thumbs/<id>.jpg"`; delete `thumb.tmp`. Set `thumb` to `research/thumbs/<id>.jpg`. Skip any that fail (the

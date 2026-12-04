@@ -52,7 +52,8 @@ Silently:
    sort it while we talk." **Runner (Haiku)** in the background, `helpers/runner.md` + the job: "Run sections 2 and 3
    of `<HQ>/course/SETUP.md`: checks first; list anything to install and stop. Then save `setup-check.json` as SETUP §6
    says." Installs: ask the owner once for all; installer windows and passwords are theirs. Stuck after 5 minutes →
-   "Let's wave a trainer over," and carry on (video tools are first needed in Module 4).
+   "Let's wave a trainer over," and carry on (video tools are first needed in Module 3, for the storyboards: get them
+   working before module3).
 3. `progress.json`: `name`, `current` 1. Refresh quietly (`bash "<HQ>/tools/refresh-dashboard.sh" "<HQ>"`). Open the
    progress page in their **normal** web browser (not mine): Mac `open "<HQ>/dashboard/progress.html"`; Windows
    `explorer.exe "<HQ in Windows form>\dashboard\progress.html"`.
@@ -122,7 +123,7 @@ After each DONE, list the new image names in the drop folder yourself (names onl
 product; then the next main product; last: "Your logo too, if you have one. Drag it in, or say SKIP."
 Then **runner (Haiku)**, `helpers/runner.md` + the job:
 > Move these images from `<HQ>/DROP FOOTAGE HERE/` to `<HQ>/brand/product-photos/`: `<file → product list>`.
-> Leave video files where they are. Name them `<short_name>-01.jpg`, `-02`… On Mac turn heic into jpg with
+> Leave video files where they are. Name them `<short_name>-01`, `-02`… keeping each file's own extension (heic → jpg). On Mac turn heic into jpg with
 > `sips -s format jpeg`. The logo file goes to `<HQ>/brand/logo.<ext>` and into `brand.json` → `logo`. Add each
 > photo's path (`brand/product-photos/…`) to that product's `photos` in `brand/products.json`. Never delete.
 > Then refresh the dashboard.

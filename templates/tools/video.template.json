@@ -132,6 +132,7 @@
   "posts": [],
   "results": {},
   "ai_label": false,
+  "branded_content": false,
   "music_credit": null,
   "notes": "audio entries: {file, kind voiceover|sfx|music|own-voice|isolated, source elevenlabs|openverse|owner, voice, model, credits, made_on, replaced}. exports entries: {variant, file, seconds, family (the hook family of that variant)}. Results rows (analytics/<date>.json) carry hook_family, angle_id, angle_type, direction. preview: storyboard/preview.mp4, a draft render of the animatic (optional). Each shot's motion: one line on what moves (automations/animated-styles.md §1). studio.url: the editor link (http://127.0.0.1:<port>/#project/work)."
 }

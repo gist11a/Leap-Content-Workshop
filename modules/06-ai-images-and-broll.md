@@ -119,7 +119,7 @@ Worker job (`helpers/worker.md` + the `/hyperframes` skills):
 > In `videos/<no-footage id>/work/`, replace every `AI-BROLL shot <n>` placeholder with its picture from `ai/`
 > in the video's own style (animated mix: a slow push-in or pan with the mimicked entrances; paper-cut: a white
 > paper edge, a soft shadow and the stop-motion jitter), the shot's `on_screen` text on top inside the middle 80%. A clip from
-> Step 4, if any, goes where the storyboard fits it best. `npx hyperframes check --json`, fix every error.
+> Step 4, if any, goes where the storyboard fits it best. `npx hyperframes check "videos/<id>/work" --json`, fix every error.
 > Snapshot every shot's mid-point into `storyboard/frame-<NN>.png` (`frames_from` "animatic"). **Don't render.**
 > Reply with the three stills that show the hook, an AI shot and the last shot (the proof).
 
@@ -134,18 +134,19 @@ On YES: `status` "edited"; the worker renders hook A (make-video step 2) and wri
 (make-video step 5, with the AI-label note if `ai_label` is true, and the music credit if any).
 **Green-screen background (only if picture 7 was made):** after that render, the same worker puts the picture in as
 the green-screen scene's background (green-screen §4, track 0, slow drift), snapshots shot 01 for a YES, renders hook A
-again and updates its caption's AI-label note. Its B and C wait for tonight ("render my hook variants").
+again and updates its caption's AI-label note; its B and C in `exports` get `"stale": true` until re-rendered. Its B and C wait for tonight ("render my hook variants").
 Hook variants B and C: ask the usage question as in Module 5 Step 7 (A under 70% ★ / B past 70%). Under 70% → render
 B and C; add `hook-lab` to `bonus` if not there yet.
 
-## Step 6 · Covers with the hook words (worker, while the render runs)
+## Step 6 · Covers with the hook words (worker, after the renders finish)
 
-The render doesn't use the browser, so this can run alongside it (one HyperFrames render at a time still).
+A render runs its own browser and is heavy, so start this only when Step 5's renders are done (never two at once).
 Worker job:
-> For each of the three videos: a 1080×1920 still in `videos/<id>/work/cover/` (HyperFrames: the `ai-cover-*.png`
+> For each of the three videos: `npx hyperframes init "videos/<id>/work/cover" --skip-skills --resolution portrait
+> --non-interactive`, then a 1080×1920 still in that project (HyperFrames: the `ai-cover-*.png`
 > as background, or for the green-screen video a still of its scene with them in it, hook A's `on_screen` words in
 > the top third, brand fonts and colours, readable on a phone).
-> `npx hyperframes snapshot --at 0.5 --output "videos/<id>/work/cover/snap"`; copy the PNG to
+> `npx hyperframes snapshot "videos/<id>/work/cover" --no-end --at 0.5 --output "videos/<id>/work/cover/snap"`; copy the PNG to
 > `videos/<id>/exports/<id>_cover.png`. Reply with the three paths.
 
 Open the three covers for them (Mac `open`; Windows `explorer.exe "$(cygpath -w "<file>")"`). "Your covers. If a

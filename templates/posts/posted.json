@@ -1,4 +1,4 @@
 {
   "posts": [],
-  "notes": "Each: {\"video_id\", \"variant\", \"platform\", \"posted_at\", \"link\", \"ai_label\": true|false}."
+  "notes": "Dates as YYYY-MM-DD HH:MM. Each: {\"video_id\", \"variant\", \"platform\", \"posted_at\", \"link\", \"ai_label\": true|false}."
 }

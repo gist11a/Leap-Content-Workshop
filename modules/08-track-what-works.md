@@ -14,7 +14,7 @@ The later "check my results" job is `<HQ>/automations/analytics-check.md`. Read 
 same pages and the same number names, with the changes below.
 Results are read and learned **by hook family, angle type and direction**, in the words of
 `<HQ>/knowledge/hook-angle-direction.md` (§2–4), so the next plan knows which kind of opening, idea and format wins.
-Platform know-how: `<HQ>/knowledge/platforms.md` §2–4, the "Analytics" lines only. Worth saying when it fits: numbers
+Platform know-how: `<HQ>/knowledge/platforms.md` §2–4 (the "Analytics" lines) and §5b (hook rate). Worth saying when it fits: numbers
 settle 2–3 days after posting, so only compare posts of the same age.
 **Read only.** The worker never changes, deletes, boosts or replies to a post.
 
@@ -64,8 +64,8 @@ Worker job (all chosen platforms, one after another, in one job):
 > `comments`, `shares`, `saves`, `avg_watch_s`, `full_watch_pct`, `hook_rate_pct` (the share of viewers still
 > watching after 3 seconds: YouTube "stayed to watch"; Instagram 100 minus "skip rate"; TikTok only if a 3-second
 > figure is shown), `followers_gained`. As shown; `null` if not shown. Never work a number out from a chart.
-> Tag each, from its cover and caption: `video_type` (one of the reference library's types, see
-> `research/references.json` → `notes`), `hook` (`{"first_words", "on_screen_text"}`, as seen; `null` if you can't
+> Tag each, from its cover and caption: `video_type` (the §4 "Video type" column of `knowledge/hook-angle-direction.md`: real-footage, green-screen,
+> animated-mix or paper-cut), `hook` (`{"first_words", "on_screen_text"}`, as seen; `null` if you can't
 > tell), and in the words of `knowledge/hook-angle-direction.md`: `hook_family` (§2), `angle_type` (§3), `direction`
 > (§4 format), `problem` and `angle` (one line each, as the post says them). Label only where you can tell from the
 > cover, first words and caption; otherwise `null`. Set `video_id` null, `variant` null, `angle_id` null,

@@ -163,7 +163,7 @@ pre.learn{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0;background:va
   var tiles = [
     ["In the pipeline", vids.filter(function(v){ return ST.indexOf(v.status) < 7; }).length, "videos being planned or made"],
     ["Scheduled", upcoming.length, "posts coming up"],
-    ["Posted, 7 days", posted.filter(function(p){ return String(p.posted_at || "") >= wkAgo; }).length, "posts"],
+    ["Posted, 7 days", posted.filter(function(p){ var t = String(p.posted_at || ""); return t >= wkAgo && t.slice(0, 10) <= T; }).length, "posts"],
     ["Best views", best ? num(best.views) : "—", best ? (best.platform || "") + " · " + (best.video_id || "") : "after your first posts"],
     ["References", refs.length, "videos studied"],
     ["Footage waiting", drop.length, drop.length ? "say “file my footage”" : "drop folder is empty"]
@@ -178,7 +178,7 @@ pre.learn{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0;background:va
   if (BROKEN.length) nb += '<div class="row"><div class="m"><b>' + BROKEN.length + ' file(s) can\'t be read</b><div class="meta">' + esc(BROKEN.join(" · ")) + '</div></div><span class="chip c-p">Ask Claude to fix</span></div>';
   if (drop.length) nb += '<div class="row"><div class="m"><b>' + drop.length + ' new recording(s) in the drop folder</b><div class="meta">' + esc(drop.slice(0, 4).join(" · ")) + '</div></div><span class="chip c-y">Say “file my footage”</span></div>';
   waiting.forEach(function(a){ nb += '<div class="row"><div class="m"><b>' + esc(a.what || "A decision") + '</b><div class="meta">' + esc([a.id, a.topic, a.created].filter(Boolean).join(" · ")) + '</div></div><span class="chip c-y">Waiting for YES</span></div>'; });
-  alerts.slice(0, 6).forEach(function(a){ nb += '<div class="row"><div class="m"><b>' + esc(a.text) + '</b><div class="meta">' + esc([a.topic, a.date].filter(Boolean).join(" · ")) + '</div></div><span class="chip ' + (a.level === "urgent" ? "c-r" : a.level === "watch" ? "c-p" : "c-g") + '">' + esc(a.level || "info") + "</span></div>"; });
+  alerts.slice().sort(function(a, b){ return String(b.date || "").localeCompare(String(a.date || "")); }).filter(function(a){ return !a.resolved && (a.level === "urgent" || String(a.date || "") >= wkAgo); }).slice(0, 6).forEach(function(a){ nb += '<div class="row"><div class="m"><b style="white-space:pre-line">' + esc(a.text) + '</b><div class="meta">' + esc([a.topic, a.date].filter(Boolean).join(" · ")) + '</div></div><span class="chip ' + (a.level === "urgent" ? "c-r" : a.level === "watch" ? "c-p" : "c-g") + '">' + esc(a.level || "info") + "</span></div>"; });
   out += sec("needs", "Needs you", "Needs you", "To approve, tell Claude <b>YES</b> with the number. Nothing is posted until you do.", nb ? '<div class="rows">' + nb + "</div>" : '<div class="empty"><b>All clear</b>New recordings, storyboards to approve and posts to schedule show up here.</div>');
 
   /* pipeline */
@@ -196,7 +196,7 @@ pre.learn{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0;background:va
   var cb = '<div class="days">' + days.map(function(d){ var k = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
     var ps = calPosts.filter(function(p){ return p.date === k; }).concat(sched.filter(function(p){ return String(p.when || "").slice(0, 10) === k && !calPosts.some(function(c){ return c.video_id && c.video_id === p.video_id && c.date === k; }); }));
     return '<div class="day' + (k === T ? " today" : "") + '"><div class="d">' + DN[d.getDay()] + " " + d.getDate() + " " + MN[d.getMonth()] + "</div>" + ps.map(function(p){
-      return '<div class="post">' + esc(p.angle || p.hook_idea || p.caption || p.video_id || "Post") + "<small>" + esc([p.time || String(p.when || "").slice(11, 16), (p.platforms || [p.platform]).filter(Boolean).join(" · "), p.video_type || p.status].filter(Boolean).join(" · ")) + "</small></div>"; }).join("") + "</div>"; }).join("") + "</div>";
+      return '<div class="post">' + esc(p.angle || p.hook_idea || p.caption || p.video_id || "Post") + "<small>" + esc([p.time || String(p.when || "").slice(11, 16), [].concat(p.platforms || p.platform || []).filter(Boolean).join(" · "), p.video_type || p.status].filter(Boolean).join(" · ")) + "</small></div>"; }).join("") + "</div>"; }).join("") + "</div>";
   out += sec("calendar", "Content calendar", "Next two weeks", "Planned posts from your calendar, plus anything already scheduled.", cb);
 
   /* angle bank: hook · angle · direction */
@@ -225,7 +225,7 @@ pre.learn{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0;background:va
     var mx = Math.max.apply(null, avg.map(function(a){ return a[1]; }).concat([1]));
     rs += '<span class="label">Average views by video type</span><div class="bars" style="margin-bottom:16px">' + avg.map(function(a){ return '<div class="bar"><span>' + esc(a[0]) + ' <span class="meta">(' + a[2] + ')</span></span><span class="t"><i style="width:' + Math.max(2, a[1] / mx * 100) + '%"></i></span><span class="n">' + num(a[1]) + "</span></div>"; }).join("") + "</div>";
     rs += '<div class="tbl"><table><thead><tr><th>Video</th><th>Hook</th><th>Platform</th><th class="n">Views</th><th class="n">Watched full</th><th class="n">Likes</th><th class="n">Shares</th><th>Read</th></tr></thead><tbody>' +
-      res.sort(function(a, b){ return (b.views || 0) - (a.views || 0); }).map(function(p){ return "<tr><td>" + (p.link ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(p.video_id || (p.baseline ? "earlier post" : "post")) + "</a>" : esc(p.video_id || "post")) + "</td><td>" + esc(p.variant || "—") + "</td><td>" + esc(p.platform || "—") + '</td><td class="n">' + num(p.views) + '</td><td class="n">' + (typeof p.full_watch_pct === "number" ? p.full_watch_pct + "%" : "—") + '</td><td class="n">' + num(p.likes) + '</td><td class="n">' + num(p.shares) + "</td><td>" + esc(p.__date) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+      res.sort(function(a, b){ return (b.views || 0) - (a.views || 0); }).map(function(p){ return "<tr><td>" + (p.link ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(p.video_id || (p.baseline ? "earlier post" : "post")) + "</a>" : esc(p.video_id || "post")) + "</td><td>" + esc(p.hook_family ? p.hook_family + (p.variant ? " (" + p.variant + ")" : "") : p.variant || "—") + "</td><td>" + esc(p.platform || "—") + '</td><td class="n">' + num(p.views) + '</td><td class="n">' + (typeof p.full_watch_pct === "number" ? p.full_watch_pct + "%" : "—") + '</td><td class="n">' + num(p.likes) + '</td><td class="n">' + num(p.shares) + "</td><td>" + esc(p.__date) + "</td></tr>"; }).join("") + "</tbody></table></div>";
   } else rs = '<div class="empty"><b>No results yet</b>From Module 8, Claude reads each post\'s numbers from TikTok Studio, Instagram and YouTube Studio.</div>';
   out += sec("results", "Results", "What works", "Numbers settle 2–3 days after posting. Compare videos only after the same number of days.", rs);
 

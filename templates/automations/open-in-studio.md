@@ -43,7 +43,7 @@ one), `npx hyperframes preview "videos/<id>/work" --status`. Not running → §2
 - **"Change this":** the owner clicks something in the editor and says "change this to …". Read what they clicked:
   `npx hyperframes preview "videos/<id>/work" --context --json --context-fields selection`. `no-selection` → "Click
   it in the editor first, then tell me again." Edit only that element (its `data-hf-id` or selector).
-- After their edits, before a render: `npx hyperframes check --json`, snapshot the shots that changed, and check the
+- After their edits, before a render: `npx hyperframes check "videos/<id>/work" --json`, snapshot the shots that changed, and check the
   edit checklist (`automations/make-video.md`). If an edit breaks a rule (the product before FIX, the proof cut or
   covered, text outside the middle 80%), say so once, in one line. It's their video: their call.
 

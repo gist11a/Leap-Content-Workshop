@@ -80,10 +80,10 @@ the look of the finished video. No AI pictures. About 10 minutes for all three."
    > FIX shot on). real-footage: a grey "you here" silhouette (or grey hands) and a grey box where each take goes.
    > green-screen: the scene with a grey "you stand here" silhouette at each shot's `position` (green-screen §1).
    > animated-mix: the mimicked rhythm from `mimic.grammar`. paper-cut: the paper look and stop-motion (§3). The proof
-   > shot: a grey box "your proof clip" for now. `npx hyperframes check --json` (fix errors), then
-   > `npx hyperframes snapshot --at <mid-point of each shot>`; copy each PNG to `videos/<id>/storyboard/frame-<NN>.png`,
-   > set each shot's `frame` and `storyboard.frames_from` "animatic". If time allows, `npx hyperframes render
-   > --quality draft -o "videos/<id>/storyboard/preview.mp4"` and set `storyboard.preview`. Open each draft in the
+   > shot: a grey box "your proof clip" for now. `npx hyperframes check "videos/<id>/work" --json` (fix errors), then
+   > `npx hyperframes snapshot "videos/<id>/work" --no-end --at <mid-point of each shot>`; copy each PNG to `videos/<id>/storyboard/frame-<NN>.png`,
+   > set each shot's `frame` and `storyboard.frames_from` "animatic". If time allows, `npx hyperframes render "videos/<id>/work"
+   > --sdr --quality draft -o "videos/<id>/storyboard/preview.mp4"` and set `storyboard.preview`. Open each draft in the
    > editor, quietly (`automations/open-in-studio.md` §2 with `--no-open`; ports 3101, 3102, 3103) and save
    > `video.json` → `studio`. Refresh after each video.
    > **No full render, no voice, no AI images.** Reply with the frame paths per video.
@@ -113,8 +113,9 @@ the look of the finished video. No AI pictures. About 10 minutes for all three."
      problem; the product lands better after it."). Redraw only that frame:
      edit the animatic for that shot (you, or the same worker if it's a bigger change; read the files first, in
      case they changed something in the editor), snapshot only that shot, refresh, ask again.
-   - **NO** → `status` "idea", note why. Offer: "Want me to redo it from another reference you picked?" Rewrite it
-     yourself from that reference, then show it again. Keep it to one redo; time is short.
+   - **NO** → `status` "idea", note why. Ask what's wrong in one line (the hook, the person, the look). Rewrite it
+     yourself from the same `had` block, changing one thing (the persona, or the look of another reference they
+     picked), then show it again. Keep it to one redo; time is short.
 
 ## Step 5 · Scripts (worker, one job for all three)
 
@@ -170,7 +171,7 @@ Then the phone settings, once:
 ```
 PHONE SETTINGS
 ──────────────────────────────────
-Hold it upright (vertical) · video at 1080p, 30 fps
+Hold it upright (vertical) · video at 1080p, 30 fps · iPhone: Camera → HDR Video off
 Wipe the lens with your shirt first
 Face a window for light · a quiet room, fan and aircon off
 Film the shots in the order on the card · 2 seconds of quiet before and after each

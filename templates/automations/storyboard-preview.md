@@ -40,7 +40,7 @@ Storyboard frames are **HyperFrames snapshots of a quick draft in the video's ow
 `automations/animated-styles.md` §4) or stills from real footage. No ChatGPT or Gemini pictures in storyboards.
 | Video type | Frames come from | Who |
 |---|---|---|
-| `real-footage` **before filming** | Animatic: the motion layer, words on screen, product photos, a grey "you here" silhouette and a grey box for each take | worker (Sonnet): build the draft in `work/`, `npx hyperframes snapshot --at <mid-point of each shot>`, copy to `storyboard/frame-<NN>.png` |
+| `real-footage` **before filming** | Animatic: the motion layer, words on screen, product photos, a grey "you here" silhouette and a grey box for each take | worker (Sonnet): build the draft in `work/`, `npx hyperframes snapshot "videos/<id>/work" --no-end --at <mid-point of each shot>`, copy to `storyboard/frame-<NN>.png` |
 | `real-footage` **after filming** | Stills from their takes at each shot's time (fast), then the same animatic with the real takes in it | runner (Haiku): `ffmpeg -ss <t> -i "<take>" -frames:v 1 -vf "scale=720:-2" "videos/<id>/storyboard/frame-<NN>.jpg"`; worker re-snapshots once the edit is built |
 | `green-screen` | Animatic of the scene with a grey "you stand here" silhouette; after the slot, the same scene with their real cut-out (`automations/green-screen.md` §1, §4) | worker (Sonnet), as above |
 | `animated-mix` | Animatic in the mimicked style with their product cut-outs (`animated-styles.md` §2) | worker (Sonnet), as above |
@@ -48,7 +48,7 @@ Storyboard frames are **HyperFrames snapshots of a quick draft in the video's ow
 
 - One worker job builds all the animatics of a batch, one after another (never two renders or snapshots at once).
   Set `storyboard.frames_from` "animatic" (or "footage"), each shot's `frame` and its `motion` (one line).
-- **Moving preview (optional):** `npx hyperframes render --quality draft -o "videos/<id>/storyboard/preview.mp4"`,
+- **Moving preview (optional):** `npx hyperframes render "videos/<id>/work" --sdr --quality draft -o "videos/<id>/storyboard/preview.mp4"`,
   then `storyboard.preview`. A rough draft for the owner to watch; skip it when time or the laptop is short.
 - On camera: `character.refs` only real photos of whoever films (or none, with a note: "hands only", "nobody on
   camera"). Never an AI-made person.

@@ -36,7 +36,8 @@ job names, decide, and write the files the job names.
   angle, angle_type, personas, proofs, hooks by family, directions.
 - Brief + storyboard: the `storyboard` part of `videos/<id>/video.json` (see `tools/video.template.json`): one entry
   per shot with `n`, `beat` (hook, problem, why, how, stakes, fix, proof), `duration`, `framing`, `camera`, `action`, `say`, `on_screen`, `frame_prompt` (what the preview
-  still should show), plus `had`, `hook_variants` (3, each with its `family`), `metadata` and `creator_profile`.
+  still should show). Top level of `video.json`: `had`, `hook_variants` (3, each with its `family`). Inside
+  `storyboard`: `shots`, `character`, `product_refs`, `metadata`, `creator_profile`.
   Problem first, product at the FIX beat, the last shot is the PROOF (never cut).
 - Learnings: `analytics/learnings.md` → "What works", "What doesn't", "Try next week", each 3–5 lines with the
   numbers behind them, **by hook family, angle type and direction**, and which angle to multiply next.

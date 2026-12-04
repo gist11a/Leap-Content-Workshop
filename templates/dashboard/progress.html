@@ -185,7 +185,7 @@ h2{font-size:clamp(22px,3vw,28px);line-height:1.15;letter-spacing:-.025em;font-w
     var all = done.length >= 9, started = Number(p.current) === cur;
     document.getElementById("title").innerHTML = esc(p.name ? p.name + "’s workshop day" : "Your workshop day") + '<span class="dot">.</span>';
     document.title = (p.name ? p.name + " · " : "") + done.length + " of 9 · Workshop Progress";
-    if (p.shop) document.getElementById("eyebrow").textContent = p.shop + " · Content workshop";
+    var shop = p.shop || p.brand; if (shop) document.getElementById("eyebrow").textContent = shop + " · Content workshop";
     document.getElementById("cnt").textContent = done.length + " of 9";
     document.getElementById("lead").textContent = all ? "Every module done. Your shop checks itself every morning now." :
       done.length >= 5 ? "Your shop already checks itself. Everything from here adds more." : "Every module you finish unlocks a badge. Keep this page open; it lights up as you go.";

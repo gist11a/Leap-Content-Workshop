@@ -3,7 +3,8 @@
 - **id:** `voice-and-sound` · **who:** you, the chat (connector tools aren't always available to helpers); the runner
   (Haiku) saves the files with curl and converts them with FFmpeg · **changes:** `videos/<id>/audio/`, `video.json`
   → `audio`, `brand/brand.json` → `elevenlabs`.
-- Rules and credits: `knowledge/elevenlabs.md`. Read it first. Every generation: price → YES → make.
+- Rules and credits: `knowledge/elevenlabs.md`. Read it first. Every generation: price → YES → make, with
+  `generations_count` = `elevenlabs.takes` (default 1) on the `estimate_only` call and on the real one.
 - No ElevenLabs connected? Every job below has a free fallback: their own voice (a voice note in the drop folder),
   sound effects from Openverse (CC0 only), or words on screen.
 
@@ -11,7 +12,8 @@
 1. `account_get_usage` → save plan, credits used, limit and reset date to `brand.json` → `elevenlabs`.
 2. Ask, one menu: "How many versions of each voice line should I make? More takes, more credits."
    `A) One ★  B) Two`. Save as `elevenlabs.takes`.
-3. `creative_list_voices` with their languages and 2–3 tone words from `brand.json` → `tone`. Show 3 voices as a
+3. `creative_list_voices` with their languages, 2–3 tone words from `brand.json` → `tone` and `use_cases`
+   advertisement / social media (never the "famous" category, never a real person). Show 3 voices as a
    lettered menu (name + one-line description). They can listen on the connector's player if it shows one.
 4. One sample: their tagline (or the first hook) on `eleven_flash_v2_5` with the chosen voice: about 30–60 credits.
    Price, YES, make, save as `brand/voice-sample.mp3`. They like it → save `voice_id` / `voice_name`. Not → next

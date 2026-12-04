@@ -14,6 +14,8 @@
 3. Runner job (`helpers/runner.md` → "File the drop folder"), with the list: move, rename to `take-<NN>-shot<SS>.<ext>`,
    read length and size with ffprobe, add to each `video.json` → `footage`, set `status` "recorded" when the owner says
    filming for that video is done (or every shot that needs footage has a take; B-roll and voice-only videos count
-   when their clips or voice note are in). Report anything not vertical, under 2 s or over 2 GB.
+   when their clips or voice note are in). Report anything not vertical, under 2 s or over 2 GB. Vertical = `ffprobe -v error -select_streams v:0 -show_entries
+   stream=width,height:stream_side_data=rotation -of json "<file>"` shows height > width, or a rotation of ±90 (phones
+   often store upright video as 1920×1080 plus a rotation tag; FFmpeg turns those itself, so never add `transpose`).
 4. Refresh the dashboard. Tell the owner in one line: "Filed 5 recordings: Clean MAX review has every shot now."
 5. Finish: add a line to `runs.json`, update `last_run` / `last_result` in `automations.json` if it's there.

@@ -27,7 +27,8 @@
    cuts, **with the motion layer on top** (animated-styles §1): words slamming in, punch-ins, arrows and diagrams on
    WHY/HOW, step cards, counters, the product card with its price at FIX (price only from `brand/products.json`),
    ending on the proof take with the call to action over it.
-   Runner: `npx hyperframes transcribe "<take>"` (local engine) for each take. Worker: build the composition from the
+   Runner: `npx hyperframes transcribe "<take>" --model small -d "videos/<id>/work"` (local engine) for each take, moving
+   each `transcript.json` to `footage/take-<NN>.transcript.json` before the next. Worker: build the composition from the
    takes and the transcript with the `/hyperframes` skills; trim silences and retakes.
 2. **green-screen** — the owner on the workshop green screen, holding the product, with an animated HyperFrames scene
    around them (big word behind their head, the WHY/HOW drawn beside them, product cards at FIX, price tag, ticks,
@@ -43,7 +44,7 @@
 - Voiceovers and sound effects (optional): `automations/voice-and-sound.md` (ElevenLabs, free credits, priced first). Every audio file goes in `video.json` → `audio`.
 
 ## Steps
-1. **Draft and check before the full render:** worker builds the draft, then `npx hyperframes snapshot --at <each
+1. **Draft and check before the full render:** worker builds the draft, then `npx hyperframes snapshot "videos/<id>/work" --no-end --at <each
    shot's mid-point>` and compares each PNG with the storyboard frame (same framing, text readable inside the middle
    80%, product clear, the shot's `motion` there) **and with its beat**: no product before the FIX shot; WHY/HOW have a close-up or graphic;
    the last snapshot is the proof with the call to action on it (not a pack shot). Go through the edit checklist.
@@ -51,7 +52,7 @@
    itself). Show the owner 3 of the snapshots and the editor link: "This is how it looks. Play it or change anything
    in your editor. Make it?" On YES, set `status` "edited". If they edited in the editor first: open-in-studio §4
    (check, snapshot the changed shots) before the render.
-2. **Render the main version (hook A):** `npx hyperframes render --quality looks -o "videos/<id>/exports/<id>_A.mp4"`.
+2. **Render the main version (hook A):** `npx hyperframes render "videos/<id>/work" --sdr --quality looks -o "videos/<id>/exports/<id>_A.mp4"`.
 3. **Hook variants B and C:** same video, only the first shot's words and on-screen text change, each from its own
    `family` in `hook_variants` (e.g. A call-out, B question, C proof-first: a proof-first hook opens on the proof
    footage with no words, then its line). The body stays the same, so results compare the families fairly. Render
