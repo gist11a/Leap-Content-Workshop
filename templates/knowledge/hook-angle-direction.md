@@ -11,7 +11,7 @@ ANGLE TYPE which kind of idea it is (§3)                  myth-buster
 PERSONA    who talks, to whom                             a tired mum, talking to camera in her kitchen
 PROOF      what the camera shows that proves it           a white cloth wiped after mopping: grey, then clean
 HOOKS      3 openings, each from a different family (§2)  only the first 2 seconds change
-DIRECTION  the format and how it's filmed (§4)            talk to camera + close-ups · green screen · product edit
+DIRECTION  the format and how it's made (§4)             talk to camera · green screen · mimic animated mix · paper-cut
 SCRIPT     the 7 beats (§5)                               problem first, product last, the proof is the ad
 ```
 
@@ -82,17 +82,23 @@ Short-form versions of the classic content-idea types (the first column is the i
 | trend | a festival, payday, school term or weather moment tied to the problem |
 | offer | a deal, bundle or launch (at most 1 in 5 posts; price from `products.json`) |
 
-## 4. Direction (format and how it's filmed)
-| Format id: what it is | Video type | Notes |
-|---|---|---|
-| `talk-to-camera`: talk to camera + close-ups | `real-footage` | the persona says the beats; proof filmed in one take |
-| `skit`: a table scene or two roles | `real-footage` | two people or two roles; same beats |
-| `green-screen`: explainer on the green screen | `green-screen` | persona on the green screen; the WHY/HOW drawn beside them |
-| `product-edit`: photos, clips, words | `product-edit` | photos, clips, AI B-roll, words on screen, a voice |
-| `interview`: street-interview style | `real-footage` | a question to friends or staff (real people, with permission) |
+## 4. Direction (format and how it's made)
+| Format id: what it is | Video type | Needs footage? | Notes |
+|---|---|---|---|
+| `talk-to-camera`: talk to camera + close-ups | `real-footage` | yes | the persona says the beats; proof filmed in one take; motion layer on top |
+| `skit`: a table scene or two roles | `real-footage` | yes | two people or two roles; same beats; motion layer on top |
+| `interview`: street-interview style | `real-footage` | yes | a question to friends or staff (real people, with permission) |
+| `hands-demo`: only hands and the product | `real-footage` | yes, no face | for owners who don't want to be on camera |
+| `green-screen`: explainer on the green screen | `green-screen` | yes | persona on the green screen; the WHY/HOW drawn beside them |
+| `animated-mix`: mimic a winning reference | `animated-mix` | **no** | its rhythm and look, with their product cut-outs, moving words, icons, a voice |
+| `paper-cut`: cut-paper stop-motion | `paper-cut` | **no** | product cut-outs, paper figures, torn-paper reveals, a voice |
 
-Direction also fixes: camera (front/back, handheld/propped), setting, pacing (a cut every 1–2 s), captions
-(word by word), sound (voice first, music quiet), and the edit checklist (§5).
+How each one looks and moves: `automations/animated-styles.md`. **Every direction is animated:** footage always gets
+the motion layer (words slamming in, punch-ins, arrows and diagrams on WHY/HOW, counters, the product card at FIX).
+Real clips can sit inside an animated-mix or paper-cut shot; the proof is always real.
+
+Direction also fixes: camera (front/back, handheld/propped), setting, pacing (a cut or a move every 1–2 s), captions
+(word by word), sound (voice first, music quiet, a sound on every move), and the edit checklist (§5).
 
 ## 5. The 7-beat script (scale the seconds to 15–45 s)
 | Beat | Share of time (24 s example) | Job |
@@ -113,7 +119,7 @@ the proof, not the pack** · export every hook version.
 From one decided angle:
 - **New persona:** same script, a different person (a dad, a student, a couple, staff).
 - **New angle:** same problem, a different reason or moment (morning, before guests, after a party).
-- **New direction:** same angle, another format (talk to camera → green screen → product edit → interview).
+- **New direction:** same angle, another format (talk to camera → green screen → animated mix → paper-cut).
 - **New hooks:** 3 more families on the same body.
 One angle → 6–10 videos. The weekly plan multiplies last week's winner before inventing anything new.
 

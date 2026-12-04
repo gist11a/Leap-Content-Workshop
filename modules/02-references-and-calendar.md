@@ -45,7 +45,7 @@ ANGLE      the surprising reason behind it
 PERSONA    who talks, and to whom
 PROOF      the one shot that shows it's true
 HOOK       the first 2 seconds (we write 3, each a different kind)
-DIRECTION  how it's made: talk to camera, green screen, or a product edit
+DIRECTION  how it's made: talk to camera, green screen, a mimic animated mix or paper-cut
 ```
 EXAMPLE, one idea planned on the page:
 ```
@@ -127,27 +127,31 @@ WHAT ALREADY WINS IN YOUR NICHE                                       (EXAMPLE)
 ──────────────────────────────────
 Kinds of hook   proof first (3) · mistake (2) · question (2)
 Ideas           demo (3) · mistake (2) · before-after (2)
-Formats         talk to camera (4) · product edit (3) · green screen (1)
+Formats         talk to camera (4) · animated mix (3) · green screen (1)
 
 STRONGEST REFERENCES
 1  TikTok · mistake hook · "Stop mopping twice" · demo · talk to camera · 5/5
 2  Kalodata · story hook · "I was so tired of…" · story · talk to camera · 5/5
-3  Instagram · proof first · split screen, no words · before-after · product edit · 4/5
+3  Instagram · proof first · split screen, no words · before-after · animated mix · 4/5
 4  YouTube · number hook · "3 mop mistakes" · how-to · talk to camera · 4/5
 ```
 "Which ones would you like to make your own version of? Pick 3 to 5, e.g. **1 2 4**. Any you dislike? Say
 'skip 3'." (They can say "show me 1" → give the link; they watch it themselves in their normal browser.)
 - Picked → `status` "picked". Skipped → `status` "skip". Small edits: do them yourself, then refresh.
 
-## Step 7 · The library on the dashboard
+## Step 7 · Your reference library (its own page)
 
-Open the dashboard in their normal browser: Mac `open "<HQ>/dashboard/index.html"`; Windows
-`explorer.exe "<HQ in Windows form>\dashboard\index.html"`.
-Say: "This is your dashboard. Scroll to **Reference library**: everything we studied, labelled with the kind of
-hook and the idea. Just above it, **Your angle bank** fills up in a few minutes. It all grows every week by itself
-once we set up your routine in Module 9."
+Open the library in their normal browser: Mac `open "<HQ>/dashboard/references.html"`; Windows
+`explorer.exe "<HQ in Windows form>\dashboard\references.html"`.
+Say, short:
+- "This is your **reference library**: every video we studied, with its cover, views and how easy it is to remake."
+- "Filter at the top: by app, by format, by **kind of hook**, by kind of idea. Tap a video to see why it works."
+- "**Hook bank**: every opening we found, grouped by kind. **Angle bank**: your ideas, which fill up in a few minutes."
+- "See one you'd love to copy the rhythm of? Press **Mimic this** and paste it here: we'll make our own version,
+  with your product, in that style."
+- "It grows every week by itself once we set up your routine in Module 9." (The main dashboard shows the best six.)
 
-## Step 8 · Decide your angles (one or two menus)
+## Step 8 · Decide your angles and the third video's look (two or three menus)
 
 Draft 4–5 buyer problems yourself, each one sentence in a buyer's words, no brand words, from:
 `brand.json` → `audience.pains`, `products.json` (`what_it_is`, `key_benefits`) and the `problem` of the picked
@@ -172,6 +176,18 @@ E) Something else — tell me in your own words
   D) Something else — tell me
   ```
   (One option per problem they picked.)
+- Then the third video's look. Say: "Your third video needs **no filming**: it's animated from your product photos.
+  Which look?"
+  ```
+  A) Mimic animated mix: the rhythm of a video that already sells, with your product ★
+  B) Paper-cut: a handmade, cut-paper world that moves like stop-motion
+  C) Something else — tell me
+  ```
+  A → "Which reference should it copy the rhythm of? Give me its number, or I pick the best one." (From Step 6's
+  list or the library's **Mimic this**.)
+- Last, only if `brand.json` → `on_camera` says nobody appears (or they say so now): "No problem: your videos can
+  work without your face. Video 1 shows only your hands and the product, and the green screen is optional." Then
+  ask which other no-footage look they want for video 2 (the one they didn't pick above, ★).
 
 ## Step 9 · Director call: angles → calendar → today's three videos (Opus, the only one this module)
 
@@ -193,10 +209,13 @@ today's three videos. About three minutes."
 >    built FROM the angles by multiplying: `posts_per_week` posts a week, on `best_times`, on their `platforms`.
 >    Start from the strongest angle and change ONE thing per post (persona, angle, direction or hooks); bring in
 >    the other angles the same way. Every post names `angle_id`, `angle`, `angle_type`, `persona`, `hook_family`,
->    `hook_idea` (the exact first words), `video_type`, `reference_ids`, `multiply_from` and `changed`. Mix the three
->    video types; at most 1 post in 5 an offer.
+>    `hook_idea` (the exact first words), `video_type`, `reference_ids`, `multiply_from` and `changed`. Mix the
+>    directions (real-footage, green-screen, animated-mix, paper-cut; at least one no-footage video a week); at
+>    most 1 post in 5 an offer.
 > 3. **Today's three videos = ONE angle (the strongest, or the owner's pick), three directions:** `real-footage`
->    (talk to camera + close-ups), `product-edit`, `green-screen` (explainer). They are the first three posts in the
+>    (talk to camera + close-ups, or hands-demo if nobody appears), `green-screen` (explainer), and the no-footage
+>    look they picked: `<animated-mix | paper-cut>` (for animated-mix, `mimic.reference_id` = `<their reference, or
+>    the best fit>`). Nobody on camera → `real-footage` (hands-demo), `animated-mix` and `paper-cut`, no green-screen. They are the first three posts in the
 >    calendar (set their `video_id`). For each, create `<HQ>/videos/<id>/video.json` from
 >    `<HQ>/tools/video.template.json`, id `<today>_<video_type>_<short_name>`: `title`, `status` "idea",
 >    `video_type`, `product`, `platforms`, `reference_ids`, `angle`, `goal`, `seconds` (15–45); the `had` block in
@@ -206,7 +225,8 @@ today's three videos. About three minutes."
 >    three ids to that angle's `videos` and set it `status` "testing". Leave the storyboard empty: it's made in
 >    Module 3.
 > Rules: each video makeable today by one person with a phone in 10 minutes of filming, one 5-minute green-screen
-> slot, product photos and a few AI images. Respect `on_camera`: if no one appears, talk-to-camera becomes hands and
+> slot, and product photos, cut-outs and moving graphics (the no-footage video needs no filming except the proof
+> clip). Every video is animated (`automations/animated-styles.md`): no plain footage. Respect `on_camera`: if no one appears, talk-to-camera becomes hands and
 > product with a voice. Green-screen: they talk to camera holding the product while words and graphics pop beside
 > them, so pick a talking-to-camera reference, ideally one with text or graphics beside the person
 > (`automations/green-screen.md` §1).
@@ -226,10 +246,10 @@ A03  Smelly mop → it never dries properly            problem-solution
 TODAY'S THREE VIDEOS · one angle (A01), three ways
 1 Real footage   you talk to camera in your kitchen + the cloth test
                  Hooks: question · myth-buster · proof first
-2 Product edit   photos + clips, words on screen, the cloth test
-                 Hooks: before-after · number · call-out
-3 Green screen   you + Clean MAX, "STICKY?" beside you, the cloth test
+2 Green screen   you + Clean MAX, "STICKY?" beside you, the cloth test
                  Hooks: shocking fact · mistake · POV
+3 Animated mix   no filming: R003's rhythm with your photos, the cloth test
+                 Hooks: before-after · number · call-out
 
 YOUR NEXT TWO WEEKS
 6 posts · Tue, Thu, Sat · 8:30pm · TikTok + Instagram
@@ -237,6 +257,7 @@ Each post changes one thing: a new person, a new reason, or a new format
 ```
 Say:
 - "This is **multiply**: one good idea, made three ways. Each video has three hooks, so we learn which kind wins."
+- "Every one moves: words pop in, arrows draw, your product slides in. No plain videos."
 - "Today's green-screen video is the one to make now: the green screen is only here today. After the workshop, a
   cheap green cloth or my AI cut-out does the same job."
 - "Reply YES, or tell me what to change, e.g. 'video 2: use the refill pads instead'."
@@ -244,7 +265,7 @@ Say:
 - They want a different idea altogether: switch today's three to another angle from the bank yourself (copy its
   `had` details and hooks into the three cards), or plan a new one on the template from their words. Don't call
   the director again.
-- "It's on your dashboard under **Your angle bank**, **Content calendar** and **Pipeline**. Press Cmd+R / Ctrl+R to
+- "It's on your dashboard under **Your angle bank**, **Content calendar** and **Pipeline**, and on the **References** page. Press Cmd+R / Ctrl+R to
   see it."
 
 ## Step 11 · Close the module
@@ -280,5 +301,5 @@ Say:
 - **They want to use a trending song:** "Business accounts can't use most trending songs. We'll use music that's
   cleared for brands, in Module 4." (`knowledge/platforms.md` §2)
 - **The director's plan uses a product or claim they don't have:** fix it yourself in the file, and say so.
-- **Running behind:** skip Step 7 (the dashboard tour). Step 8 stays (one menu is enough: let the director pick
-  today's angle). The plan card in Step 10 is the must.
+- **Running behind:** skip Step 7 (the library tour). Step 8 stays (the problems menu, and the look: default the
+  mimic animated mix with the best reference; let the director pick today's angle). The plan card in Step 10 is the must.

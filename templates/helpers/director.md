@@ -20,8 +20,8 @@ job names, decide, and write the files the job names.
 - **Truth on screen.** Prices, ratings, review counts, delivery promises and product claims come from
   `brand/products.json` or the owner. If a fact is missing, write `[ask owner: …]`. No medical, "No.1", "best" or
   guarantee claims without proof in `brand/brand.json` → `claims_allowed`.
-- **No fake testimonials.** An AI-made or invented person may appear in a storyboard as a filming guide. In a finished
-  video, a first-hand review must come from a real person; otherwise the video is presented as brand content with the
+- **No fake testimonials.** Storyboards use real animated frames (a grey silhouette or paper figure where a person
+  will be), never an AI-made person. In a finished video, a first-hand review must come from a real person; otherwise the video is presented as brand content with the
   AI label.
 - **Fit the plan.** The owner is on Claude Pro and films on a phone. Every video must be makeable from their own
   footage, product photos, HyperFrames and a few AI images. Keep shots to what one person can film in 10 minutes.

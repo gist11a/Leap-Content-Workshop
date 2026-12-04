@@ -110,9 +110,16 @@ ask, keep files tidy and ask for their YES. To keep their Claude allowance low, 
   problem → angle → persona → proof → three hooks from three hook families → direction → 7 beats. References prove what
   sells and show how it's filmed; the template decides what we say. Angles live in `research/angle-bank.json`; one
   angle is multiplied into many videos by changing one thing.
-- **The three video types:** `real-footage` (their own takes, edited), `product-edit` (photos, clips and AI B-roll
-  with words on screen), `green-screen` (them on the workshop's green screen with the product, an animated scene
-  around them: `automations/green-screen.md`).
+- **The four video types (directions):** `real-footage` (their own takes, a face or only hands and the product, always
+  with the motion layer on top), `green-screen` (them on the workshop's green screen with the product, an animated
+  scene around them: `automations/green-screen.md`), and two that need **no footage**: `animated-mix` ("mimic": a
+  winning reference's rhythm with their product photos, moving words and a voice) and `paper-cut` (a cut-paper,
+  stop-motion world). Recipe: `automations/animated-styles.md`. Nothing goes out as plain footage.
+- **Today's three videos = one angle × three directions:** real-footage, green-screen, and one no-footage video
+  (animated-mix or paper-cut, their pick). Nobody wants to be on camera → hands-and-product real-footage,
+  animated-mix and paper-cut (the green screen is skipped).
+- **Storyboards use real animated frames** (HyperFrames snapshots of a quick draft, or footage stills), never
+  AI-made pictures.
 - Files are plain JSON, small and valid; dates `YYYY-MM-DD`; numbers as numbers.
 - **Never overwrite a file they already have.** Templates are copied only if missing.
 - After any data change, **refresh the dashboard** (`<HQ>/CLAUDE.md` → "Refresh the dashboard").
@@ -123,9 +130,9 @@ ask, keep files tidy and ask for their YES. To keep their Claude allowance low, 
 - Chat on **Sonnet**. Opus only through the director helper, only where the module says.
 - Helpers read pages as **text** (`get_page_text` with a size limit, `find`); screenshots only when text fails.
 - Don't re-read files you already have in this chat.
-- **Making videos is the heavy part.** One finished video per type on the day; hook variants re-use the same video
+- **Making videos is the heavy part.** Three finished videos on the day; hook variants re-use the same video
   with a new first frame and caption, so they're cheap. Anything bigger (extra videos, the full papercut-explainer
-  render, ReelMimic) is for after the workshop.
+  render, ReelMimic, HyperFrames Pro features) is for after the workshop.
 - **ElevenLabs credits are separate** (10,000 a month on their free account). Price every generation first, and plan
   for about 2,000 on the day (`knowledge/elevenlabs.md` §3).
 - **At the end of every module:** "Quick check: Settings → Usage. If the bar is past about 70%, tell me." If it is:

@@ -17,24 +17,33 @@
    or end card after it. The brand's look (logo, colours, "Shop now") sits on the proof.
 6. **Export every hook version** (A, B, C), each opening with its own hook family.
 
-## The three video types
-1. **real-footage** — their own takes, edited: best moments in beat order, hook first, jump cuts, word-by-word
-   captions, brand colours, the product at FIX (price only from `brand/products.json`), ending on the proof take with
-   the call to action over it.
+7. **Nothing plain:** the motion layer on every beat (`automations/animated-styles.md` §1), a transition at every
+   beat change, and a sound on every motion.
+
+## The four video types (directions)
+1. **real-footage** — their own takes (a face, or only hands and the product), cut to the beats, hook first, jump
+   cuts, **with the motion layer on top** (animated-styles §1): words slamming in, punch-ins, arrows and diagrams on
+   WHY/HOW, step cards, counters, the product card with its price at FIX (price only from `brand/products.json`),
+   ending on the proof take with the call to action over it.
    Runner: `npx hyperframes transcribe "<take>"` (local engine) for each take. Worker: build the composition from the
    takes and the transcript with the `/hyperframes` skills; trim silences and retakes.
-2. **product-edit** — product photos and clips + AI B-roll from Module 6 + text overlays + a music bed. Worker builds it
-   with HyperFrames (registry blocks for titles and transitions).
-3. **green-screen** — the owner on the workshop green screen, holding the product, with an animated HyperFrames scene
+2. **green-screen** — the owner on the workshop green screen, holding the product, with an animated HyperFrames scene
    around them (big word behind their head, the WHY/HOW drawn beside them, product cards at FIX, price tag, ticks,
-   captions, the proof on a card with the call to action). Keying and the
-   scene build: `automations/green-screen.md`; then the steps below.
+   captions, the proof on a card with the call to action). Keying and the scene build: `automations/green-screen.md`.
+3. **animated-mix** (no footage needed) — "mimic": a winning reference's rhythm and look (`video.json` → `mimic`),
+   built from their product cut-outs, moving words, icons, charts, any real clips they have, AI B-roll from Module 6
+   if approved, and a voice: `automations/animated-styles.md` §2.
+4. **paper-cut** (no footage needed) — a cut-paper world: product cut-outs with white edges, paper figures or a photo
+   cut-out of the owner, torn-paper reveals, stop-motion, paper sounds, a voice with captions on paper strips:
+   `automations/animated-styles.md` §3.
+- Mixes: a real clip can sit inside an animated-mix or paper-cut shot (phone frame, polaroid, torn-paper window); the
+  proof is always a real clip or a real photo, whole.
 - Voiceovers and sound effects (optional): `automations/voice-and-sound.md` (ElevenLabs, free credits, priced first). Every audio file goes in `video.json` → `audio`.
 
 ## Steps
 1. **Draft and check before the full render:** worker builds the draft, then `npx hyperframes snapshot --at <each
    shot's mid-point>` and compares each PNG with the storyboard frame (same framing, text readable inside the middle
-   80%, product clear) **and with its beat**: no product before the FIX shot; WHY/HOW have a close-up or graphic;
+   80%, product clear, the shot's `motion` there) **and with its beat**: no product before the FIX shot; WHY/HOW have a close-up or graphic;
    the last snapshot is the proof with the call to action on it (not a pack shot). Go through the edit checklist.
    Fix, then snapshot again. Show the owner 3 of the snapshots: "This is how it looks. Make it?" On YES, set `status` "edited".
 2. **Render the main version (hook A):** `npx hyperframes render --quality looks -o "videos/<id>/exports/<id>_A.mp4"`.
@@ -51,5 +60,5 @@
 6. Update `video.json`: `exports` (`variant`, `file`, `seconds`, and the hook's `family`), `status` "rendered". Refresh.
 
 ## Allowance
-One video per type on the day. If the usage bar is past about 70%, render hook A only; B and C can render later
+Three videos on the day (one angle, three directions). If the usage bar is past about 70%, render hook A only; B and C can render later
 ("render my hook variants").

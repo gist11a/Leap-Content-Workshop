@@ -178,11 +178,13 @@ Open the four stills for them (Mac `open "<png>"`; Windows Git Bash
    Say: "Saved. When a video uses it, I put the credit line in the caption, as the licence asks."
 3. **Extras for later (say it, don't install anything):**
    - "Three extras exist for after today. Honest costs:"
-   - "**Paper-cut explainer** (the optional papercut-explainer extra, Mac only): animated cut-paper videos.
-     Beautiful, but heavy on the laptop and on your Claude allowance."
+   - "**Paper-cut explainer** (the papercut-explainer extra, Mac only): the heavy, film-like version of today's
+     paper-cut mix. Beautiful, but heavy on the laptop and on your Claude allowance."
    - "**Collage B-roll**: needs a paid Gemini developer account and another AI tool (Codex). Extra monthly cost."
-   - "**ReelMimic**: copies a reference's pacing into a new video, but takes 1 to 3.5 hours per video."
-   - "Today's tools already make all three of your videos. Ask your trainer if you want one later."
+   - "**ReelMimic**: the deep version of today's mimic: copies a reference's pacing in detail, but takes 1 to 3.5
+     hours per video. (HyperFrames' own copy-a-video tools are part of its paid Pro plan.)"
+   - "Today's tools already make all four styles: real footage with animations, green screen, the mimic animated mix
+     and the paper-cut mix. Ask your trainer if you want one later."
 
 ## Step 8 · Close the module (and lunch)
 

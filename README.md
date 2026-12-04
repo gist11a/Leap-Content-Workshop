@@ -36,12 +36,12 @@ Attendees never read the module files. They paste one line into Claude, and Clau
 | 9:50 | **1 · Set up + your brand** | Content HQ, products from their shop page (or an interview), brand profile, product photos |
 | 10:30 | **2 · References + content calendar** | The Hook · Angle · Direction template; references from Kalodata, TikTok, Instagram and YouTube labelled in its words; an angle bank (problem, angle, persona, proof, 3 hooks); a 2-week calendar built by multiplying angles; today's 3 videos = one angle × three directions |
 | 11:20 | Break | |
-| 11:35 | **3 · Scripts, storyboards + filming guide** | A storyboard preview per video (key frames, character, product, shots, creator profile, metadata), approved; a filming guide and their green-screen card |
+| 11:35 | **3 · Scripts, storyboards + filming guide** | A storyboard preview per video drawn as a HyperFrames animatic (real animated frames, no AI pictures; optional moving preview), approved; a filming guide and their green-screen card |
 | 12:10 | **4 · Your video tools** | HyperFrames + FFmpeg checked, ElevenLabs connected + a brand voice picked, a 5-second brand sting made (preview first, then rendered), Openverse rules |
 | 12:35 | Lunch | **They film** the real-footage takes with the guide; **green-screen slots** start (5 min each, until Module 5); everything goes in `DROP FOOTAGE HERE` |
-| 1:35 | **5 · Make the videos** | Footage filed; real-footage video and green-screen video made (green removed, animated scene built, snapshots → YES → render), product edit drafted with a voice; hook variants |
+| 1:35 | **5 · Make the videos** | Footage filed; real-footage video (motion layer on top) and green-screen video made (green removed, animated scene built, snapshots → YES → render); the no-footage video (mimic animated mix or paper-cut) built with a voice; hook variants |
 | 2:50 | Break | |
-| 3:05 | **6 · AI images and B-roll** | ChatGPT or Gemini in Claude's browser: B-roll and covers with the real product; product edit finished |
+| 3:05 | **6 · AI images and B-roll** | ChatGPT or Gemini in Claude's browser: B-roll and covers with the real product; the no-footage video finished |
 | 3:40 | **7 · Schedule your posts** | Claude fills TikTok Studio, Meta Business Suite and YouTube Studio; the owner picks the file and presses Schedule |
 | 4:15 | **8 · Track what works** | A baseline from their recent posts, first learnings, the results section |
 | 4:45 | **9 · Automate it + finale** | One daily routine (footage, results, posts to schedule; Mondays: research + next week's plan + storyboards), weekly rhythm, finale |
@@ -59,14 +59,21 @@ Attendees never read the module files. They paste one line into Claude, and Clau
   brand profile, calendar, storyboards, learnings (at most one call in Modules 1, 2, 3 and 8). **Sonnet** workers do
   browser work, scripts and HyperFrames; **Haiku** runners file footage, grab frames, transcribe and refresh.
 - **Preview before anything is made:** every video gets a storyboard preview (`dashboard/storyboard.html#<id>`) from
-  the cheapest source: footage stills, HyperFrames snapshots, or one AI still per shot. Nothing renders in full until
+  real animated frames: a HyperFrames animatic of the draft (snapshots, plus an optional draft render), then footage
+  stills. Never AI pictures. Nothing renders in full until
   the owner says YES.
 - **Content HQ folder** with one drop folder for footage; Claude files and renames everything, never deletes.
 - **Kalodata:** attendees' free accounts, browser only, with the owner watching, at most 12 pages a run.
 - **Posting:** native schedulers; Claude fills the form, the owner picks the file and presses Schedule.
 - **ChatGPT / Gemini:** in Claude's browser on the owner's account; Claude writes the prompt and may press Generate.
 - **No OpusClip.** Real-footage edits are HyperFrames + FFmpeg; captions from local speech-to-text.
-- **Video types:** `real-footage`, `product-edit`, `green-screen` (December 2026: green-screen replaced paper-cut).
+- **Video types (directions):** `real-footage` and `green-screen` (footage, always with the motion layer on top),
+  `animated-mix` ("mimic": a winning reference's rhythm with product cut-outs, no footage) and `paper-cut` (cut-paper
+  stop-motion in HyperFrames, no footage). Recipe: `templates/automations/animated-styles.md`. Today's three = one
+  angle × real-footage, green-screen and one no-footage look (nobody on camera → hands-demo + both no-footage looks).
+- **Reference library page:** `dashboard/references.html`: thumbnails (cover images saved via oEmbed, 360 px),
+  filters (platform, format, hook family, angle type, status), search, sort, a hook bank and the angle bank,
+  "Mimic this" / "Add this hook" copy buttons.
   The green screen is at the venue: FFmpeg removes the green (`chromakey` → see-through VP9 WebM, seconds per take),
   HyperFrames builds the scene around the cut-out. Fallback: `npx hyperframes remove-background` (slow, ~2 fps).
 - **ElevenLabs:** attendees' own free accounts (10,000 credits/month) through Claude's connector (OAuth, no keys).
@@ -82,9 +89,10 @@ Attendees never read the module files. They paste one line into Claude, and Clau
 | ChatGPT or Gemini | AI images (and video if their plan has it) | Their own plan's limits |
 | Kalodata | Niche research | Free accounts via the partnership; page limits per run |
 | ElevenLabs (connector) | Brand voice, voiceovers, sound effects, voice clean-up | Free: 10,000 credits/month. Day uses ~1,200 |
-| papercut-explainer | Writing skills for the paper-cut style (optional) | Full render is macOS-only, several GB, and its README estimates ~$14–19 of Claude usage per reel: after the workshop |
+| papercut-explainer | Writing skills for the paper-cut style (optional; the paper-cut mix itself is built in HyperFrames) | Its own full render is macOS-only, several GB, and its README estimates ~$14–19 of Claude usage per reel: after the workshop |
 | gbro-collage-broll | Collage B-roll (optional) | Built for Codex; needs a paid Gemini API key |
-| ReelMimic | Style cloning (optional) | 1–3.5 hours per 30–60 s video on the user's Claude plan |
+| ReelMimic | Deep style cloning (optional; today's mimic is done in plain HyperFrames) | 1–3.5 hours per 30–60 s video on the user's Claude plan |
+| HyperFrames Pro | `reverse-any-video`, `style-sampling` (copy a video / a series style) | Paid plan: never started in the course |
 
 ## The Content HQ each attendee builds
 ```
@@ -92,14 +100,14 @@ Content HQ/
   DROP FOOTAGE HERE/      ← the only folder they touch
   CLAUDE.md               ← the brand's brain
   brand/                  brand.json · products.json · voice.md · product-photos/
-  research/               angle-bank.json · references.json · kalodata/<date>.json
+  research/               angle-bank.json · references.json · thumbs/ · kalodata/<date>.json
   calendar/               calendar.json · ideas.json
   videos/<date>_<type>_<product>/
       video.json · script.md · storyboard/ · footage/ · work/ · audio/ · ai/ · exports/
   posts/                  schedule.json · posted.json
   analytics/              <date>.json · learnings.md
   automations/  helpers/  knowledge/  tools/
-  dashboard/              index.html · storyboard.html · progress.html (open straight from the folder)
+  dashboard/              index.html · references.html · storyboard.html · progress.html (open from the folder)
   course/                 this repo, downloaded
 ```
 

@@ -35,7 +35,8 @@ Details live in `brand/`, `research/`, `calendar/` and `videos/`.
 - `videos/<YYYY-MM-DD>_<type>_<product>/` — one folder per video: `video.json` (the card), `script.md`,
   `storyboard/` (preview frames), `footage/`, `work/` (HyperFrames project; green-screen cut-outs), `audio/`
   (voiceovers and sound effects), `ai/` (generated images and B-roll + `prompts.json`), `exports/` (finished files +
-  `captions.txt`). Video types: `real-footage`, `product-edit`, `green-screen`.
+  `captions.txt`). Video types: `real-footage`, `green-screen`, `animated-mix`, `paper-cut`
+  (`automations/animated-styles.md`; the last two need no footage; footage always gets the motion layer).
 - `posts/schedule.json` — posts prepared and scheduled. `posts/posted.json` — what went live, with links.
 - `analytics/<YYYY-MM-DD>.json` — numbers read that day. `analytics/learnings.md` — what works, in plain words.
 - `automations/` recipes · `automations.json` · `approvals.json` · `alerts.json` · `progress.json`.
@@ -43,7 +44,8 @@ Details live in `brand/`, `research/`, `calendar/` and `videos/`.
   hook families, direction, the 7-beat script, the edit checklist, multiply.
 - `knowledge/elevenlabs.md` — ElevenLabs tools and credits.
 - `knowledge/platforms.md` — platform specs and rules (TikTok, Instagram, YouTube, Shopee Video). Read only the section needed.
-- `dashboard/index.html` — the dashboard. `dashboard/storyboard.html#<video-id>` — a video's storyboard preview.
+- `dashboard/index.html` — the dashboard. `dashboard/references.html` — the reference library (thumbnails, filters,
+  hook bank, angle bank). `dashboard/storyboard.html#<video-id>` — a video's storyboard preview.
   `dashboard/data.js` is rebuilt by the refresh step. Never edit the HTML pages.
 - `course/` — the workshop files. Don't edit.
 
@@ -57,6 +59,9 @@ Shape: `tools/video.template.json`. `status` moves only forward:
 ## Things the owner may say
 - **"what needs my YES?"** → list `approvals.json` items with status `waiting`, numbered; they answer YES / NO / change.
 - **"show my storyboard for <video>"** → refresh, then "Open your dashboard → the video → Storyboard".
+- **"show my references"** → refresh, then open `dashboard/references.html`.
+- **"mimic R<nnn>"** / **"make an animated mix that mimics R<nnn>"** → a new `animated-mix` video from that reference
+  (`automations/animated-styles.md` §2), storyboard first.
 - **"refresh my dashboard"** → run the refresh step, then "Press Cmd+R / Ctrl+R on the dashboard."
 - **"file my footage"** → the footage recipe now (`automations/footage-inbox.md`).
 - **"research again"** → `automations/research-refresh.md` (asks first: it uses Kalodata and browser time).

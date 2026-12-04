@@ -1,9 +1,10 @@
 # Module 6 · AI images and B-roll (about 35 minutes)
 
 **They get:** 3–4 AI B-roll pictures of their real product in a real-looking setting, a cover for each video, and
-their product-edit video finished (hook A, plus B and C if there's room).
-**Files touched:** `videos/<product-edit id>/ai/` (images + `prompts.json`), `videos/<id>/exports/<id>_cover.png` for
-each video, the product-edit's `work/`, `exports/` and `video.json` (`ai_assets`, `ai_label`, `exports`, `status`),
+their third (no-footage) video finished: the mimic animated mix or the paper-cut mix (hook A, plus B and C if
+there's room). Storyboards never use AI pictures; these are B-roll inside the finished video.
+**Files touched:** `videos/<no-footage id>/ai/` (images + `prompts.json`), `videos/<id>/exports/<id>_cover.png` for
+each video, the no-footage video's `work/`, `exports/` and `video.json` (`ai_assets`, `ai_label`, `exports`, `status`),
 `approvals.json`, `progress.json`, `<HQ>/CLAUDE.md`; the green-screen video's `ai/`, `work/` and `exports/` only if
 it gets an AI background.
 Recipe (read it now): `automations/ai-assets.md`. Then `automations/make-video.md` steps 1–6 for the finish.
@@ -40,7 +41,7 @@ Say, short:
    B) Gemini
    C) Neither is signed in — I'll sign in now
    ```
-   Mark ★ on the one Module 3 used (`videos/<id>/ai/prompts.json` → `tool`). C → "Press Cmd+Shift+B (Mac) or
+   Mark ★ on the one they signed in to before the workshop (`setup-check.json` → `signed_in`). C → "Press Cmd+Shift+B (Mac) or
    Ctrl+Shift+B (Windows) to show my browser, open chatgpt.com or gemini.google.com and sign in. I never type your
    password. Reply DONE."
 2. "Does your plan make short AI videos too? (ChatGPT and Gemini paid plans sometimes do.)"
@@ -52,10 +53,11 @@ Say, short:
 
 ## Step 3 · The list, and your YES
 
-Read the product-edit `video.json` (`notes` and the shots marked `AI-BROLL` in Module 5), `brand/brand.json` (market,
+Read the no-footage video's `video.json` (`notes` and the shots marked `AI-BROLL` in Module 5), `brand/brand.json` (market,
 audience, setting) and `brand/products.json`. Write the prompts yourself (ai-assets "Prompt rules"): the real product
 photo attached, "keep the product exactly as in the photo: shape, colour, logo", a Malaysian (or Singapore) home
-setting, vertical 9:16, photographic, **no text in the image**, no real people's likeness, no competitor products.
+setting, vertical 9:16, photographic (for a paper-cut mix: "a flat paper cut-out with a white border, plain
+background", so it sits in the paper world), **no text in the image**, no real people's likeness, no competitor products.
 
 Show the list in plain words, EXAMPLE:
 ```
@@ -81,7 +83,7 @@ That's 7 pictures from your ChatGPT plan. YES?
   the list. A realistic room → `ai_label` true on the green-screen video.
 - If Step 2 was A, add: "8 (optional) · a 5-second clip of hands using it. Videos use more of your plan." Only on YES.
 - Add an approval `{"id": "G1", "topic": "ai-images", "what": "<n> AI pictures on <tool>", "video_id":
-  "<product-edit id>", "status": "waiting"}`; YES → "approved". Changes → fix the list, ask again.
+  "<no-footage id>", "status": "waiting"}`; YES → "approved". Changes → fix the list, ask again.
 
 ## Step 4 · Make the pictures, with them watching (worker, in Claude's browser)
 
@@ -109,18 +111,19 @@ If one looks wrong to them: "Tell me what's off." One redo, then move on.
 `ai_label` true on that video. (AI B-roll of only the product, with no realistic person or scene, doesn't need it.)
 Say: "These are AI-made, so when we post, I'll switch on the AI label. Platforms ask for that, and buyers trust it."
 
-## Step 5 · Finish the product video (worker, HyperFrames)
+## Step 5 · Finish the third video (worker, HyperFrames)
 
-Say: "Now the pictures go into your product video. Same habit: stills first."
+Say: "Now the pictures go into your third video, moving like the rest of it. Same habit: frames first."
 
 Worker job (`helpers/worker.md` + the `/hyperframes` skills):
-> In `videos/<product-edit id>/work/`, replace every `AI-BROLL shot <n>` placeholder with its picture from `ai/`
-> (slow push-in or gentle pan so it moves, the shot's `on_screen` text on top inside the middle 80%). A clip from
+> In `videos/<no-footage id>/work/`, replace every `AI-BROLL shot <n>` placeholder with its picture from `ai/`
+> in the video's own style (animated mix: a slow push-in or pan with the mimicked entrances; paper-cut: a white
+> paper edge, a soft shadow and the stop-motion jitter), the shot's `on_screen` text on top inside the middle 80%. A clip from
 > Step 4, if any, goes where the storyboard fits it best. `npx hyperframes check --json`, fix every error.
-> Snapshot every shot's mid-point into `storyboard/frame-<NN>.png` (set `frames_from` "snapshot"). **Don't render.**
+> Snapshot every shot's mid-point into `storyboard/frame-<NN>.png` (`frames_from` "animatic"). **Don't render.**
 > Reply with the three stills that show the hook, an AI shot and the last shot (the proof).
 
-Refresh. "Press Cmd+R / Ctrl+R on your storyboard page and pick your product video. This is how it looks. Make it?"
+Refresh. "Press Cmd+R / Ctrl+R on your storyboard page and pick your third video. This is how it looks. Make it?"
 ```
 A) YES, make it ★
 B) Change something — tell me (a picture, a word, the order)
@@ -149,7 +152,7 @@ platform lets us choose a cover, we use these." (A) Good ★ B) Change the words
 
 ## Step 7 · Check, then watch
 
-1. Runner: check the product-edit exports (and the green-screen's new hook A, if any) (make-video step 4); update
+1. Runner: check the no-footage video's exports (and the green-screen's new hook A, if any) (make-video step 4); update
    `video.json` → `exports`, `status` "rendered".
    Add a line to `runs.json`. Refresh.
 2. Open `_A.mp4` in their normal player. "Your third video. Your real product, with AI help for the in-between shots."

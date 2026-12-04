@@ -7,8 +7,8 @@
   (`{"file", "tool", "prompt", "made_at", "used_in_shot"}`).
 
 ## What to make
-- **Storyboard frames** (filming guide): one still per shot from the storyboard's `frame_prompt`.
-- **B-roll stills and short clips** for product edits: hands using the product, the product in a real setting, a
+- **Not storyboard frames:** storyboards use real animated frames (`automations/animated-styles.md` §4).
+- **B-roll stills and short clips** for animated mixes and paper-cut mixes (or a cut-away in real footage): hands using the product, the product in a real setting, a
   problem moment (mess, clutter, tired parent), close-ups.
 - **Thumbnails / covers:** one per video with space at the top for the hook text.
 - **Green-screen background plates** (optional): one 9:16 image of a setting to stand the owner in (their kitchen
@@ -22,9 +22,9 @@
   window; then the worker carries on.
 - Describe the setting from `brand/brand.json` (market, audience, home type): e.g. "a Malaysian condo kitchen, morning
   window light".
-- Vertical 9:16 (or square for frames), photographic, no text in the image (text is added in HyperFrames).
+- Vertical 9:16 (or square), photographic (for a paper-cut mix: "a flat paper cut-out, white border, plain background"), no text in the image (text is added in HyperFrames).
 - **No real people's likeness**, no celebrities, no competitor products or logos.
-- An AI-made person may appear in a guide frame or B-roll, never presenting a first-hand review. If a realistic AI
+- An AI-made person may appear in B-roll, never presenting a first-hand review. If a realistic AI
   person or scene ends up in a finished video, set `ai_label` true on the video.
 
 ## Steps

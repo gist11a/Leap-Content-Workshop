@@ -26,11 +26,11 @@ the other side). How the 7 beats look here:
    product test done live in take 2. The call to action (logo, "Shop now", where to buy) goes on screen over the
    proof, with them still in frame. The video ends on the proof, not the pack.
 
-**Frames:** on the workshop day there's no time to build the scene before filming: the storyboard page shows each
-shot's words, and the frames appear when the worker builds the scene with the real cut-out (Module 5),
-`frames_from` "snapshot". On later videos (the weekly routine), the worker may build the draft scene first with a grey
-**"you stand here" silhouette** (an inline SVG shape in their `position`), snapshot each shot's mid-point →
-`storyboard/frame-<NN>.png`, and snapshot again once the real cut-out is in.
+**Frames (the animatic, `automations/animated-styles.md` §4):** before filming, the worker builds the draft scene
+with a grey **"you stand here" silhouette** (an inline SVG shape in their `position`), the big word, the WHY/HOW
+drawings and the product cards, and snapshots each shot's mid-point → `storyboard/frame-<NN>.png` (`frames_from`
+"animatic"). After the slot, the real cut-out replaces the silhouette in the same draft and the frames are
+snapshotted again (Module 5). No AI pictures.
 
 **The slot:** at the workshop each owner has a green-screen slot number (on their name card). Save it in
 `green_screen.slot` and put it on the filming card.

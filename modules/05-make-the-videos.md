@@ -1,11 +1,12 @@
 # Module 5 · Make the videos (about 75 minutes)
 
 **They get:** their real-footage video and their green-screen video finished (hook A, plus B and C where the allowance
-allows), and a first version of their product-edit video that Module 6 finishes with AI B-roll.
+allows), and a first version of their no-footage video (animated-mix or paper-cut) that Module 6 finishes.
 **Files touched:** `videos/<id>/` for all three (`footage/`, `storyboard/`, `work/`, `audio/`, `exports/`,
 `video.json` incl. `green_screen` and `audio`), `brand/brand.json` (`elevenlabs.credits_used`), `approvals.json`,
 `runs.json`, `progress.json` (bonus `hook-lab`), `<HQ>/CLAUDE.md`.
-Recipes (read them now): `automations/footage-inbox.md`, `automations/make-video.md`, `automations/green-screen.md`,
+Recipes (read them now): `automations/footage-inbox.md`, `automations/make-video.md`, `automations/animated-styles.md`
+(the motion layer, mimic, paper-cut), `automations/green-screen.md`,
 `automations/voice-and-sound.md` with `knowledge/elevenlabs.md`, and the frame table in
 `automations/storyboard-preview.md` step 2. **The basis:** `knowledge/hook-angle-direction.md` §5 (the 7 beats and
 the edit checklist, also at the top of `automations/make-video.md`).
@@ -15,13 +16,14 @@ export checks; worker (Sonnet) for every HyperFrames build and render; ElevenLab
 **Gate at the end:** `module6`.
 
 Follow START.md's rules all the way through: short messages, lettered menus, one question at a time, no tech words.
-This is the longest module of the day (1:35 to 2:50). Order: file → real-footage → green-screen → product-edit
-first version → hook variants. **Never two renders at once** (the laptop gets slow); one worker builds at a time.
+This is the longest module of the day (1:35 to 2:50). Order: file → real-footage → green-screen →
+no-footage first version → hook variants. Every build starts from the video's Module 3 animatic in `work/`. **Never two renders at once** (the laptop gets slow); one worker builds at a time.
 Runner jobs that don't render (filing, keying, transcripts) may run alongside. Never show raw output: describe it.
 **Every ElevenLabs generation is priced first and needs a YES** (`knowledge/elevenlabs.md` §3).
 **The edit checklist applies to all three videos** (make-video, top): word-by-word captions · a close-up or graphic
 on WHY and HOW · a sound effect or sticker every few seconds · an on-screen timer or numbers when the proof is timed
-· **end on the proof, not the pack** (the call to action sits on the proof shot) · export every hook version.
+· **end on the proof, not the pack** (the call to action sits on the proof shot) · export every hook version ·
+**nothing plain**: the motion layer on every beat (`animated-styles.md` §1).
 Every snapshot check compares the stills with the storyboard **and its beats**: no product before FIX, the proof
 last and whole (one real take, never cut or sped up).
 
@@ -39,8 +41,8 @@ YOU GET: your videos, previewed and then made
 Say, short:
 - "Welcome back! Now we turn this morning's plans and your lunch filming into real videos."
 - "Same habit as before lunch: I show you still pictures first. Only after your YES do I make the real video."
-- "Two videos finish now: your real takes and your green-screen one. The third gets its AI pictures in the next
-  module."
+- "Two videos finish now: your real takes and your green-screen one, both with animations on top. The third, made
+  from your photos, gets its first version now and its finishing touches in the next module."
 - "All three tell the same idea in three ways, and all three end on your proof shot."
 - "Reply YES when you're ready."
 
@@ -53,20 +55,21 @@ Follow `automations/footage-inbox.md`. Notes for today:
   1 IMG_4411.mov → Clean MAX review, shot 01 (hook)
   2 IMG_4412.mov → Clean MAX review, shot 02
   3 IMG_4414.mov → Clean MAX review, shot 07 (proof: used by all three)
-  4 IMG_4415.mov → Clean MAX product video, close-up
+  4 IMG_4415.mov → Clean MAX animated mix, close-up (in a phone frame)
   5 IMG_4420.mov → Clean MAX green screen, take 1 (hooks A, B, C)
   6 IMG_4421.mov → Clean MAX green screen, take 2 (whole script)
   7 IMG_4422.mov → Clean MAX green screen, take 3 (product alone)
   Right? YES, or tell me the number to fix.
   ```
-- Product B-roll clips go to the **product-edit** video, each to the shot it fits best (or `broll` if none fits).
+- Product B-roll clips go to the **no-footage** video (animated-mix or paper-cut), each to the shot it fits best (in
+  a phone frame or torn-paper window), or `broll` if none fits.
 - **The proof take** (the ★ take on the filming card) is filed with the real-footage video's PROOF shot; the
-  product-edit and green-screen use it from there (never copied into a trimmed version).
+  no-footage video and green-screen use it from there (never copied into a trimmed version).
 - **Green-screen takes** (green in the top corners, footage-inbox step 2) go to the **green-screen** video, in the
   station's order: hooks, whole script, product alone. A voice note (m4a, mp3, wav) goes where the owner says,
-  usually the product-edit (Step 6).
+  usually the no-footage video (Step 6).
 - Status: real-footage "recorded" when every shot has a take; green-screen "recorded" once its takes are keyed
-  (Step 5); product-edit "recorded" once its clips are filed (or straight away if it needs none).
+  (Step 5); the no-footage video "recorded" straight away (it needs no takes).
 - **Green-screen slot not done yet?** Slots run from lunch to this module (slot number on their name card,
   `green_screen.slot`). Say: "Your green-screen slot is number <n>. Go when it's called; we carry on meanwhile."
   Their takes get filed when they're back.
@@ -76,7 +79,7 @@ Follow `automations/footage-inbox.md`. Notes for today:
   B) I'll film it again now (2 minutes)
   ```
 - **No files in the drop folder yet?** Ask: "Still on your phone?" and help them move them (AirDrop, cable, Google
-  Drive). Meanwhile start Step 6 (the product-edit draft needs only their photos).
+  Drive). Meanwhile start Step 6 (the no-footage video needs only their photos).
 
 ## Step 3 · Your real takes, shot by shot (runner)
 
@@ -101,7 +104,10 @@ voice. Then my helper edits. About 10 minutes."
    to each take.
 2. **Worker job** (`helpers/worker.md` + `/hyperframes` skills), one batch:
    > Build the real-footage video `<id>` in `videos/<id>/work/` from its takes, transcripts, `script.md` and storyboard,
-   > following `automations/make-video.md` (the beats and the edit checklist). Best take per shot, beat order, hook
+   > following `automations/make-video.md` (the beats and the edit checklist). Start from the Module 3 animatic in
+   > `work/`: the takes replace the grey boxes and silhouettes, and **the motion layer stays on top of every beat**
+   > (`automations/animated-styles.md` §1: words slamming in, punch-ins, arrows and diagrams on WHY/HOW, counters,
+   > the product card at FIX, a transition at every beat change, a sound on every move). Never plain footage. Best take per shot, beat order, hook
    > first, trim silences and retakes, jump cuts; the product only from the FIX shot on. Word-by-word captions
    > from the transcripts, checked against `script.md` (fix words the transcript got wrong, keep their language mix).
    > A punch-in, close-up or drawn graphic on the WHY and HOW shots. A sound effect or sticker every few seconds
@@ -159,7 +165,8 @@ away."
    finished: 4 sounds, about 160 of your <left> credits." (A) Make the pack ★ B) No sound effects C) Something else — tell me) A → you make them in the video's flow; the runner saves each at once (`audio/sfx-<name>.mp3`) and
    adds it to `audio` (`kind` "sfx"). Never generate again to "retry": check the status.
 6. **Worker job** (`helpers/worker.md` + `/hyperframes` skills), one batch:
-   > Build the green-screen video `<id>` in `videos/<id>/work/` per `automations/green-screen.md` §4: the layers in
+   > Build the green-screen video `<id>` in `videos/<id>/work/` per `automations/green-screen.md` §4, starting from the
+   > Module 3 animatic there (the cut-out replaces the grey silhouette): the layers in
    > order (background in brand colours, the big hook word behind the head, the cut-out from `work/cutout-02.webm`
    > with its own voice (or the cleaned take, if `audio` has one), product cards, price only from
    > `brand/products.json`, ticks only from `claims_allowed`, captions from the transcript checked against
@@ -177,11 +184,12 @@ away."
 8. On YES: `status` "edited"; continue the worker: render hook A to `exports/<id>_A.mp4`, then `captions.txt`
    (make-video step 5).
 
-## Step 6 · A first version of the product-edit (worker)
+## Step 6 · A first version of the no-footage video: mimic animated mix or paper-cut (worker)
 
-Say: "Your product video gets AI pictures in the next module. Let's build what we can now, so it only needs those."
+Say: "Your third video is made from your photos, no filming needed. Let's build it now; next module adds a few
+finishing pictures if you want them."
 
-First its voice (skip if the storyboard has no `say` lines): "Who should read the words in your product video?"
+First its voice (skip if the storyboard has no `say` lines): "Who should read the words in this video?"
 ```
 A) Your own voice: record the line as a voice note now (1 minute) ★
 B) An ElevenLabs voice: your brand voice from this morning
@@ -197,20 +205,23 @@ D) Something else — tell me
 - **C** → words on screen only; nothing to file.
 
 Worker job, one batch:
-> Build a first version of the product-edit video `<id>` in `videos/<id>/work/`, per make-video type 2 and its
-> edit checklist, shots in beat order: product photos from `brand/product-photos/` only from the FIX shot on, the
-> B-roll clips in `videos/<id>/footage/`, text overlays from the storyboard, a graphic or close-up on WHY and HOW,
-> registry blocks for titles and transitions, a sound effect or sticker every few seconds, the voice from
+> Build a first version of the `<animated-mix | paper-cut>` video `<id>` in `videos/<id>/work/`, starting from its
+> Module 3 animatic, per `automations/animated-styles.md` (§2 mimic: the rhythm in `mimic.grammar`; §3 paper-cut:
+> the paper look and stop-motion) and make-video's edit checklist, shots in beat order: product cut-outs from
+> `brand/product-photos/cutouts/` only from the FIX shot on, any clips in `videos/<id>/footage/` inside a phone
+> frame, polaroid or torn-paper window, moving words from the storyboard, a diagram or close-up on WHY and HOW,
+> registry blocks for titles and transitions (restyled in the brand's look), a sound on every move, the voice from
 > `video.json` → `audio` (if any) with word-by-word captions from its transcript (on-screen words if there's no
 > voice), the first `music_beds` entry if any (quiet under a voice). **The last shot is the proof take** (from the
 > real-footage video's footage, whole and uncut, a timer if it's timed), with the call to action over it in the
-> brand sting's look; no pack shot after it. Shots that need AI B-roll: leave a plain brand-colour placeholder with the shot's
-> `on_screen` text and a code comment `AI-BROLL shot <n>`. `npx hyperframes check --json`, fix every error. Snapshot the built shots'
-> mid-points into `storyboard/frame-<NN>.png` (only those shots; leave the others' frames as they are). **Don't
-> render.** Reply with which shots are done and which wait for AI B-roll.
+> brand sting's look; no pack shot after it. Never copy the mimicked reference's words, music, footage, logo or
+> faces. Shots where an AI B-roll picture would help (a problem scene, a setting): a brand-colour placeholder with
+> the shot's `on_screen` text and a code comment `AI-BROLL shot <n>`. `npx hyperframes check --json`, fix every
+> error. Snapshot every shot's mid-point into `storyboard/frame-<NN>.png`. **Don't render.** Reply with which shots
+> are done and which have an AI B-roll placeholder.
 
 Note in `video.json` → `notes`: "First version built; AI B-roll for shots <n…> in Module 6." Leave `status`
-"recorded". Refresh. Say: "Done for now: <x> of <y> shots are ready. The rest get their AI pictures next module."
+"recorded". Refresh. Say: "Done for now: <x> of <y> shots are ready. Press Cmd+R / Ctrl+R on your storyboard page to see them move."
 
 ## Step 7 · Hook variants B and C (bonus: Hook Lab)
 
@@ -247,9 +258,9 @@ B) Past 70% — skip them for now
 ## Step 9 · Close the module
 
 1. `progress.json`: `done["5"] = "<now>"` (and `hook-lab` if earned). Run the refresh step.
-2. Update `<HQ>/CLAUDE.md`: "Where we are: Module 5 done · next: module6 (AI B-roll for <product-edit title>)".
+2. Update `<HQ>/CLAUDE.md`: "Where we are: Module 5 done · next: module6 (AI B-roll and covers; finish <no-footage title>)".
 3. Say:
-   - "Done: <n> finished videos (<list of titles>), and your product video is ready for its AI pictures."
+   - "Done: <n> finished videos (<list of titles>), and your <animated mix / paper-cut> video is built and waits for its finishing touches."
    - Value line: "That's two to three days of an editor's time, done in an afternoon, in your own voice."
    - Progress card:
      ```
@@ -258,7 +269,7 @@ B) Past 70% — skip them for now
      ```
      "🏅 **First Cut** unlocked. Your progress page just lit up."
    - "Quick check: Settings → Usage. If the bar is past about 70%, tell me."
-   - Gate: "That's 5 of 9 done. Short break now! After the break: AI pictures for your product video. Type
+   - Gate: "That's 5 of 9 done. Short break now! After the break: AI pictures to finish your third video, and covers. Type
      **module6** when you're back."
 
 ## If things go wrong
@@ -283,11 +294,11 @@ B) Past 70% — skip them for now
   proof tonight and I'll add it." (one worker round and a new render).
 - **Footage went to the wrong video:** the runner moves it (never deletes) and updates both `video.json` files.
 - **Bad key (green fringe, holes) after 3 tries:** the AI cut-out (green-screen §3 step 6; ask first, it runs in the
-  background). Meanwhile build the product-edit draft.
+  background). Meanwhile build the no-footage video.
 - **The product or their outfit is green** and vanishes: show the product alone (take 3) on a card beside them, or
   use the AI cut-out for that take. Say which, in one line.
 - **They missed their slot:** ask the station lead for one at the next break; if none, film the takes against a plain
-  wall and use the AI cut-out. Build the product-edit draft first.
+  wall and use the AI cut-out. Build the no-footage video first.
 - **ElevenLabs not connected, or out of credits:** their own voice note or words on screen; no sound effects (or
   free CC0 ones, `voice-and-sound.md` §3); keep a noisy take as it is. Never buy credits or change their plan.
 - **A generation seems stuck:** check its status, never generate again (it charges twice). Link expired → fetch that

@@ -1,7 +1,7 @@
 # Recipe: Research references (Kalodata, TikTok, Instagram, YouTube)
 
 - **id:** `research-refresh` · **helper:** worker (Sonnet), one browser job at a time · **changes:** only
-  `research/` in Content HQ. Never likes, follows, comments, saves, downloads or exports.
+  `research/` in Content HQ (including `research/thumbs/`). Never likes, follows, comments, saves, downloads or exports.
 - Runs: in Module 2 (with the owner watching), and weekly in the routine.
 - **Limits per run:** Kalodata at most **12 page views**, at least 5 seconds apart, no exports, no bulk downloads;
   TikTok, Instagram, YouTube at most **10 videos each**. Stop at any limit, "upgrade" wall, sign-in or puzzle check.
@@ -42,7 +42,8 @@ Read `brand/brand.json` (`what_we_sell`, `audience`, `market`, `platforms`) and 
 > - `problem` (the buyer's pain it opens on, in plain words; null if there isn't one), `angle` (the reason or belief
 >   it uses), `angle_type` (one of the template's types)
 > - `proof`: the shot that proves the claim (a test, a before/after, a close-up), or null if it only tells
-> - `direction`: `format` (talk-to-camera, skit, green-screen, product-edit, interview), `camera`, `setting`,
+> - `direction`: `format` (talk-to-camera, skit, interview, hands-demo, green-screen, animated-mix for motion-graphics
+>   videos with no presenter, paper-cut), `camera`, `setting`,
 >   `pacing`, `cuts_per_10s`, `captions`, `music`
 > - `structure`: the beats in order, named with the 7 beats where they fit (hook, problem, why, how, stakes, fix,
 >   proof)
@@ -53,7 +54,18 @@ Read `brand/brand.json` (`what_we_sell`, `audience`, `market`, `platforms`) and 
 > Never download, never save the video, never copy the caption into anything we post. Ids continue from the highest `R`.
 > Save into `research/references.json` (append, keep the rest).
 
-## 4. Finish (you)
+## 4. Thumbnails (runner job, after the worker; no browser)
+> For each reference in `research/references.json` without a `thumb`, save its **cover image only** (never the video)
+> to `research/thumbs/<id>.jpg`, 360 px wide:
+> - TikTok: `curl -s "https://www.tiktok.com/oembed?url=<link>"` → `thumbnail_url`.
+> - YouTube: `curl -s "https://www.youtube.com/oembed?url=<link>&format=json"` → `thumbnail_url`.
+> - Instagram and others: the page's `og:image` if a plain `curl -sL "<link>"` shows one; else skip it.
+> Download with `curl -sL "<image url>" -o thumb.tmp`, then `ffmpeg -y -v error -i thumb.tmp -vf "scale=360:-2"
+> "research/thumbs/<id>.jpg"`; delete `thumb.tmp`. Set `thumb` to `research/thumbs/<id>.jpg`. Skip any that fail (the
+> library shows the hook words instead). At most one request a second. Reply with how many were saved.
+The thumbnails stay on the laptop for study, like a scrapbook: never posted, never used in a video.
+
+## 5. Finish (you)
 - Don't duplicate: skip a link already in the library.
 - Tell the owner in 3 lines: how many references, what wins most (the top 2–3 kinds of hook, ideas and formats, with
   counts), the 3 strongest (hook family · angle type · why), and anything that stopped a site.
@@ -64,4 +76,5 @@ Read `brand/brand.json` (`what_we_sell`, `audience`, `market`, `platforms`) and 
   suggest it), `videos` [], and `result_note` "Suggested by research on <today>; not decided yet". Ids continue from
   the highest `A`. The weekly plan's director keeps, sharpens or retires them. Skip this when the bank is empty
   (Module 2: the director writes the first angles right after).
-- Add a line to `runs.json`; update `automations.json` if it's there; refresh the dashboard.
+- Add a line to `runs.json`; update `automations.json` if it's there; refresh the dashboard. Point the owner to the
+  library: "Open your dashboard → References" (`dashboard/references.html`: thumbnails, filters, hook bank, angle bank).

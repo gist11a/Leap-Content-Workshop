@@ -2,7 +2,7 @@
 
 Every video gets a preview first: key frames per shot, the character and product, a shot list, a creator profile and
 content metadata, shown on `dashboard/storyboard.html#<video-id>`. **Nothing is filmed, generated or rendered in full
-until the owner says YES to it.** Changing one shot redraws only that frame.
+until the owner says YES to it.** Frames are real animated frames (HyperFrames snapshots or footage stills), never AI pictures. Changing one shot redraws only that frame.
 
 ## 1. Define it (director, Opus — one call per video, or one call for up to 3 videos)
 Job for the director (`helpers/director.md`): read `knowledge/hook-angle-direction.md`, the video's `had` block and
@@ -24,7 +24,8 @@ id; for how it's filmed, not what's said) and `analytics/learnings.md`; write th
 - Videos made from one angle in different directions share the same `had` and proof; only the format changes.
 - Each shot: `n`, `beat`, `duration`, `framing` (selfie MCU, MS, OTS, ECU, top-down…), `camera` (which phone camera, handheld
   or propped), `action`, `say` (the spoken line, in the brand's voice and language mix), `on_screen` (text on screen),
-  `frame_prompt` (one sentence: what the preview still shows), `frame` (`storyboard/frame-<NN>.jpg`).
+  `frame_prompt` (one sentence: what the frame shows), `motion` (one line: what moves, from
+  `automations/animated-styles.md` §1), `frame` (`storyboard/frame-<NN>.png`).
   Green-screen videos also get `scene` (what moves behind and around them) and `position` (left / centre / right).
 - `metadata`: `palette` (5–10 hex colours from the brand and the setting), `tags` (5–7 mood words), `platform`,
   `format`, `capture_device`, `lighting`, `typography`, `tone`, `creator`, `location`, `aspect_ratio` "9:16", `time_of_day`.
@@ -34,18 +35,25 @@ id; for how it's filmed, not what's said) and `analytics/learnings.md`; write th
 Then set `status` "storyboard", refresh, and tell the owner: "Your preview is ready. Open your dashboard → Pipeline →
 <title>." (Or open `dashboard/storyboard.html` for them: Mac `open`, Windows `explorer.exe`.)
 
-## 2. Draw the frames (cheapest source for the video type)
+## 2. Draw the frames (real animated frames, never AI pictures)
+Storyboard frames are **HyperFrames snapshots of a quick draft in the video's own style** (the animatic,
+`automations/animated-styles.md` §4) or stills from real footage. No ChatGPT or Gemini pictures in storyboards.
 | Video type | Frames come from | Who |
 |---|---|---|
-| `real-footage` **after filming** | Stills from their takes at each shot's time, `on_screen` text shown by the page | runner (Haiku): `ffmpeg -ss <t> -i "<take>" -frames:v 1 -vf "scale=720:-2" "videos/<id>/storyboard/frame-<NN>.jpg"` |
-| `product-edit` | First their product photos as stand-ins (`frames_from` "photos"); HyperFrames snapshots replace them once the draft exists | chat copies photos; then the worker, as for green-screen |
-| `green-screen` | Words only until filming (workshop day); then HyperFrames still frames of the scene with their real cut-out. On later videos, a draft scene with a grey "you stand here" silhouette first (`automations/green-screen.md` §1) | worker (Sonnet): build the composition in `work/`, then `npx hyperframes snapshot --at <mid-point of each shot>`; copy the PNGs to `storyboard/frame-<NN>.png` |
-| **Filming guide** (before they film) | One still per shot from ChatGPT or Gemini in Claude's browser, using their product photos as reference | worker (Sonnet), Module 6 rules: one image per shot, square or 9:16, the real product, no text in the image |
+| `real-footage` **before filming** | Animatic: the motion layer, words on screen, product photos, a grey "you here" silhouette and a grey box for each take | worker (Sonnet): build the draft in `work/`, `npx hyperframes snapshot --at <mid-point of each shot>`, copy to `storyboard/frame-<NN>.png` |
+| `real-footage` **after filming** | Stills from their takes at each shot's time (fast), then the same animatic with the real takes in it | runner (Haiku): `ffmpeg -ss <t> -i "<take>" -frames:v 1 -vf "scale=720:-2" "videos/<id>/storyboard/frame-<NN>.jpg"`; worker re-snapshots once the edit is built |
+| `green-screen` | Animatic of the scene with a grey "you stand here" silhouette; after the slot, the same scene with their real cut-out (`automations/green-screen.md` §1, §4) | worker (Sonnet), as above |
+| `animated-mix` | Animatic in the mimicked style with their product cut-outs (`animated-styles.md` §2) | worker (Sonnet), as above |
+| `paper-cut` | Animatic in paper: product cut-outs, paper figures, torn paper (`animated-styles.md` §3) | worker (Sonnet), as above |
 
-- The character reference: `storyboard/ref-01…04.jpg` (front, side, back, close-up) only if the owner wants an
-  AI-made guide character; otherwise use a photo of whoever films, or leave it empty with a note.
+- One worker job builds all the animatics of a batch, one after another (never two renders or snapshots at once).
+  Set `storyboard.frames_from` "animatic" (or "footage"), each shot's `frame` and its `motion` (one line).
+- **Moving preview (optional):** `npx hyperframes render --quality draft -o "videos/<id>/storyboard/preview.mp4"`,
+  then `storyboard.preview`. A rough draft for the owner to watch; skip it when time or the laptop is short.
+- On camera: `character.refs` only real photos of whoever films (or none, with a note: "hands only", "nobody on
+  camera"). Never an AI-made person.
 - The product reference: up to 3 photos from `brand/product-photos/`.
-- If a frame can't be made (site limit, puzzle check, no footage yet), leave it: the page shows the `frame_prompt` instead.
+- If a frame can't be made yet, leave it: the page shows the `frame_prompt` words instead.
 
 ## 3. Show it and ask
 1. Refresh, then show the board link and a 3-line summary: shots and length, the three hooks (each a different
@@ -62,6 +70,6 @@ Then set `status` "storyboard", refresh, and tell the owner: "Your preview is re
 
 ## 4. Cost rules
 - At most one director call per video for the first version; small changes don't need the director.
-- Frames from footage and HyperFrames snapshots cost almost nothing; AI frames cost one image each on their own
-  ChatGPT or Gemini account.
+- Footage stills and HyperFrames snapshots cost almost nothing and use no image credits. A draft preview render takes
+  a minute or two of the laptop's time, no allowance.
 - Never start a full render or a video generation from this recipe.

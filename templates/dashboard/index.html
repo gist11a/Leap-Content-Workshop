@@ -101,13 +101,21 @@ td a{text-decoration:underline;text-decoration-color:var(--yellow);text-decorati
 .bar .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 @media (max-width:520px){.bar{grid-template-columns:100px minmax(0,1fr) 56px}}
 pre.learn{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0;background:var(--cream);border-radius:12px;padding:12px 14px}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:860px){.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rt{text-decoration:none;display:flex;flex-direction:column;gap:5px;min-width:0}
+.ri{position:relative;display:block;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,var(--teal),var(--night))}
+.ri img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.rp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;color:#fff;font-weight:700;font-size:12.5px;line-height:1.3}
+.rv{position:absolute;z-index:2;right:6px;top:6px;background:rgba(7,23,24,.82);color:#fff;border-radius:6px;padding:3px 6px;font:600 10px var(--mono)}
+.rm{font:500 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .foot{color:var(--ink3);font-size:13px;text-align:center;margin-top:26px}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
   <div class="nav"><div class="logo">Content HQ<span class="dot">.</span></div>
-    <div class="pills"><a class="pill" href="storyboard.html">Storyboards</a><a class="pill" href="progress.html" id="wlink">Workshop</a><span class="pill"><i></i><span id="upd">Not refreshed yet</span></span></div></div>
+    <div class="pills"><a class="pill" href="references.html">References</a><a class="pill" href="storyboard.html">Storyboards</a><a class="pill" href="progress.html" id="wlink">Workshop</a><span class="pill"><i></i><span id="upd">Not refreshed yet</span></span></div></div>
   <h1 id="brand">Your content<span class="dot">.</span></h1>
   <p class="hello" id="hello">Ask Claude to <b>refresh my dashboard</b> and this page fills in.</p>
 </div></header>
@@ -116,14 +124,14 @@ pre.learn{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0;background:va
   <main id="main"></main>
   <div class="foot">Made with Claude at the Leap E-commerce workshop · Everything stays on this laptop.</div>
 </div>
-<script src="data.js"></script>
+<script>document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');</script>
 <script>
 (function(){
   var RAW = window.CONTENT_HQ_RAW, BROKEN = [];
   function parse(t, name){ if (t == null) return null; if (typeof t !== "string") return t; try { return JSON.parse(t); } catch(e){ BROKEN.push(name); return null; } }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function arr(x, k){ return Array.isArray(x) ? x : (x && Array.isArray(x[k]) ? x[k] : []); }
-  function num(n){ return typeof n === "number" && isFinite(n) ? (Math.abs(n) >= 10000 ? (n/1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, "") + "K" : n.toLocaleString("en-MY")) : "—"; }
+  function num(n){ return typeof n === "number" && isFinite(n) ? (Math.abs(n) >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/, "") + "M" : Math.abs(n) >= 10000 ? (n/1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, "") + "K" : n.toLocaleString("en-MY")) : "—"; }
   var main = document.getElementById("main");
   if (!RAW) { main.innerHTML = '<div class="sec"><div class="empty"><b>No data yet</b>Ask Claude: “refresh my dashboard”, then press Cmd+R (Mac) or Ctrl+R (Windows).</div></div>'; return; }
   var brand = parse(RAW.brand, "brand/brand.json") || {}, refs = arr(parse(RAW.references, "research/references.json"), "references"), angles = arr(parse(RAW.angles, "research/angle-bank.json"), "angles");
@@ -198,14 +206,16 @@ pre.learn{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0;background:va
     : '<div class="empty"><b>No angles yet</b>Module 2 decides your first angles: problem, angle, persona, proof and three hooks.</div>';
   out += sec("angles", "Hook · Angle · Direction", "Your angle bank", "Every video starts here: the problem, the surprising reason, who says it, the proof, and three hooks. One angle becomes many videos.", ab);
 
-  /* references */
-  var types = []; refs.forEach(function(r){ if (r.video_type && types.indexOf(r.video_type) < 0) types.push(r.video_type); });
-  var rb = refs.length ? '<div class="filters" id="rf"><button class="f" aria-pressed="true" data-t="">All ' + refs.length + "</button>" + types.map(function(t){ return '<button class="f" aria-pressed="false" data-t="' + esc(t) + '">' + esc(t) + "</button>"; }).join("") + "</div>" +
-    '<div class="tbl"><table><thead><tr><th>Type</th><th>Hook</th><th>Angle</th><th>Where</th><th class="n">Views</th><th class="n">Recreate</th></tr></thead><tbody id="rt">' +
-    refs.slice().sort(function(a, b){ return (b.recreate_score || 0) - (a.recreate_score || 0) || (b.views || 0) - (a.views || 0); }).map(function(r){ var hk = r.hook || {};
-      return '<tr data-t="' + esc(r.video_type || "") + '"><td>' + esc(r.video_type || "—") + "</td><td>" + esc([hk.family, hk.first_words || hk.on_screen_text].filter(Boolean).join(": ") || "—") + "</td><td>" + esc([r.angle_type, r.angle].filter(Boolean).join(": ") || "—") + "</td><td>" + (r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.platform || "link") + "</a>" : esc(r.platform || "—")) + '</td><td class="n">' + num(r.views) + '</td><td class="n">' + (r.recreate_score ? "★".repeat(Math.min(5, r.recreate_score)) : "—") + "</td></tr>"; }).join("") + "</tbody></table></div>"
+  /* references: the best six as thumbnails; the full library has its own page */
+  var top6 = refs.slice().sort(function(a, b){ return (b.recreate_score || 0) - (a.recreate_score || 0) || (b.views || 0) - (a.views || 0); }).slice(0, 6);
+  var famC = {}; refs.forEach(function(r){ var f = (r.hook || {}).family; if (f) famC[f] = (famC[f] || 0) + 1; });
+  var famTop = Object.keys(famC).sort(function(a, b){ return famC[b] - famC[a]; }).slice(0, 3);
+  var rb = refs.length ? (famTop.length ? '<p class="about" style="margin:0 0 12px">Most used hooks here: <b>' + famTop.map(function(f){ return esc(f.replace(/-/g, " ")) + " (" + famC[f] + ")"; }).join(" · ") + "</b></p>" : "") +
+    '<div class="thumbs">' + top6.map(function(r){ var hk = r.hook || {}, t = r.thumb ? "../" + String(r.thumb).replace(/^\.?\//, "") : "";
+      return '<a class="rt" href="references.html#videos"><span class="ri">' + (t ? '<img src="' + esc(t) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + '<span class="rp">' + esc(hk.first_words || r.angle || r.id) + "</span>" +
+        (typeof r.views === "number" ? '<span class="rv">' + num(r.views) + "</span>" : "") + '</span><span class="rm">' + esc([(hk.family || "").replace(/-/g, " "), r.platform].filter(Boolean).join(" · ")) + "</span></a>"; }).join("") + "</div>"
     : '<div class="empty"><b>No references yet</b>Module 2 fills your library from Kalodata, TikTok, Instagram and YouTube.</div>';
-  out += sec("refs", "Reference library", "What works in your niche", "Studied for their structure only: type, hook, angle and pacing. Never reposted or copied.", rb);
+  out += sec("refs", "Reference library", "What works in your niche", "Studied for their structure only: hook, angle and pacing. Never reposted or copied.", rb, '<a class="chip c-d" href="references.html" style="text-decoration:none;padding:8px 12px">Open the library →</a>');
 
   /* results */
   var rs = "";
@@ -225,10 +235,6 @@ pre.learn{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0;background:va
   out += sec("autos", "Running by itself", "Automations", "To pause everything, tell Claude <b>pause my automations</b>.", ab);
 
   main.innerHTML = out;
-  var rf = document.getElementById("rf");
-  if (rf) rf.addEventListener("click", function(e){ var b = e.target.closest(".f"); if (!b) return;
-    rf.querySelectorAll(".f").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    document.querySelectorAll("#rt tr").forEach(function(tr){ tr.style.display = !b.dataset.t || tr.dataset.t === b.dataset.t ? "" : "none"; }); });
 })();
 </script>
 </body>

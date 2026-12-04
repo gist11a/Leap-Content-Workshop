@@ -2,7 +2,7 @@
   "id": "YYYY-MM-DD_type_product",
   "title": null,
   "status": "idea",
-  "video_type": "real-footage|product-edit|green-screen",
+  "video_type": "real-footage|green-screen|animated-mix|paper-cut",
   "product": null,
   "platforms": [
     "tiktok",
@@ -48,7 +48,8 @@
   "storyboard": {
     "approved": false,
     "approved_at": null,
-    "frames_from": "ai|footage|snapshot|photos",
+    "frames_from": "animatic|footage",
+    "preview": null,
     "shots": [
       {
         "n": 1,
@@ -59,7 +60,8 @@
         "say": null,
         "on_screen": null,
         "frame_prompt": null,
-        "frame": "storyboard/frame-01.jpg",
+        "motion": null,
+        "frame": "storyboard/frame-01.png",
         "scene": null,
         "position": null,
         "beat": "hook|problem|why|how|stakes|fix|proof"
@@ -67,7 +69,7 @@
     ],
     "character": {
       "name": null,
-      "note": "Who appears. If an AI-made person is used as a guide, a real person films it.",
+      "note": "Who appears: real photos of whoever films, or a note (hands only, nobody on camera, paper figures). Never an AI-made person.",
       "refs": []
     },
     "product_refs": [],
@@ -91,6 +93,22 @@
     }
   },
   "footage": [],
+  "mimic": {
+    "reference_id": null,
+    "grammar": {
+      "shot_lengths": null,
+      "title_entrance": null,
+      "transitions": null,
+      "palette_roles": null,
+      "type_scale": null,
+      "captions": null,
+      "music_tempo": null,
+      "sfx": null
+    },
+    "measured": null,
+    "guessed": null,
+    "note": "Only for animated-mix (automations/animated-styles.md §2): the reference's grammar, never its content, footage, voice, music, face or logo."
+  },
   "green_screen": {
     "slot": null,
     "method": "chromakey|remove-background|null",
@@ -109,5 +127,5 @@
   "results": {},
   "ai_label": false,
   "music_credit": null,
-  "notes": "audio entries: {file, kind voiceover|sfx|music|own-voice|isolated, source elevenlabs|openverse|owner, voice, model, credits, made_on, replaced}. exports entries: {variant, file, seconds, family (the hook family of that variant)}. Results rows (analytics/<date>.json) carry hook_family, angle_id, angle_type, direction."
+  "notes": "audio entries: {file, kind voiceover|sfx|music|own-voice|isolated, source elevenlabs|openverse|owner, voice, model, credits, made_on, replaced}. exports entries: {variant, file, seconds, family (the hook family of that variant)}. Results rows (analytics/<date>.json) carry hook_family, angle_id, angle_type, direction. preview: storyboard/preview.mp4, a draft render of the animatic (optional). Each shot's motion: one line on what moves (automations/animated-styles.md §1)."
 }
