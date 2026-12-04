@@ -16,14 +16,14 @@ Attendees never read the module files. They paste one line into Claude, and Clau
 ## How an attendee starts
 1. **Before the day:** the get-ready page. Its "Let Claude set up your laptop" step pastes this into Claude (Code tab):
    ```
-   Please get my laptop ready for the Leap content workshop. First download this file word for word with curl, then follow it exactly: https://raw.githubusercontent.com/gist11a/Leap-content-workshop/main/SETUP.md
+   Please get my laptop ready for the Leap content workshop. First download this file word for word with curl, then follow it exactly: https://raw.githubusercontent.com/gist11a/Leap-Content-Workshop/main/SETUP.md
    ```
    Claude makes the **Content HQ** folder, installs Node.js, FFmpeg and the HyperFrames skills (asking first), renders a
    test video, warms up local speech-to-text, and walks them through signing in to Kalodata, TikTok, Meta Business
    Suite, YouTube Studio and ChatGPT or Gemini in Claude's browser.
 2. **On the day:** Claude → Code → new session in the **Content HQ** folder → model **Sonnet** → paste:
    ```
-   Please run today's content workshop with me. First download this file word for word with curl, then follow it exactly: https://raw.githubusercontent.com/gist11a/Leap-content-workshop/main/START.md
+   Please run today's content workshop with me. First download this file word for word with curl, then follow it exactly: https://raw.githubusercontent.com/gist11a/Leap-Content-Workshop/main/START.md
    ```
    After a break or a crash: new session in the same folder, type **continue the workshop**. Gate words: `module2` … `module9`.
 

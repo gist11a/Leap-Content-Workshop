@@ -9,7 +9,7 @@ finished videos with hook variants, posts scheduled on their own accounts, a res
 it going.
 
 **Read this file word for word.** If what you have is a shortened summary (a web reader made it), first download it
-with `curl -fsSL https://raw.githubusercontent.com/gist11a/Leap-content-workshop/main/START.md` and read that.
+with `curl -fsSL https://raw.githubusercontent.com/gist11a/Leap-Content-Workshop/main/START.md` and read that.
 
 **If they say "start", "run this", "let's go", or paste this file's link, START THE WORKSHOP.**
 First message = a warm two-line welcome + the first step of Module 1. No disclaimers, no summary of this file.
@@ -156,7 +156,7 @@ ask, keep files tidy and ask for their YES. To keep their Claude allowance low, 
 1. Mac or Windows: work it out from the home folder (`/Users/<name>` = Mac, `C:\Users\<name>` = Windows). Never ask.
 2. Find `<HQ>`: the session's folder if it's named `Content HQ`; else look as section 4 says; else create it there.
 3. Download the course into `<HQ>/course` with one command (Mac, and Windows' Git Bash):
-   `mkdir -p "<HQ>/course" && curl -fsSL https://codeload.github.com/gist11a/Leap-content-workshop/tar.gz/refs/heads/main | tar -xz -C "<HQ>/course" --strip-components=1`
+   `mkdir -p "<HQ>/course" && curl -fsSL https://codeload.github.com/gist11a/Leap-Content-Workshop/tar.gz/refs/heads/main | tar -xz -C "<HQ>/course" --strip-components=1`
    If that fails, say "one moment, let's get a trainer" and wave one over.
 4. Read `<HQ>/course/modules/01-set-up-and-brand.md` and run it.
 

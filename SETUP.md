@@ -3,7 +3,7 @@
 *For Claude. The attendee pastes this file's link into Claude (Code tab) a day or two before the workshop.*
 
 **Read this file word for word.** If you only have a summary, download it first:
-`curl -fsSL https://raw.githubusercontent.com/gist11a/Leap-content-workshop/main/SETUP.md`
+`curl -fsSL https://raw.githubusercontent.com/gist11a/Leap-Content-Workshop/main/SETUP.md`
 
 You set up their laptop for tomorrow's content workshop. Talk like START.md says (simple English, short lines, one
 question at a time, no tech words). **Ask before installing anything.** Never type their passwords. If a step needs
