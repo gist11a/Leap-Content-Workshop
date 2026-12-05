@@ -26,7 +26,9 @@ Music: upbeat acoustic, 100–120 bpm, quiet under the voice
 Sounds: whoosh = word slam + product slide · pop = sticker/counter · click = stamp/step card · ding = price tag ·
   soft tick = ticks · pop = CTA band · riser ends on the cut into the proof · paper = paper-cut moves
 Product: always the front of the pack, same cut-out, slides in from the right at FIX
-Per type: real footage <notes> · green screen <notes> · UGC <notes> · animated <notes> · paper-cut <notes>
+Per type: real footage <notes> · green screen <notes> · UGC <notes> · paper-cut <notes>
+  · animated: photo-led per animated-styles §2b (the brand's photos and real moments, depth, light, grain, one
+    camera language); never "flat icons on a plain background"
 ```
 3. Save `brand/tastebook.md`. In `brand.json` → `notes` nothing changes; in `<HQ>/CLAUDE.md` add one line under "The
    brand": "Taste book: brand/tastebook.md".

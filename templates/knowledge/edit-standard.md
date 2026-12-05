@@ -83,7 +83,11 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
   sticker or a move all count. A beat longer than the cut length gets an inner cut or a punch-in. Nothing sits still
   longer than 3 s, except the proof.
 - Photos: crop no further than about 1.3× on a photo under 1080 px wide (it goes soft); ask for bigger photos, or
-  use the whole photo with a slow drift instead.
+  use the whole photo with a slow drift instead. A landscape or small photo in the portrait frame: the photo sharp
+  across the middle, a blurred, darkened copy of itself filling the frame behind it, and (for floors and tables) a
+  soft mirrored reflection under it, so the frame stays full without a soft over-crop.
+- One colour treatment: if `npx hyperframes media-treatment` is too heavy for stills, bake one grade into every photo
+  with FFmpeg (`eq=contrast=1.05:saturation=1.08,colortemperature=6500`, the same values for all).
 - Photos drift from a base scale of about 1.08 (so no edge shows); a punch-in on the key word or number goes up to
   about 1.20. Total 15–45 s (`seconds`), under 60 s always.
 - The FIX beat is short (one line); the PROOF runs whole.
