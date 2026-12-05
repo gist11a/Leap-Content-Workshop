@@ -6,7 +6,10 @@
 - Rules and credits: `knowledge/elevenlabs.md`. Read it first. Every generation: price → YES → make, with
   `generations_count` = `elevenlabs.takes` (default 1) on the `estimate_only` call and on the real one.
 - No ElevenLabs connected? Every job below has a free fallback: their own voice (a voice note in the drop folder),
-  sound effects from Openverse (CC0 only), or words on screen.
+  sound effects from Openverse (CC0 only), or words on screen. A free computer voice also runs on the laptop:
+  `npx hyperframes tts --text-file <lines.txt> -v af_heart -o "videos/<id>/audio/vo-01.wav"` (Kokoro, English
+  voices; first run needs a Python 3.10–3.13 environment with `kokoro-onnx soundfile`, point `HYPERFRAMES_PYTHON`
+  at it). Good for drafts and guide tracks; their own voice still sounds most trusted.
 
 ## 1. Connect check and brand voice (Module 4, once)
 1. `account_get_usage` → save plan, credits used, limit and reset date to `brand.json` → `elevenlabs`.

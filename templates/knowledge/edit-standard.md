@@ -11,14 +11,18 @@ Written once in Module 2 (worker, `automations/tastebook.md`) from the 3–5 ref
 they love, then updated by the weekly learnings. **Inspired by them, never a copy.** It fixes, in numbers:
 - **Cut length** (default 1.8 s; from the references' `cuts_per_10s`), when to punch in (on the key word, the
   number, the punchline), the longest any shot may sit still (3 s; the proof is the only exception).
-- **Captions:** case, size, position, how many words at a time (2–4), which words get the brand colour (the problem
-  word, the number, the product name), one caption style for the whole video.
-- **Type system:** one headline font + one body font from `brand.json` → `fonts`, three sizes at most.
+- **Captions:** case, size, position (default: the lower-middle band, about y 880–1050 of 1920), how many words at
+  a time (2–3), which words get the brand colour (the problem word, the number, the product name), one caption
+  style for the whole video.
+- **Type system:** one headline font + one body font from `brand.json` → `fonts`, three sizes at most (a fourth,
+  small one only for a label like "SAMPLE"). Only the weights HyperFrames bundles resolve by name (e.g. Inter 400,
+  700, 900); any other font or weight needs its file in `assets/fonts/`.
 - **Colour roles:** background, text, accent, the "problem" colour, the "fix" colour; one colour treatment for all
   footage.
 - **Transitions:** at most two kinds per video (e.g. a whip and a punch-in), always on a beat change.
-- **Music and sound:** tempo and mood, which sound goes on which kind of move (whoosh on a word slam, pop on a
-  sticker, click on a step card, paper rustle for paper-cut).
+- **Music and sound:** tempo and mood, and a sound for **every kind of move**: word slam, sticker or counter, step
+  card or stamp, product slide, price tag, tick, the call-to-action band, and a riser that **ends on** the cut into
+  the proof (paper rustle for paper-cut).
 - **Hook style:** what the first frame shows and how the first words arrive.
 No taste book yet (an older Content HQ)? Write one now (§1 recipe) before building anything.
 
@@ -28,14 +32,17 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
 - **One persona and one voice** across the whole video: the same person, hands, paper figure or narrator; the same
   voice from start to end.
 - **One product look:** the same cut-out, angle and colour every time it appears; never a different pack.
-- **One type system, one caption style, one colour treatment, one icon style** (all from the taste book). Footage
+- **One type system, one caption style, one colour treatment, one icon style** (all from the taste book). **One
+  text style on screen at a time:** labels and chips must not repeat what the captions are saying; a list counter
+  (1/3, 2/3, 3/3) is fine. Footage
   from different places gets the same grade (`npx hyperframes media-treatment --capabilities`, then one preset for
   every clip).
 - Three videos on one angle share the same proof and the same brand look: they must look like one brand.
 
 ## 3. The hook (0–2 s)
 - The first frame is already a hook: the problem or the proof on screen, plus the hook words, readable as a cover.
-- No logo intro, no fade from black, no "hi guys". The words land in the first 0.5 s.
+- No logo intro, no fade from black, no "hi guys". The words land in the first 0.5 s. At most two moves in the first
+  second (e.g. the word slam and a punch-in); a sticker comes after 1 s.
 - **Cut straight after the spoken hook** to the problem shot: no pause.
 - Hooks A, B, C change only these first 2 seconds (`hook_variants`), each from a different family.
 
@@ -48,8 +55,14 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
 4. Only then add the motion layer, captions and sound.
 
 ## 5. Pacing (numbers)
+- **The voice sets the timing.** Shot lengths follow the voice (word timestamps), not the storyboard's estimates;
+  the proof holds whole after the last word (music only), and `video.json` → `seconds` and shot `duration`s are
+  updated to the cut.
 - A visual change every 1.5–3 s (the taste book's number, default 1.8 s): a cut, a punch-in, a new word card, a
-  sticker or a move. Nothing sits still longer than 3 s, except the proof.
+  sticker or a move all count. A beat longer than the cut length gets an inner cut or a punch-in. Nothing sits still
+  longer than 3 s, except the proof.
+- Photos: crop no further than about 1.3× on a photo under 1080 px wide (it goes soft); ask for bigger photos, or
+  use the whole photo with a slow drift instead.
 - Punch in (1.0 → 1.15) on the key word or number. Total 15–45 s (`seconds`), under 60 s always.
 - The FIX beat is short (one line); the PROOF runs whole.
 
@@ -61,18 +74,25 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
 - Registry blocks (`npx hyperframes catalog`, `add`) always restyled to the taste book's fonts and colours.
 
 ## 7. Sound (library first, placed on the cut)
-- Voice first: `npx hyperframes normalize-audio` the voice to about −14 LUFS; music 18–22 dB under the voice
+- Voice first, to about −14 LUFS: `ffmpeg -i <voice> -af loudnorm=I=-14:TP=-1.5:LRA=11 <voice-14.wav>`
+  (`npx hyperframes normalize-audio` is true-peak limited and may stop short); music 18–22 dB under the voice
   (louder only where nobody speaks).
 - Sound effects from a library (Openverse, CC0 only: `curl -sG "https://api.openverse.org/v1/audio/"
   --data-urlencode "q=whoosh" -d license=cc0 -d page_size=10`), saved to `brand/sfx/` and reused; ElevenLabs
   effects only when the library has nothing that fits (priced first). One sound per move, placed on the frame the
-  move lands, at −12 to −18 dB.
+  move lands, peaks matched to about −14 dBFS (library files vary a lot: level each one first, never boost a quiet
+  one by +20 dB). Two or three takes of the sounds used most (pop, click), so repeats don't sound mechanical.
 - Check: `npx hyperframes audio --dir "videos/<id>/work"` (where sounds land, loudness, silence); a sound that
   misses its cut by more than 2 frames gets moved.
 
 ## 8. Safe zones and real visuals
-- Text and faces inside the safe area: not in the top 10%, the bottom 22% or the right-hand 15% (the apps'
-  buttons and captions sit there).
+- Text and faces inside the safe area: not in the top 15%, the bottom 35% or the right-hand 15% of a 1080×1920 frame
+  (roughly x 120–900, y 290–1250; the apps' buttons and captions sit outside it). `npx hyperframes check --json
+  2>/dev/null` warns with the real TikTok/Reels/Shorts boxes: fix every safe-zone warning.
+- Text stays readable on any photo: captions fully opaque from their first frame, and a soft dark plate or gradient
+  (35–45%, the same everywhere) behind the caption band where the photo is busy.
+- No third-party brand names or logos readable in a photo (a bucket's maker, a shop sign): crop or blur them.
+- The product's own pack text counts as a claim: check it against `claims_allowed` before posting.
 - Real visuals only: real product photos and clips, real numbers from `products.json`. Never fake app screens,
   fake notifications, fake reviews or a fake customer. A phone-style screen (notes, checklist, chat) is written as
   the brand or the owner, never as a buyer.
@@ -82,7 +102,9 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
 2. A **runner (Haiku)** reads it line by line against the taste book, the 7 beats and this standard and marks each
    line `keep`, `cut` or `move` with a reason (e.g. "cut: second sticker in one second", "move: product appears
    before FIX").
-3. The worker applies the marks, then `npx hyperframes check "videos/<id>/work" --json` and the snapshots.
+3. The worker applies the marks, then `npx hyperframes check "videos/<id>/work" --json 2>/dev/null` (the progress
+   lines go to stderr), the snapshots (one still per shot; a shot with an inner cut uses its main look), and
+   `npx hyperframes audio --dir "videos/<id>/work"` to confirm each sound lands on its move.
 
 ## 10. The score (worker, before asking for a YES)
 Score 1 point each; under 9 → fix first, then show:
