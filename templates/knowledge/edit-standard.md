@@ -63,7 +63,8 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
   longer than 3 s, except the proof.
 - Photos: crop no further than about 1.3× on a photo under 1080 px wide (it goes soft); ask for bigger photos, or
   use the whole photo with a slow drift instead.
-- Punch in (1.0 → 1.15) on the key word or number. Total 15–45 s (`seconds`), under 60 s always.
+- Photos drift from a base scale of about 1.08 (so no edge shows); a punch-in on the key word or number goes up to
+  about 1.20. Total 15–45 s (`seconds`), under 60 s always.
 - The FIX beat is short (one line); the PROOF runs whole.
 
 ## 6. Motion (easing, not templates)
@@ -82,6 +83,8 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
   effects only when the library has nothing that fits (priced first). One sound per move, placed on the frame the
   move lands, peaks matched to about −14 dBFS (library files vary a lot: level each one first, never boost a quiet
   one by +20 dB). Two or three takes of the sounds used most (pop, click), so repeats don't sound mechanical.
+- **Final mix:** about −14 LUFS integrated for the whole video (`ffmpeg -i <export> -af ebur128 -f null -`); if it's
+  louder than −13, turn the music and effects down, not the voice.
 - Check: `npx hyperframes audio --dir "videos/<id>/work"` (where sounds land, loudness, silence); a sound that
   misses its cut by more than 2 frames gets moved.
 
@@ -91,7 +94,9 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
   2>/dev/null` warns with the real TikTok/Reels/Shorts boxes: fix every safe-zone warning.
 - Text stays readable on any photo: captions fully opaque from their first frame, and a soft dark plate or gradient
   (35–45%, the same everywhere) behind the caption band where the photo is busy.
-- No third-party brand names or logos readable in a photo (a bucket's maker, a shop sign): crop or blur them.
+- No third-party brand names or logos readable in a photo (a bucket's maker, a shop sign): crop or blur them
+  (`ffmpeg -i in.jpg -filter_complex "[0]crop=w:h:x:y,gblur=sigma=12[b];[0][b]overlay=x:y" out.jpg`; `boxblur`
+  fails on small areas).
 - The product's own pack text counts as a claim: check it against `claims_allowed` before posting.
 - Real visuals only: real product photos and clips, real numbers from `products.json`. Never fake app screens,
   fake notifications, fake reviews or a fake customer. A phone-style screen (notes, checklist, chat) is written as

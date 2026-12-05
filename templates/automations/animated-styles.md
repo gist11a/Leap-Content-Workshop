@@ -131,6 +131,7 @@ brand talking (the owner's voice or the brand voice), never a fake customer and 
   (that's what makes it feel native), one or two sounds per beat from the sound pack.
 - **Voice:** their own voice note (best), the ElevenLabs brand voice, or text only with music.
 - **Proof:** the real proof clip or photo, full screen, last, with the call to action as a native-style caption.
-- **The fix shot is a product moment:** the product big (about 55–60% of the frame height), lower-centre, with a soft
-  shadow, the price under it and two ticks from `claims_allowed`; the voice captions keep running on it.
+- **The fix shot is a product moment:** the product big (about 50–55% of the frame height), lower-centre, with a soft
+  shadow, the price tag and two ticks from `claims_allowed` above it; the voice captions move to the top band for
+  this shot so everything fits the safe area (about 660–780 px wide).
 - **One text style:** a list counter (1/3) plus the captions; no extra labels that repeat the captions.

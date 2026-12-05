@@ -55,7 +55,8 @@
    80%, product clear, the shot's `motion` there) **and with its beat**: no product before the FIX shot; WHY/HOW have a close-up or graphic;
    the last snapshot is the proof with the call to action on it (not a pack shot). Go through the edit checklist,
    then the **review pass** (runner, Haiku: every line of the edit list keep / cut / move, `edit-standard.md` §9)
-   and the **score** (§10, 9 or more, saved in `video.json` → `quality`).
+   and the **score** (§10, 9 or more, saved in `video.json` → `quality`). A draft or test render changes nothing:
+   `status` moves to "edited" only on the owner's YES and to "rendered" after the real export (step 6).
    Fix, then snapshot again. Make sure the video's editor is open (`automations/open-in-studio.md` §2; it reloads by
    itself). Show the owner 3 of the snapshots and the editor link: "This is how it looks. Play it or change anything
    in your editor. Make it?" On YES, set `status` "edited". If they edited in the editor first: open-in-studio §4
