@@ -48,7 +48,7 @@ code { font: 600 13px ui-monospace, Menlo, Consolas, monospace; background: var(
 <main>
   <header>
     <div>
-      <p class="eyebrow">Trainer view · this laptop only</p>
+      <p class="eyebrow">Trainer view · this laptop only · Kuala Lumpur time</p>
       <h1>Room progress</h1>
     </div>
     <div class="clock" id="clock">--:--</div>
@@ -89,7 +89,10 @@ code { font: 600 13px ui-monospace, Menlo, Consolas, monospace; background: var(
     return {cur: cur, next: next, doneBy: doneBy};
   }
   function render(){
-    var d = new Date(), t = d.getHours()*60 + d.getMinutes() + d.getSeconds()/60;
+    // Always Kuala Lumpur time (MYT), whatever the laptop's own time zone.
+    var p = {}; new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Kuala_Lumpur", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"})
+      .formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
+    var t = (+p.hour)*60 + (+p.minute) + (+p.second)/60;
     var at = /[?&]at=(\d{1,2}):?(\d{2})/.exec(location.search);   // preview a time: /?at=11:00
     if (at) t = (+at[1])*60 + (+at[2]);
     $("clock").textContent = hm(t);
