@@ -14,7 +14,8 @@ they love, then updated by the weekly learnings. **Inspired by them, never a cop
 - **Captions:** case, size, position (default: the lower-middle band, about y 880–1050 of 1920), how many words at
   a time (2–3), which words get the brand colour (the problem word, the number, the product name), one caption
   style for the whole video, in two versions: on photos and footage, white with a dark outline; on light animated
-  backgrounds, ink with a white outline. Centred on the safe area (about x 510), no two-line wraps (2 words, or smaller).
+  backgrounds, ink with a white outline. Brand colours too light to read as text on the background (e.g. a bright
+  amber on near-white) get a darker text version in the taste book. Centred on the safe area (about x 510), no two-line wraps (2 words, or smaller).
 - **Type system:** one headline font + one body font from `brand.json` → `fonts`, three sizes at most (a fourth,
   small one only for a label like "SAMPLE"; a hero number in a hook may go to 240–300 px). Only the weights HyperFrames bundles resolve by name (e.g. Inter 400,
   700, 900); any other font or weight needs its file in `assets/fonts/`.
@@ -41,9 +42,11 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
 - Three videos on one angle share the same proof and the same brand look: they must look like one brand.
 
 ## 2b. Composition (animated and photo scenes)
-- **Fill the frame.** The main element of each scene is big (about 50–60% of the frame height) and centred in the
-  safe area, between about y 300 and the caption band. No empty bands of background; a background texture stays
-  faint (10–20%) and matches the subject (tile lines for floors, not a sci-fi grid).
+- **Fill the frame.** The safe zone is for text and key details only: pictures, shapes, scenery and backgrounds fill
+  the whole 1080×1920 frame and bleed off its edges, including the bottom third under the apps' buttons. The main
+  element of each scene is big (about 50–60% of the frame height), centred around y 800–1000. Never a half-empty
+  frame of plain background; a background texture stays faint (10–20%) and matches the subject (tile lines for
+  floors, not a sci-fi grid).
 - Numbers agree everywhere: what the voice says, the caption and any counter show the same number, and every number
   has a source (`products.json`, the owner, or plain arithmetic said on screen).
 - A counter's first frame already shows a strong number (it's the cover); count up to it, or start near it.
@@ -93,8 +96,12 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
   move lands, peaks matched to about −14 dBFS (library files vary a lot: level each one first, never boost a quiet
   one by +20 dB). Two or three takes of the sounds used most (pop, click), so repeats don't sound mechanical.
 - A whoosh lands **on** its cut or move, not before it; only a riser runs up to the cut and ends on it.
-- **Final mix:** about −14 LUFS integrated for the whole video (`ffmpeg -i <export> -af ebur128 -f null -`); if it's
-  louder than −13, turn the music and effects down, not the voice.
+- **Final mix:** about −14 LUFS integrated for the whole video, measured on the render itself (`ffmpeg -i <export>
+  -af ebur128 -f null - 2>&1 | grep -A1 Integrated`; to measure a part, put `-ss` before `-i`). The renderer can mix
+  2–3 dB louder than the parts suggest, and `hyperframes audio` ignores `data-volume`, so always measure the MP4. If
+  it's louder than −13, turn the music and effects down (or the voice's `data-volume`), then render again.
+- A whoosh file's loudest moment comes a little after its start: start it so its **peak** lands on the cut (check
+  with `hyperframes audio`).
 - Check: `npx hyperframes audio --dir "videos/<id>/work"` (where sounds land, loudness, silence); a sound that
   misses its cut by more than 2 frames gets moved.
 
