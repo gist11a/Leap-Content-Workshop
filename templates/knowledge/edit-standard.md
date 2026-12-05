@@ -87,7 +87,11 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
   across the middle, a blurred, darkened copy of itself filling the frame behind it, and (for floors and tables) a
   soft mirrored reflection under it, so the frame stays full without a soft over-crop.
 - One colour treatment: if `npx hyperframes media-treatment` is too heavy for stills, bake one grade into every photo
-  with FFmpeg (`eq=contrast=1.05:saturation=1.08,colortemperature=6500`, the same values for all).
+  with FFmpeg: first neutralise each photo's colour cast (balance its average R, G and B with `colorchannelmixer`),
+  then the same grade for all (`eq=contrast=1.05:saturation=1.08,colortemperature=6500`). Photos taken in different
+  light still drift apart without the first step.
+- Drawn props over photos (drops, films, prints, stains) need the photo's light: a shadow, a highlight and a little
+  translucency, or they read as stickers.
 - Photos drift from a base scale of about 1.08 (so no edge shows); a punch-in on the key word or number goes up to
   about 1.20. Total 15–45 s (`seconds`), under 60 s always.
 - The FIX beat is short (one line); the PROOF runs whole.
