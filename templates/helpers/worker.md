@@ -32,6 +32,9 @@ which file to save. You reply with a short summary.
   still i to `storyboard/frame-<i+1, two digits>.png`. One still again: add `--keep` (it saves `at-<t>s.png`).
 - **Quality:** every build follows `knowledge/edit-standard.md` and `brand/tastebook.md` (cut pass, pacing, easing,
   library sound, safe zones, the edit list for the review pass, the score in `video.json` → `quality`).
+- **Art direction (no-filming videos):** write `work/DESIGN.md` from `/hyperframes-creative` first, pick a
+  `/hyperframes-animation` blueprint per scene, build and snapshot the hook as a **look frame** and check it against
+  `animated-styles.md` §2b and `edit-standard.md` §2c before building the rest. Icons on a plain page = redo.
 - **HyperFrames gotchas:** animate scale and position on HTML elements, not on SVG children inside a scene wrapper
   (percent or `svgOrigin` transforms there can land offset or vanish); run `check --json 2>/dev/null`.
 - **The editor:** every `work/` project is open in HyperFrames Studio (`automations/open-in-studio.md`); the owner may

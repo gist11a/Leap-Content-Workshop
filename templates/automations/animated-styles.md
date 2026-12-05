@@ -19,6 +19,9 @@ not everyone wants to be on camera, and not every idea needs filming.
 
 Two videos may share a direction only with a different look (e.g. `animated-mix` mimic + `animated-mix` house).
 
+**Every no-filming look meets the craft bar in §2b** (real imagery people connect with, depth, light and texture, a
+moving camera, secondary motion). Simple icons on a plain background are a draft, never a finished video.
+
 **Mixes are welcome.** Any real clip (the proof take, hands-and-product B-roll, a voice note) can sit inside an
 `animated-mix` or `paper-cut` shot: in a phone frame, a polaroid, a torn-paper window, a split screen. The proof
 always stays real: a real clip or a real photo of a real result, whole, never drawn or faked.
@@ -62,15 +65,44 @@ No plain cuts from one take to the next. Each beat gets motion, and every motion
    the owner already pays for HyperFrames Pro and asks.
 
 ## 2b. House-style animation (`animated-mix`, `look` "house")
-No reference needed: the brand's own motion-graphics look from the taste book. The bar: an animated product ad made
-in HyperFrames with no After Effects (number-led hook, causes, reveal, total, call to action).
-- **Story shape:** a number or a question in the hook ("RM 30 a month on mop pads?"), the problem as a simple
-  scene, the WHY as a diagram that draws on, the HOW as 2–3 step cards, STAKES as a counter, the product card at
-  FIX (cut-out, name, price from `products.json`), the real proof in a phone frame with the call to action.
-- **Look:** flat shapes and icons in the brand colours, one icon style, the taste book's type system, soft shadows,
-  a subtle background drift so nothing sits still; numbers count up; charts and price tags animate in with easing.
-- **Consistency:** one "camera" (everything moves on one plane, or every scene pushes in the same way), the same
-  product cut-out throughout, one transition family (`edit-standard.md` §2).
+No reference needed: the brand's own look from the taste book. **The bar is a premium brand ad, not an explainer
+made of icons.** Flat line icons on a plain page look cheap and nobody connects with them. Every scene must look like
+a real moment in the buyer's life, made beautiful by motion design.
+- **Real life first (connectable):** each scene is built on a real image of a relatable moment: their product photo
+  and cut-out, their own photos (kitchen, floor, hands, packaging), CC0 scene photos from Openverse, or AI B-roll from
+  Module 6 (only with the owner's YES). People appear as photo cut-outs of the owner or their hands, or as rich
+  illustrated characters with faces and expressions; never stick figures, clip art or emoji as the main subject,
+  and never an AI person posing as a customer. Motion graphics go **on top of** the real image: highlights, arrows,
+  callouts, a magnified detail, a diagram drawn over the photo, numbers that count up beside it.
+- **Craft (every scene):**
+  - **Depth:** three layers or more (background, subject, foreground detail) with parallax as the camera moves.
+  - **Light and material:** soft gradients, real shadows under objects, a subtle grain or paper texture; no flat
+    single-colour shapes on an empty page. Product and props look solid (highlight, shadow, reflection).
+  - **A moving camera:** push, pan, orbit or a continuous journey through one world (`/hyperframes-keyframes`;
+    blueprints `camera-journey`, `spatial-pan-stations`, `zoom-out-workspace-reveal`), and match cuts or
+    velocity-matched transitions between scenes, not a slide-show of separate pages.
+  - **Secondary motion:** things overshoot and settle, follow through, react to each other (the foot lands and the
+    tile flexes, dust lifts when the mop passes); staggers of 60–120 ms; nothing moves linearly.
+  - **Type with weight:** the hook and the numbers are big, set in the taste book's headline font, animated with the
+    `kinetic-type-beats` blueprint, not a default fade.
+  - **Fill the frame** (`edit-standard.md` §2b): images and scenery bleed to every edge; only text stays in the
+    safe zone.
+- **How the worker builds it (in this order):**
+  1. Read `/hyperframes-creative` (`references/visual-styles.md`, `design-spec.md`, `motion-principles.md`) and write
+     a short design spec in `work/DESIGN.md`: the palette roles, the textures, the light direction, the camera plan,
+     and which image each scene stands on.
+  2. Pick a blueprint per scene from `/hyperframes-animation` (`blueprints-index.md`) and use its techniques (CSS 3D
+     transforms, clip-path reveals, SVG path drawing over photos, motion paths); search `npx hyperframes catalog`
+     for 3D, transition and chart blocks before hand-building, and restyle what you add.
+  3. **Look frame first:** build the hook scene fully, snapshot it and compare it with the craft bar above and with
+     a premium reference from the library. If it reads as "icons on a page", redo it before building the rest.
+  4. Then the other scenes, keeping the same world, light and camera.
+- **Story shape:** a number or a question in the hook over a real problem image ("RM 30 a month on mop pads?"),
+  the problem as a real moment, the WHY drawn over the photo (a magnified detail, a cutaway), the HOW as 2–3 steps
+  on real images, STAKES as a counter beside the consequence, the product hero shot at FIX (cut-out with real
+  shadow and light, name, price from `products.json`), the real proof with the call to action.
+- **Consistency:** one world, one light, one camera language, the same product cut-out throughout, one transition
+  family (`edit-standard.md` §2).
 
 ## 3. Paper-cut mix (`paper-cut`)
 A handmade, cut-paper world built in HyperFrames (no extra software).

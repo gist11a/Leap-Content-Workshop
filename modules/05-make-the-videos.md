@@ -219,7 +219,9 @@ Worker job, one batch:
 > Build a first version of the `<ugc | animated-mix | paper-cut>` video `<id>` in `videos/<id>/work/`, starting from
 > its Module 3 animatic, per `automations/animated-styles.md` (§6 UGC style in its `ugc_format`; §2 mimic: the rhythm
 > in `mimic.grammar`; §2b house style; §3 paper-cut: the paper look and stop-motion), `knowledge/edit-standard.md`
-> and `brand/tastebook.md` (cut length, captions, type, colours, transitions, the sound pack in `brand/sfx/`), and
+> and `brand/tastebook.md` (cut length, captions, type, colours, transitions, the sound pack in `brand/sfx/`), the
+> craft bar (§2b: write `work/DESIGN.md`, a blueprint per scene, the hook as a look frame checked before the rest;
+> real images people connect with, depth, light and texture, a moving camera, secondary motion), and
 > make-video's edit checklist, shots in beat order: product cut-outs from
 > `brand/product-photos/cutouts/` only from the FIX shot on, any clips in `videos/<id>/footage/` inside a phone
 > frame, polaroid or torn-paper window, moving words from the storyboard, a diagram or close-up on WHY and HOW,

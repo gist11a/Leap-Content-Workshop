@@ -51,6 +51,15 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
   has a source (`products.json`, the owner, or plain arithmetic said on screen).
 - A counter's first frame already shows a strong number (it's the cover); count up to it, or start near it.
 
+## 2c. Craft (what makes it look premium, not "AI slop")
+- **Real imagery people connect with:** a real product, real hands, a real room, a real moment from the buyer's day;
+  graphics add meaning on top. Never icons or clip art as the main subject.
+- **Depth, light, texture:** layers with parallax, soft shadows and gradients, a little grain; no flat shapes on an
+  empty page.
+- **A camera with intent:** it pushes, pans or travels through one world; scenes connect with match cuts.
+- **Secondary motion:** overshoot and settle, follow-through, objects reacting to each other.
+- **Look frame first:** the hook scene is finished and checked against this list before the rest is built.
+
 ## 3. The hook (0–2 s)
 - The first frame is already a hook: the problem or the proof on screen, plus the hook words, readable as a cover.
 - No logo intro, no fade from black, no "hi guys". The words land in the first 0.5 s. At most two moves in the first
@@ -123,7 +132,8 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
 
 ## 9. The review pass (before the owner sees it)
 1. The worker writes the **edit list**: one line per shot, caption and effect (time, what, why).
-2. A **runner (Haiku)** reads it line by line against the taste book, the 7 beats and this standard and marks each
+2. A **runner (Haiku)** reads it line by line against the taste book, the 7 beats and this standard (and looks at
+   the stills against the craft bar, §2c: would a brand post this, or is it icons on a page?) and marks each
    line `keep`, `cut` or `move` with a reason (e.g. "cut: second sticker in one second", "move: product appears
    before FIX").
 3. The worker applies the marks, then `npx hyperframes check "videos/<id>/work" --json 2>/dev/null` (the progress
@@ -141,7 +151,8 @@ Score 1 point each; under 9 → fix first, then show:
 7. A library sound on every move, landing on the cut; voice clear over music.
 8. Everything inside the safe zones.
 9. No product before FIX; the proof is real, whole and last, with the call to action on it.
-10. Looks like this brand's taste book, not a template.
+10. Premium and connectable (§2c): real imagery, depth, light and texture, a moving camera; this brand's taste
+    book, not a template or icons on a page.
 Write the score and any misses into `video.json` → `quality`.
 
 ## 11. Changes in plain words

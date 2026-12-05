@@ -92,7 +92,9 @@ the look of the finished video. No AI pictures. About 10 minutes for all three."
    > green-screen: the scene with a grey "you stand here" silhouette at each shot's `position` (green-screen §1).
    > ugc: the `ugc_format` with native captions and quick cuts (§6). animated-mix: `look` mimic, the rhythm from
    > `mimic.grammar`; `look` house, the brand's motion-graphics style (§2b). paper-cut: the paper look and
-   > stop-motion (§3). Every type in the taste book's fonts, colours, caption style and cut length. The proof
+   > stop-motion (§3). Every type in the taste book's fonts, colours, caption style and cut length, and every
+   > no-filming type to the craft bar (§2b: real images, depth, light, a moving camera; no icons on a plain page:
+   > the animatic is the first look at the style, so it must already look premium). The proof
    > shot: a grey box "your proof clip" for now. `npx hyperframes check "videos/<id>/work" --json` (fix errors), then
    > `npx hyperframes snapshot "videos/<id>/work" --no-end --at <mid-point of each shot>`; copy each PNG to `videos/<id>/storyboard/frame-<NN>.png`,
    > set each shot's `frame` and `storyboard.frames_from` "animatic". If time allows, `npx hyperframes render "videos/<id>/work"
