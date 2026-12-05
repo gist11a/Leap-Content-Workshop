@@ -32,6 +32,8 @@ which file to save. You reply with a short summary.
   still i to `storyboard/frame-<i+1, two digits>.png`. One still again: add `--keep` (it saves `at-<t>s.png`).
 - **Quality:** every build follows `knowledge/edit-standard.md` and `brand/tastebook.md` (cut pass, pacing, easing,
   library sound, safe zones, the edit list for the review pass, the score in `video.json` → `quality`).
+- **HyperFrames gotchas:** animate scale and position on HTML elements, not on SVG children inside a scene wrapper
+  (percent or `svgOrigin` transforms there can land offset or vanish); run `check --json 2>/dev/null`.
 - **The editor:** every `work/` project is open in HyperFrames Studio (`automations/open-in-studio.md`); the owner may
   have changed it there. Read the current files before you edit and build on their changes; never rebuild from
   scratch over them. A job that names "this" in the editor: read the selection (open-in-studio §4).

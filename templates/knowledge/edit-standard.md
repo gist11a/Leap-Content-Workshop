@@ -13,12 +13,13 @@ they love, then updated by the weekly learnings. **Inspired by them, never a cop
   number, the punchline), the longest any shot may sit still (3 s; the proof is the only exception).
 - **Captions:** case, size, position (default: the lower-middle band, about y 880–1050 of 1920), how many words at
   a time (2–3), which words get the brand colour (the problem word, the number, the product name), one caption
-  style for the whole video.
+  style for the whole video, in two versions: on photos and footage, white with a dark outline; on light animated
+  backgrounds, ink with a white outline. Centred on the safe area (about x 510), no two-line wraps (2 words, or smaller).
 - **Type system:** one headline font + one body font from `brand.json` → `fonts`, three sizes at most (a fourth,
-  small one only for a label like "SAMPLE"). Only the weights HyperFrames bundles resolve by name (e.g. Inter 400,
+  small one only for a label like "SAMPLE"; a hero number in a hook may go to 240–300 px). Only the weights HyperFrames bundles resolve by name (e.g. Inter 400,
   700, 900); any other font or weight needs its file in `assets/fonts/`.
-- **Colour roles:** background, text, accent, the "problem" colour, the "fix" colour; one colour treatment for all
-  footage.
+- **Colour roles:** background, text, accent, the "problem" colour, the "fix" colour (used only for the fix and the
+  product, so badges and icons elsewhere are ink or accent); one colour treatment for all footage.
 - **Transitions:** at most two kinds per video (e.g. a whip and a punch-in), always on a beat change.
 - **Music and sound:** tempo and mood, and a sound for **every kind of move**: word slam, sticker or counter, step
   card or stamp, product slide, price tag, tick, the call-to-action band, and a riser that **ends on** the cut into
@@ -34,10 +35,18 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
 - **One product look:** the same cut-out, angle and colour every time it appears; never a different pack.
 - **One type system, one caption style, one colour treatment, one icon style** (all from the taste book). **One
   text style on screen at a time:** labels and chips must not repeat what the captions are saying; a list counter
-  (1/3, 2/3, 3/3) is fine. Footage
+  (1/3, 2/3, 3/3) and two short claim ticks on the FIX (from `claims_allowed`) are fine. Footage
   from different places gets the same grade (`npx hyperframes media-treatment --capabilities`, then one preset for
   every clip).
 - Three videos on one angle share the same proof and the same brand look: they must look like one brand.
+
+## 2b. Composition (animated and photo scenes)
+- **Fill the frame.** The main element of each scene is big (about 50–60% of the frame height) and centred in the
+  safe area, between about y 300 and the caption band. No empty bands of background; a background texture stays
+  faint (10–20%) and matches the subject (tile lines for floors, not a sci-fi grid).
+- Numbers agree everywhere: what the voice says, the caption and any counter show the same number, and every number
+  has a source (`products.json`, the owner, or plain arithmetic said on screen).
+- A counter's first frame already shows a strong number (it's the cover); count up to it, or start near it.
 
 ## 3. The hook (0–2 s)
 - The first frame is already a hook: the problem or the proof on screen, plus the hook words, readable as a cover.
@@ -83,6 +92,7 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
   effects only when the library has nothing that fits (priced first). One sound per move, placed on the frame the
   move lands, peaks matched to about −14 dBFS (library files vary a lot: level each one first, never boost a quiet
   one by +20 dB). Two or three takes of the sounds used most (pop, click), so repeats don't sound mechanical.
+- A whoosh lands **on** its cut or move, not before it; only a riser runs up to the cut and ends on it.
 - **Final mix:** about −14 LUFS integrated for the whole video (`ffmpeg -i <export> -af ebur128 -f null -`); if it's
   louder than −13, turn the music and effects down, not the voice.
 - Check: `npx hyperframes audio --dir "videos/<id>/work"` (where sounds land, loudness, silence); a sound that
@@ -91,7 +101,9 @@ No taste book yet (an older Content HQ)? Write one now (§1 recipe) before build
 ## 8. Safe zones and real visuals
 - Text and faces inside the safe area: not in the top 15%, the bottom 35% or the right-hand 15% of a 1080×1920 frame
   (roughly x 120–900, y 290–1250; the apps' buttons and captions sit outside it). `npx hyperframes check --json
-  2>/dev/null` warns with the real TikTok/Reels/Shorts boxes: fix every safe-zone warning.
+  2>/dev/null` warns with the real TikTok/Reels/Shorts boxes: fix every safe-zone warning. Below about y 840 TikTok's
+  clear band ends near x 780, so captions sit in x 120–780. Things enter the safe box from below or by scaling,
+  not sliding in from the right edge (the checker flags mid-entrance frames).
 - Text stays readable on any photo: captions fully opaque from their first frame, and a soft dark plate or gradient
   (35–45%, the same everywhere) behind the caption band where the photo is busy.
 - No third-party brand names or logos readable in a photo (a bucket's maker, a shop sign): crop or blur them
