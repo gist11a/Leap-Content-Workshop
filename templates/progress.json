@@ -4,5 +4,6 @@
   "current": 1,
   "done": {},
   "bonus": [],
-  "notes": "done = {\"<module>\": \"<YYYY-MM-DD HH:MM>\"}; bonus can hold \"first-post\", \"hook-lab\", \"extra\"."
+  "notes": "done = {\"<module>\": \"<YYYY-MM-DD HH:MM>\"}; bonus can hold \"first-post\", \"hook-lab\", \"extra\". room: {host, code} from the trainer's room line (Module 1); every progress change is reported there (START, Progress card).",
+  "room": null
 }

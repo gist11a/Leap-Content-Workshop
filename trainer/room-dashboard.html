@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Progress</title>
+<style>
+/* Layout: the clock and the room's summary up top, then one row per attendee, the ones who need a trainer first. */
+:root {
+  --bg: #F3F5F8; --panel: #FFFFFF; --ink: #142033; --muted: #5A677C; --line: #DCE2EA;
+  --accent: #E08A00; --accent-soft: #FCEFD9; --ok: #2F7D5B; --ok-soft: #E2F3EA; --bad: #C2410C; --bad-soft: #FDE7DC;
+  --quiet: #6B5BA8; --quiet-soft: #ECE8F8; --dot: #E2E7EE;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0E1624; --panel: #16223A; --ink: #EEF2F7; --muted: #A3B0C4; --line: #26344F;
+  --accent: #F5A524; --accent-soft: #3A2D14; --ok: #5CC195; --ok-soft: #173A2C; --bad: #FB8B5A; --bad-soft: #43251A;
+  --quiet: #B3A6F0; --quiet-soft: #2A2547; --dot: #263553; color-scheme: dark } }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 var(--font); padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 1100px; margin: 0 auto; padding: 28px 0 48px; display: flex; flex-direction: column; gap: 20px; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1 { margin: 4px 0 0; font-size: 28px; line-height: 1.15; }
+.clock { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1; }
+.expect { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+.expect b { font-size: 18px; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip { border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
+.c-bad { background: var(--bad-soft); color: var(--bad); } .c-ok { background: var(--ok-soft); color: var(--ok); }
+.c-quiet { background: var(--quiet-soft); color: var(--quiet); } .c-all { background: var(--accent-soft); color: var(--ink); }
+.table { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 720px; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.n { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.who b { display: block; } .who span { color: var(--muted); font-size: 13px; }
+.dots { display: flex; gap: 5px; }
+.dots i { width: 22px; height: 22px; border-radius: 6px; background: var(--dot); display: grid; place-items: center; font: 600 11px/1 var(--font); font-style: normal; color: var(--muted); }
+.dots i.d { background: var(--ok); color: #fff; } .dots i.c { background: var(--accent); color: #1b1b1b; }
+.empty { padding: 28px; text-align: center; color: var(--muted); }
+.foot { color: var(--muted); font-size: 13px; }
+code { font: 600 13px ui-monospace, Menlo, Consolas, monospace; background: var(--accent-soft); padding: 2px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="eyebrow">Trainer view · this laptop only</p>
+      <h1>Room progress</h1>
+    </div>
+    <div class="clock" id="clock">--:--</div>
+  </header>
+
+  <section class="expect" aria-live="polite">
+    <div><p class="eyebrow">The room should be in</p><b id="expNow">…</b><div class="foot" id="expNext"></div></div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="table">
+    <table>
+      <thead><tr><th>Attendee</th><th>Modules 1–9</th><th>Now</th><th>Status</th><th>Last update</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="5" class="empty">Waiting for the first update…</td></tr></tbody>
+    </table>
+  </section>
+
+  <p class="foot" id="foot">Updates arrive when an attendee starts or finishes a module. Room code: <code id="code">…</code></p>
+</main>
+<script>
+(function(){
+  // Run of day (minutes from midnight) and which module each block is.
+  var S = [["09:30","09:50",0,"Welcome"],["09:50","10:30",1,"Module 1 · Set up + your brand"],["10:30","11:20",2,"Module 2 · References + calendar"],
+    ["11:20","11:35",-1,"Break"],["11:35","12:10",3,"Module 3 · Storyboards + filming guide"],["12:10","12:35",4,"Module 4 · Your video tools"],
+    ["12:35","13:35",-1,"Lunch · film + green screen"],["13:35","14:50",5,"Module 5 · Make the videos"],["14:50","15:05",-1,"Break"],
+    ["15:05","15:40",6,"Module 6 · AI images + B-roll"],["15:40","16:15",7,"Module 7 · Schedule your posts"],["16:15","16:45",8,"Module 8 · Track what works"],
+    ["16:45","17:30",9,"Module 9 · Automate it + finale"]].map(function(r){ return {s:m(r[0]), e:m(r[1]), mod:r[2], name:r[3]}; });
+  function m(t){ var p = t.split(":"); return (+p[0])*60 + (+p[1]); }
+  function hm(x){ var h = Math.floor(x/60), mm = Math.floor(x%60); return (((h+11)%12)+1) + ":" + String(mm).padStart(2,"0"); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  var $ = function(id){ return document.getElementById(id); };
+  var data = {people: [], code: ""};
+
+  function expected(t){
+    var cur = null, next = null, doneBy = 0;
+    S.forEach(function(b){ if (b.mod > 0 && t >= b.e) doneBy = Math.max(doneBy, b.mod); });
+    for (var i = 0; i < S.length; i++){ if (t >= S[i].s && t < S[i].e){ cur = S[i]; next = S[i+1] || null; break; } if (t < S[i].s && !next) next = S[i]; }
+    return {cur: cur, next: next, doneBy: doneBy};
+  }
+  function render(){
+    var d = new Date(), t = d.getHours()*60 + d.getMinutes() + d.getSeconds()/60;
+    var at = /[?&]at=(\d{1,2}):?(\d{2})/.exec(location.search);   // preview a time: /?at=11:00
+    if (at) t = (+at[1])*60 + (+at[2]);
+    $("clock").textContent = hm(t);
+    var ex = expected(t);
+    $("expNow").textContent = ex.cur ? ex.cur.name + " · until " + hm(ex.cur.e) : (t < S[0].s ? "Not started · doors at 9:30" : "The day is done");
+    $("expNext").textContent = ex.next ? "Next: " + ex.next.name + " at " + hm(ex.next.s) + (ex.doneBy ? " · modules 1–" + ex.doneBy + " should be done" : "") : "";
+    $("code").textContent = data.code || "…";
+    var nowMs = Date.now();
+    var rows = data.people.map(function(p){
+      var done = p.done || [], doneN = done.length ? Math.max.apply(null, done) : 0;
+      var mins = Math.round((nowMs - p.seen) / 60000);
+      var st = "ok", label = "On time";
+      if (doneN < ex.doneBy) { st = "bad"; label = "Behind · " + (ex.doneBy - doneN) + " module" + (ex.doneBy - doneN > 1 ? "s" : ""); }
+      else if (doneN > ex.doneBy) { label = "Ahead"; }
+      if (mins >= 20 && doneN < 9 && st !== "bad") { st = "quiet"; label = "Quiet · " + mins + " min"; }
+      return {p: p, done: done, st: st, label: label, mins: mins, rank: (st === "bad" ? 0 : st === "quiet" ? 1 : 2)};
+    }).sort(function(a, b){ return a.rank - b.rank || (a.p.current - b.p.current) || a.p.name.localeCompare(b.p.name); });
+    var c = {bad:0, quiet:0, ok:0}; rows.forEach(function(r){ c[r.st]++; });
+    $("chips").innerHTML = '<span class="chip c-all">' + rows.length + ' in the room</span><span class="chip c-bad">' + c.bad + ' behind</span><span class="chip c-quiet">' + c.quiet + ' quiet</span><span class="chip c-ok">' + c.ok + ' on time</span>';
+    if (!rows.length) { $("rows").innerHTML = '<tr><td colspan="5" class="empty">Waiting for the first update. Show the room line on the big screen; Claude asks for it in Module 1.</td></tr>'; return; }
+    $("rows").innerHTML = rows.map(function(r){
+      var dots = ""; for (var i = 1; i <= 9; i++) dots += '<i class="' + (r.done.indexOf(i) >= 0 ? "d" : i === r.p.current ? "c" : "") + '">' + i + '</i>';
+      return '<tr><td class="who"><b>' + esc(r.p.name) + '</b><span>' + esc(r.p.brand) + '</span></td><td><div class="dots">' + dots + '</div></td>' +
+        '<td class="n">Module ' + esc(r.p.current) + '</td><td><span class="chip c-' + r.st + '">' + esc(r.label) + '</span></td>' +
+        '<td class="n">' + (r.mins <= 0 ? "just now" : r.mins + " min ago") + '</td></tr>';
+    }).join("");
+  }
+  function load(){
+    fetch("/data", {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(j){ data = j; render(); }).catch(function(){ render(); });
+  }
+  load(); setInterval(load, 5000); setInterval(render, 30000);
+})();
+</script>
+</body>
+</html>

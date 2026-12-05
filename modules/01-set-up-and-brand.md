@@ -54,7 +54,11 @@ Silently:
    says." Installs: ask the owner once for all; installer windows and passwords are theirs. Stuck after 5 minutes →
    "Let's wave a trainer over," and carry on (video tools are first needed in Module 3, for the storyboards: get them
    working before module3).
-3. `progress.json`: `name`, `current` 1. Refresh quietly (`bash "<HQ>/tools/refresh-dashboard.sh" "<HQ>"`). Open the
+3. `progress.json`: `name`, `current` 1. **Room line:** "Is there a line on the big screen that starts with
+   **room**? Paste it here, or say no." (e.g. `room 192.168.1.20:8765 K7Q2`) → `progress.json` → `room`
+   `{"host": "192.168.1.20:8765", "code": "K7Q2"}`; no → leave it empty. It lets the trainer see which module each
+   person is on (first name, brand and module only). Refresh quietly (`bash "<HQ>/tools/refresh-dashboard.sh" "<HQ>"`),
+   then send the first room report (START, "Progress card"). Open the
    progress page in their **normal** web browser (not mine): Mac `open "<HQ>/dashboard/progress.html"`; Windows
    `explorer.exe "<HQ in Windows form>\dashboard\progress.html"`.
 

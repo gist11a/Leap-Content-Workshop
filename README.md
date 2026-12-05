@@ -132,6 +132,20 @@ Content HQ/
    one sound effect; that the download links save with curl; real credit use against the table.
 8. **Allowance:** one attendee's full day on Pro (Sonnet chat + the listed Opus calls) to see where the 5-hour limit lands.
 
+## Room progress (trainer only)
+See which module every attendee is on, live, on your own laptop. Attendees' Claude sends one small update (first name,
+brand, module numbers) each time a module starts or finishes; nothing goes to the cloud.
+1. On the trainer laptop, on the room's Wi-Fi: `node trainer/room-receiver.js --code K7Q2` (any 4 letters; add
+   `--log room-log.jsonl` to keep a record; `--demo` fills it with marked EXAMPLE rows to try it out).
+2. It prints a **room line** such as `room 192.168.1.20:8765 K7Q2`: put it on the big screen before Module 1. Claude
+   asks for it in Module 1, Step 1.3.
+3. Open `http://localhost:8765` on the trainer laptop. Only that laptop can open the dashboard; attendees can only send.
+   Rows sort behind first (a module whose time is over isn't finished), then quiet (no update for 20 minutes).
+   To preview another time of day: `http://localhost:8765/?at=11:00`.
+4. **Test the venue Wi-Fi the day before:** from another laptop, `curl -m 3 http://<room ip>:8765/ping` must print `ok`.
+   No answer = the Wi-Fi keeps laptops apart (client isolation): bring a travel router or use a phone hotspot that
+   everyone joins. If it fails on the day, nothing breaks: reports are skipped quietly.
+
 ## Green-screen station (trainer notes)
 - One **station lead** from the floor team runs it all day, as a simple queue from lunch (12:35) to the end of Module 5.
   Only attendees who picked the green-screen video come (expect fewer than half); about 5 minutes each. Long queue →
