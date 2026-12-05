@@ -178,7 +178,7 @@ dialog::backdrop{background:rgba(7,23,24,.6)}
   document.getElementById("n-videos").textContent = refs.length; document.getElementById("n-hooks").textContent = hookLines; document.getElementById("n-angles").textContent = angles.length;
 
   function thumb(r, big){ var s = src(r.thumb), hk = r.hook || {}, pl = String(r.platform || r.found_via || "").toLowerCase();
-    return '<div class="th">' + (s ? '<img src="' + esc(s) + '" alt="" loading="lazy" onerror="this.remove()">' : "") +
+    return '<div class="th">' + (s ? '<img src="' + esc(s) + '" alt=""' + (big ? "" : ' loading="lazy"') + ' onerror="this.remove()">' : "") +
       (s ? "" : '<div class="ph ' + esc(pl) + '">' + esc(hk.first_words || hk.on_screen_text || r.first_frame || r.account || "Reference") + "</div>") +
       '<span class="ov p">' + esc(pl || "ref") + "</span>" + (typeof r.views === "number" ? '<span class="ov v">' + num(r.views) + "</span>" : "") +
       (r.recreate_score ? '<span class="ov s">' + "★".repeat(Math.min(5, r.recreate_score)) + "</span>" : "") +
